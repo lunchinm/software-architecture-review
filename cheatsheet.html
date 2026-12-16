@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>软件架构 · 考场极速翻查宝典</title>
+  <style>
+    :root { --paper:#fdf6e3; --paper-dark:#f5ecd7; --ink:#2c2c2c; --divider:#d6c8a8; --card-bg:#fef9ef; --accent:#8b5e3c; }
+    @page { size: A4; margin: 10mm 11mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.45; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: var(--paper-dark); border-bottom: 1px solid var(--divider); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .topbar a { text-decoration: none; color: var(--accent); font-weight: 700; }
+    .topbar input { padding: 6px 10px; border: 1px solid var(--divider); border-radius: 6px; min-width: 220px; background: #fff; }
+    .btn { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; }
+    .sheet { max-width: 1020px; margin: 14px auto; padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--divider); border-radius: 8px; }
+    h1 { font-size: 1.35rem; border-bottom: 2px solid var(--divider); padding-bottom: 4px; margin: 0 0 8px; }
+    h2 { font-size: 1.05rem; background: var(--paper-dark); border-left: 4px solid var(--accent); padding: 4px 8px; margin: 12px 0 6px; page-break-after: avoid; }
+    h3 { font-size: 0.96rem; margin: 8px 0 4px; page-break-after: avoid; }
+    blockquote { margin: 4px 0 8px; padding: 5px 10px; background: var(--paper); border-left: 3px solid var(--accent); font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--divider); padding: 3px 6px; text-align: left; vertical-align: top; }
+    th { background: var(--paper-dark); font-weight: 700; }
+    tr { break-inside: avoid; }
+    pre { background: var(--paper); border: 1px solid var(--divider); padding: 6px 10px; font-size: 0.84rem; white-space: pre-wrap; break-inside: avoid; }
+    code { font-family: Consolas, monospace; font-size: 0.83rem; background: var(--paper-dark); padding: 0 3px; }
+    .hit { background: #fef08a !important; }
+    .hidden-row { display: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body, .sheet { background: #fff !important; color: #000 !important; border: none !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; font-size: 9pt; line-height: 1.35; }
+      th { background: #f1f5f9 !important; }
+      h2 { background: #f1f5f9 !important; border-left-color: #111 !important; }
+      .hidden-row { display: table-row; }
+      .hit { background: transparent !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <a href="index.html">← 返回目录</a>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <input id="q" type="search" placeholder="输入 2 字母或中文秒搜...">
+      <span id="cnt" style="font-size:0.84rem; color:#665c4d;"></span>
+      <button class="btn" type="button" onclick="window.print()">🖨️ 一键打印 A4</button>
+    </div>
+  </header>
+  <main class="sheet"><h1>《软件设计与体系结构》A4 开卷考场极速翻查宝典（2026 秋）</h1>
+<blockquote><strong>考试时间</strong>：2026-12-21（下周一）开卷考试 ｜ <strong>适用对象</strong>：英语基础薄弱、考场 3 秒定位秒选  </blockquote>
+<blockquote><strong>资料来源</strong>：2026 秋第 1–15 讲英文 PPT 原文、15 次课程思考题、5 次小测与半期考试真题及第 15 讲自测</blockquote>
+<hr>
+<h2>板块 0 · 考场 3 秒目录索引</h2>
+<table><thead><tr><th>板块</th><th>考场用途</th><th>3 秒直达关键词</th></tr></thead><tbody>
+<tr class="searchable"><td><strong>板块 1</strong></td><td>看不懂英文题干/选项时查词</td><td>A–Z 105 个高频考点词（含音近/大白话记忆 + 所属讲次）</td></tr>
+<tr class="searchable"><td><strong>板块 2</strong></td><td>单选/多选按分类总表秒选</td><td>三大结构、McCall、可用性%、7大QA战术、虚拟化、12讲模式、13讲设计模式、ADD/ATAM/CBAM</td></tr>
+<tr class="searchable"><td><strong>板块 3</strong></td><td>避开命题人最爱挖的坑</td><td>1–5 次小测 + 半期考全部 14 道错题 + 多选「宽口径/总纲句」排坑法</td></tr>
+<tr class="searchable"><td><strong>板块 4</strong></td><td>简答 / 画图 / 计算大题照抄</td><td>6要素场景框、可变性成本公式、ADD 5步模板、ATAM 分析模板、思考题精华</td></tr>
+<tr class="searchable"><td><strong>板块 5</strong></td><td>考前 4 天（12/17–12/20）冲刺</td><td>Day1(11-12讲) → Day2(13-15讲) → Day3(1-10讲) → Day4(错题+术语封口)</td></tr>
+</tbody></table>
+<hr>
+<h2>板块 1 · 英文高频考点词 A–Z 考场救急字典（105 词）</h2>
+<blockquote><strong>用法</strong>：遇到不认识的英文词，按首字母 A→Z 扫一眼「精准中文」和「考场秒杀」。</blockquote>
+<table><thead><tr><th>英文原词</th><th>大白话/音近记忆</th><th>精准中文</th><th>所属讲次与考点</th></tr></thead><tbody>
+<tr class="searchable"><td><strong>A/B testing</strong></td><td>A和B对比测</td><td>A/B 测试</td><td>6讲：测<strong>市场响应 (market response)</strong></td></tr>
+<tr class="searchable"><td><strong>Abstract Factory</strong></td><td>抽象工厂</td><td>抽象工厂模式</td><td>13讲：创建型，产出一族相关对象</td></tr>
+<tr class="searchable"><td><strong>Active redundancy</strong></td><td>积极冗余/热备</td><td>主动冗余（热备）</td><td>5讲：可用性战术，主备同时算</td></tr>
+<tr class="searchable"><td><strong>Adaptor</strong></td><td>阿达普特（转接头）</td><td>适配器模式</td><td>13讲：结构型，<strong>满足开闭原则</strong></td></tr>
+<tr class="searchable"><td><strong>ADD</strong></td><td>A-D-D 属性驱动</td><td>属性驱动设计</td><td>14讲：<strong>五步宽口径</strong>（含 Test 与 Iterator）</td></tr>
+<tr class="searchable"><td><strong>Allocation structure</strong></td><td>爱罗凯申（分配）</td><td>分配结构</td><td>2讲：软件元素映射到环境（含 Deployment）</td></tr>
+<tr class="searchable"><td><strong>Analyze redundancy</strong></td><td>分析冗余</td><td>分析冗余</td><td>5讲：<strong>防编程语言层面错误</strong></td></tr>
+<tr class="searchable"><td><strong>Artifact</strong></td><td>人工制品</td><td>受刺激制品（系统/模块）</td><td>4讲：质量属性场景 6 要素之一</td></tr>
+<tr class="searchable"><td><strong>ASR</strong></td><td>A-S-R 架构重要需求</td><td>架构重要需求</td><td>14讲：ADD 第 2 步识别对象</td></tr>
+<tr class="searchable"><td><strong>ATAM</strong></td><td>爱塔姆</td><td>架构权衡分析方法</td><td>15讲：识别<strong>敏感点/权衡点/风险点</strong></td></tr>
+<tr class="searchable"><td><strong>Availability</strong></td><td>阿伟拉比利提</td><td>可用性</td><td>5讲：MTBF/(MTBF+MTTR)；<strong>提升满意度最贵</strong></td></tr>
+<tr class="searchable"><td><strong>Bound execution times</strong></td><td>绑定执行时间</td><td>限制执行时间</td><td>8讲：Performance 控需求战术</td></tr>
+<tr class="searchable"><td><strong>Bound queue sizes</strong></td><td>限制队列大小</td><td>限制队列长度</td><td>8讲：Performance 控需求（注意小测3排坑）</td></tr>
+<tr class="searchable"><td><strong>Broker</strong></td><td>布洛克（经纪人/中介）</td><td>代理模式（分布式中介）</td><td>12讲：4个弱点必考（见板块2）</td></tr>
+<tr class="searchable"><td><strong>C&amp;C structure</strong></td><td>组件与连接件</td><td>组件与连接件结构</td><td>2讲：<strong>动态结构</strong>（运行时交互）</td></tr>
+<tr class="searchable"><td><strong>Canary testing</strong></td><td>金丝雀测试</td><td>灰度/金丝雀发布</td><td>6讲：小流量验证稳定性（非测市场）</td></tr>
+<tr class="searchable"><td><strong>CBAM</strong></td><td>C-B-A-M 成本收益</td><td>基于成本收益的分析方法</td><td>15讲：算 <strong>ROI = Benefit / Cost</strong></td></tr>
+<tr class="searchable"><td><strong>Choose element</strong></td><td>选元素</td><td>选择要分解的元素</td><td>14讲：ADD 第 1 步</td></tr>
+<tr class="searchable"><td><strong>Client-Server (C/S)</strong></td><td>客户端-服务器</td><td>C/S 模式</td><td>12讲：<strong>具有 Request/Reply 连接件</strong></td></tr>
+<tr class="searchable"><td><strong>Cohesion</strong></td><td>扣黑申（凝聚）</td><td>内聚性</td><td>7讲：Increase semantic coherence 属可修改性</td></tr>
+<tr class="searchable"><td><strong>Command</strong></td><td>康曼德（命令）</td><td>命令模式</td><td>13讲：行为型，<strong>满足开闭原则</strong></td></tr>
+<tr class="searchable"><td><strong>Concurrency structure</strong></td><td>康卡伦西（并发）</td><td>并发结构</td><td>2讲：<strong>动态结构</strong>（线程/进程）</td></tr>
+<tr class="searchable"><td><strong>Context</strong></td><td>康泰克斯特（上下文）</td><td>上下文/语境</td><td>12讲：Pattern 4 要素之一</td></tr>
+<tr class="searchable"><td><strong>Coupling</strong></td><td>考普林（耦合）</td><td>耦合度</td><td>7讲：降低耦合属 Modifiability</td></tr>
+<tr class="searchable"><td><strong>Cycle time</strong></td><td>周期时间</td><td>周期时间</td><td>6讲：Deployability 流水线质量指标</td></tr>
+<tr class="searchable"><td><strong>Decouple</strong></td><td>迪卡普（解耦）</td><td>解耦</td><td>7讲：可修改性核心目标</td></tr>
+<tr class="searchable"><td><strong>Degree of automation</strong></td><td>自动化程度</td><td>自动化程度</td><td>6讲：Deployability 流水线质量指标</td></tr>
+<tr class="searchable"><td><strong>Deployment delivery</strong></td><td>部署交付</td><td>部署交付</td><td>6讲：<strong>与 Test 最相关</strong>（半期错题）</td></tr>
+<tr class="searchable"><td><strong>Deployment structure</strong></td><td>部署结构</td><td>部署结构</td><td>2讲：<strong>动态结构</strong>（半期多选1）</td></tr>
+<tr class="searchable"><td><strong>Deployability</strong></td><td>可部署性</td><td>可部署性</td><td>6讲：流水线 4 环境 + 战术</td></tr>
+<tr class="searchable"><td><strong>Design pattern</strong></td><td>设计模式</td><td>设计模式</td><td>13讲：总纲多数满足开闭原则</td></tr>
+<tr class="searchable"><td><strong>Dynamic structure</strong></td><td>动态结构</td><td>动态结构</td><td>2讲：Deployment、Concurrency、Service</td></tr>
+<tr class="searchable"><td><strong>Encapsulate</strong></td><td>恩卡普苏莱特（封装）</td><td>封装</td><td>7讲：Modifiability 战术（藏起变化）</td></tr>
+<tr class="searchable"><td><strong>Environment</strong></td><td>环境</td><td>环境</td><td>4讲：场景6要素；6讲：Dev/Int/Stg/Prod</td></tr>
+<tr class="searchable"><td><strong>Facade</strong></td><td>法萨德（门面）</td><td>外观模式</td><td>13讲：结构型，提供统一高层接口</td></tr>
+<tr class="searchable"><td><strong>Factory</strong></td><td>工厂</td><td>工厂方法模式</td><td>13讲：创建型，<strong>满足开闭原则</strong>（简单工厂不满足）</td></tr>
+<tr class="searchable"><td><strong>Fault tolerant</strong></td><td>容错</td><td>容错级</td><td>5讲：可用性 <strong>99.99%</strong>（4级）</td></tr>
+<tr class="searchable"><td><strong>Functional redundancy</strong></td><td>功能冗余</td><td>功能冗余</td><td>5讲：不同实现做同一功能</td></tr>
+<tr class="searchable"><td><strong>Heartbeat</strong></td><td>心跳</td><td>心跳检测</td><td>5讲：<strong>可用性</strong>错误检测战术（非可部署性）</td></tr>
+<tr class="searchable"><td><strong>High-Availability</strong></td><td>高可用</td><td>高可用级</td><td>5讲：可用性 <strong>99.999%</strong>（5级）</td></tr>
+<tr class="searchable"><td><strong>Hypervisor</strong></td><td>嗨珀怀泽（虚拟机监视器）</td><td>虚拟机监控器</td><td>11讲：虚拟化核心层（Type1/Type2）</td></tr>
+<tr class="searchable"><td><strong>Identify ASRs</strong></td><td>识别 ASR</td><td>识别架构重要需求</td><td>14讲：ADD 第 2 步</td></tr>
+<tr class="searchable"><td><strong>Implementation structure</strong></td><td>实现结构</td><td>实现结构</td><td>2讲：<strong>静态</strong>模块结构（非动态）</td></tr>
+<tr class="searchable"><td><strong>Increase efficiency</strong></td><td>提效率</td><td>提高资源效率</td><td>8讲：Performance <strong>控需求</strong>战术</td></tr>
+<tr class="searchable"><td><strong>Increase resources</strong></td><td>加资源</td><td>增加资源</td><td>8讲：Performance <strong>管资源</strong>战术（最便宜见效快）</td></tr>
+<tr class="searchable"><td><strong>Integrity</strong></td><td>因特格瑞提（完整）</td><td>完整性/安全性</td><td>4讲：McCall <strong>Running（运行期）</strong>子域</td></tr>
+<tr class="searchable"><td><strong>Intermediary</strong></td><td>因特米迪亚瑞</td><td>中介者</td><td>7讲：Use intermediary 属 Modifiability</td></tr>
+<tr class="searchable"><td><strong>Iterator</strong></td><td>迭代/迭代器</td><td>迭代器模式 / 迭代步</td><td>13讲：<strong>满足开闭原则</strong>；14讲：ADD 第5步</td></tr>
+<tr class="searchable"><td><strong>Layered pattern</strong></td><td>分层模式</td><td>分层架构</td><td>12讲：Module 类模式，关注点分离</td></tr>
+<tr class="searchable"><td><strong>Manage sampling rate</strong></td><td>管采样率</td><td>控制采样率</td><td>8讲：Performance <strong>控需求</strong>战术</td></tr>
+<tr class="searchable"><td><strong>Manage service interactions</strong></td><td>管服务交互</td><td>管理服务交互</td><td>6讲：Deployability 战术</td></tr>
+<tr class="searchable"><td><strong>Map-Reduce</strong></td><td>映射-归约</td><td>Map-Reduce 模式</td><td>12讲：<strong>Allocation pattern</strong>（小测4单选1）</td></tr>
+<tr class="searchable"><td><strong>Market response</strong></td><td>市场响应</td><td>市场反馈</td><td>6讲：A/B testing 的目的</td></tr>
+<tr class="searchable"><td><strong>McCall model</strong></td><td>麦考尔模型</td><td>McCall 软件质量模型</td><td>4讲：Running/Revision/Transition 三子域</td></tr>
+<tr class="searchable"><td><strong>Modifiability</strong></td><td>莫迪法亚比利提</td><td>可修改性</td><td>7讲：降耦合/提内聚/局部化修改</td></tr>
+<tr class="searchable"><td><strong>Module structure</strong></td><td>模块结构</td><td>模块结构</td><td>2讲：<strong>静态</strong>结构（Uses/Implementation）</td></tr>
+<tr class="searchable"><td><strong>Monitor</strong></td><td>莫尼特（监控）</td><td>监控器</td><td>5讲：可用性错误检测（非冗余战术）</td></tr>
+<tr class="searchable"><td><strong>Multi-tier</strong></td><td>多层</td><td>多层架构</td><td>12讲：Allocation pattern</td></tr>
+<tr class="searchable"><td><strong>MVC / MVVM</strong></td><td>视图-模型-控制</td><td>MVC / MVVM 模式</td><td>12讲：C&amp;C/交互模式</td></tr>
+<tr class="searchable"><td><strong>Non-repudiation</strong></td><td>不可抵赖</td><td>抗抵赖性</td><td>9讲：Security 战术之一</td></tr>
+<tr class="searchable"><td><strong>Observer</strong></td><td>观察者</td><td>观察者模式</td><td>13讲：行为型，一对多状态通知</td></tr>
+<tr class="searchable"><td><strong>Open-Closed Principle</strong></td><td>开闭原则</td><td>对扩展开放、对修改关闭</td><td>13讲：Factory/Command/Adaptor/Iterator 满足</td></tr>
+<tr class="searchable"><td><strong>Passive redundancy</strong></td><td>被动冗余/冷温备</td><td>被动冗余（主备切换）</td><td>5讲：可用性冗余战术</td></tr>
+<tr class="searchable"><td><strong>Pattern</strong></td><td>帕顿（模式）</td><td>架构模式</td><td>12讲：4要素 <strong>Name, Context, Problem, Solution</strong></td></tr>
+<tr class="searchable"><td><strong>P2P (Peer-to-Peer)</strong></td><td>点对点</td><td>对等模式</td><td>12讲：<strong>具有 Request/Reply 连接件</strong></td></tr>
+<tr class="searchable"><td><strong>Performance</strong></td><td>珀福曼斯</td><td>性能</td><td>4讲：McCall Running；8讲：控需求 vs 管资源</td></tr>
+<tr class="searchable"><td><strong>Ping/Echo</strong></td><td>乒/回声</td><td>Ping/Echo 检测</td><td>5讲：可用性错误检测战术</td></tr>
+<tr class="searchable"><td><strong>Pipe-and-Filter</strong></td><td>管道-过滤器</td><td>管道过滤器模式</td><td>12讲：C&amp;C 类，流式批处理（无 Request/Reply）</td></tr>
+<tr class="searchable"><td><strong>Problem</strong></td><td>问题</td><td>问题</td><td>12讲：Pattern 4 要素之一</td></tr>
+<tr class="searchable"><td><strong>Publish-Subscribe</strong></td><td>发布-订阅</td><td>发布订阅模式</td><td>12讲：C&amp;C 类，松耦合事件总线</td></tr>
+<tr class="searchable"><td><strong>Quality Attribute (QA)</strong></td><td>质量属性</td><td>质量属性</td><td>4讲：Availability/Modifiability/Performance 等</td></tr>
+<tr class="searchable"><td><strong>Reduce overhead</strong></td><td>降开销</td><td>减少计算开销</td><td>8讲：Performance <strong>控需求</strong>战术</td></tr>
+<tr class="searchable"><td><strong>Redundancy</strong></td><td>瑞丹登西</td><td>冗余</td><td>5讲：Active / Passive / Spare</td></tr>
+<tr class="searchable"><td><strong>Reliability</strong></td><td>瑞莱亚比利提</td><td>可靠性</td><td>5讲：规定时间内无故障运行概率</td></tr>
+<tr class="searchable"><td><strong>Repeatability</strong></td><td>可重复性</td><td>可重复性</td><td>6讲：Deployability 流水线质量指标</td></tr>
+<tr class="searchable"><td><strong>Replication</strong></td><td>复制</td><td>复制/多副本</td><td>5讲：冗余；8讲：Maintain multiple copies</td></tr>
+<tr class="searchable"><td><strong>Request/Reply</strong></td><td>请求/响应</td><td>请求-响应连接件</td><td>12讲：<strong>C/S 与 P2P</strong> 共有（Broker/P&amp;F/MR 无）</td></tr>
+<tr class="searchable"><td><strong>Response / Measure</strong></td><td>响应 / 度量</td><td>响应 / 响应度量</td><td>4讲：质量属性场景 6 要素后两项</td></tr>
+<tr class="searchable"><td><strong>Revision</strong></td><td>修订</td><td>修订期（McCall）</td><td>4讲：Maintainability/Flexibility/Testability</td></tr>
+<tr class="searchable"><td><strong>Risk</strong></td><td>风险</td><td>风险点</td><td>15讲：ATAM 产出（潜在问题的架构决策）</td></tr>
+<tr class="searchable"><td><strong>Rollback</strong></td><td>回滚</td><td>回滚</td><td>5讲：可用性恢复；6讲：Deployability 战术</td></tr>
+<tr class="searchable"><td><strong>Running</strong></td><td>运行期</td><td>运行期（McCall）</td><td>4讲：<strong>Stability、Performance、Integrity</strong></td></tr>
+<tr class="searchable"><td><strong>Scale Rollouts</strong></td><td>灰度扩量</td><td>分阶段滚动发布</td><td>6讲：Deployability 战术</td></tr>
+<tr class="searchable"><td><strong>Security</strong></td><td>塞丘瑞提</td><td>安全性</td><td>9讲：Detect / Resist / React / Recover</td></tr>
+<tr class="searchable"><td><strong>Sensitivity point</strong></td><td>敏感点</td><td>敏感点</td><td>15讲：ATAM 中影响<strong>单个</strong> QA 的架构参数</td></tr>
+<tr class="searchable"><td><strong>Service structure</strong></td><td>服务结构</td><td>服务结构</td><td>2讲：<strong>动态结构</strong>（半期多选1）</td></tr>
+<tr class="searchable"><td><strong>Simple Factory</strong></td><td>简单工厂</td><td>简单工厂</td><td>13讲：<strong>反例：不满足开闭原则</strong></td></tr>
+<tr class="searchable"><td><strong>Single point of failure</strong></td><td>单点故障</td><td>单点故障</td><td>12讲：Broker 4 大弱点之一</td></tr>
+<tr class="searchable"><td><strong>Singleton</strong></td><td>辛格尔顿</td><td>单例模式</td><td>13讲：<strong>反例：Merits 未提开闭原则</strong></td></tr>
+<tr class="searchable"><td><strong>Solution</strong></td><td>解决方案</td><td>解决方案</td><td>12讲：Pattern 4 要素之一</td></tr>
+<tr class="searchable"><td><strong>Source of stimulus</strong></td><td>刺激源</td><td>刺激源</td><td>4讲：质量属性场景第 1 要素</td></tr>
+<tr class="searchable"><td><strong>Spare</strong></td><td>备用件</td><td>备用件（冷备）</td><td>5讲：可用性冗余战术</td></tr>
+<tr class="searchable"><td><strong>Split module</strong></td><td>拆分模块</td><td>拆分模块</td><td>7讲：Modifiability 减小模块大小</td></tr>
+<tr class="searchable"><td><strong>Stability</strong></td><td>斯泰比利提</td><td>稳定性</td><td>4讲：McCall <strong>Running</strong> 子域（小测1错题）</td></tr>
+<tr class="searchable"><td><strong>Staging environment</strong></td><td>预发环境</td><td>预发布环境</td><td>6讲：流水线 4 环境之一</td></tr>
+<tr class="searchable"><td><strong>Stimulus</strong></td><td>斯蒂缪拉斯</td><td>刺激</td><td>4讲：质量属性场景第 2 要素</td></tr>
+<tr class="searchable"><td><strong>Strategy</strong></td><td>策略</td><td>策略模式</td><td>13讲：行为型，封装可互换算法族</td></tr>
+<tr class="searchable"><td><strong>Testability</strong></td><td>可测试性</td><td>可测试性</td><td>4讲：McCall Revision；10讲：Controllability/Observability</td></tr>
+<tr class="searchable"><td><strong>Traceability</strong></td><td>可追溯性</td><td>可追溯性</td><td>6讲：Deployability 流水线质量指标</td></tr>
+<tr class="searchable"><td><strong>Tradeoff point</strong></td><td>权衡点</td><td>权衡点</td><td>15讲：ATAM 中同时影响<strong>多个冲突</strong> QA 的参数</td></tr>
+<tr class="searchable"><td><strong>Transition</strong></td><td>过渡/迁移</td><td>迁移期（McCall）</td><td>4讲：Portability/Reusability/Interoperability</td></tr>
+<tr class="searchable"><td><strong>Usability</strong></td><td>优泽比利提</td><td>可用性（易用性）</td><td>4讲；半期考：<strong>提升系统质量最便宜的方法</strong></td></tr>
+<tr class="searchable"><td><strong>Uses structure</strong></td><td>使用结构</td><td>使用结构</td><td>2讲：<strong>静态</strong>模块结构（非动态）</td></tr>
+<tr class="searchable"><td><strong>Utility Tree</strong></td><td>效用树</td><td>效用树</td><td>15讲：ATAM 核心工具（H/M/L 优先级）</td></tr>
+<tr class="searchable"><td><strong>Variability</strong></td><td>维瑞亚比利提</td><td>可变性</td><td>7讲：半期考可变性成本公式</td></tr>
+<tr class="searchable"><td><strong>Virtualization</strong></td><td>虚拟化</td><td>虚拟化</td><td>11讲：可虚拟化硬件 <strong>CPU/Memory/Disk</strong></td></tr>
+</tbody></table>
+<hr>
+<h2>板块 2 · 15 讲核心分类对比总表（扣死英文 PPT 原文）</h2>
+<h3>2.1 第 2 讲：三大结构分类（静态 vs 动态）</h3>
+<table><thead><tr><th>结构大类</th><th>包含子结构（PPT 原词）</th><th>动/静属性</th><th>考场秒杀</th></tr></thead><tbody>
+<tr class="searchable"><td><strong>Module structures</strong></td><td>Decomposition, Uses, Generalization, <strong>Implementation</strong></td><td><strong>静态</strong></td><td><code>Uses</code>、<code>Implementation</code> 绝对<strong>不是</strong>动态结构</td></tr>
+<tr class="searchable"><td><strong>C&amp;C structures</strong></td><td><strong>Service</strong>, <strong>Concurrency</strong>, Client-Server, Pipe-and-Filter</td><td><strong>动态</strong></td><td>看到 <code>Service</code>、<code>Concurrency</code> 必选</td></tr>
+<tr class="searchable"><td><strong>Allocation structures</strong></td><td><strong>Deployment</strong>, Work assignment</td><td><strong>动态/映射</strong></td><td><code>Deployment</code> 属于<strong>动态结构</strong>（半期多选1）</td></tr>
+</tbody></table>
+<h3>2.2 第 4 讲：McCall 软件质量模型三子域 &amp; 成本极值</h3>
+<table><thead><tr><th>子域</th><th>包含质量属性（PPT 原词）</th><th>考场必背结论</th></tr></thead><tbody>
+<tr class="searchable"><td><strong>Running（运行期）</strong></td><td><strong>Stability、Performance、Integrity</strong>（小测1错题）</td><td><strong>最便宜</strong>：改进系统质量最便宜 → <strong>Usability</strong></td></tr>
+<tr class="searchable"><td><strong>Revision（修订期）</strong></td><td>Maintainability、Flexibility、Testability</td><td><strong>最贵</strong>：提升用户满意度最贵 → <strong>Availability</strong></td></tr>
+<tr class="searchable"><td><strong>Transition（迁移期）</strong></td><td>Portability、Reusability、Interoperability</td><td><strong>立刻见效最便宜</strong>：Increase resources（加硬件）</td></tr>
+</tbody></table>
+<h3>2.3 第 5 讲：可用性（Availability）分级表</h3>
+<table><thead><tr><th>等级</th><th>名称（PPT 原词）</th><th>可用性百分比</th><th>年停机时间</th></tr></thead><tbody>
+<tr class="searchable"><td>3</td><td>Well Managed</td><td>99.9%</td><td>~8.76 小时</td></tr>
+<tr class="searchable"><td><strong>4</strong></td><td><strong>Fault Tolerant</strong></td><td><strong>99.99%</strong>（小测1单选3）</td><td>~52.6 分钟</td></tr>
+<tr class="searchable"><td>5</td><td>High-Availability</td><td>99.999%</td><td>~5.26 分钟</td></tr>
+<tr class="searchable"><td>6</td><td>Very-High Availability</td><td>99.9999%</td><td>~31.5 秒</td></tr>
+</tbody></table>
+<h3>2.4 第 5–10 讲：7 大质量属性中英战术速查表</h3>
+<table><thead><tr><th>质量属性</th><th>核心分类与英文战术（PPT 原词）</th></tr></thead><tbody>
+<tr class="searchable"><td><strong>Availability</strong></td><td><strong>Detect</strong>：Ping/Echo, Heartbeat, Monitor ｜ <strong>Recover</strong>：<strong>Active/Passive redundancy, Spare</strong>, Rollback, Retry ｜ <strong>Prevent</strong>：Remove from service, Transactions</td></tr>
+<tr class="searchable"><td><strong>Deployability</strong></td><td><strong>4 环境</strong>：Development, Integration, Staging, Production ｜ <strong>战术</strong>：Scale Rollouts, Rollback, Manage service interactions ｜ <strong>指标</strong>：Cycle time, Traceability, Repeatability, Degree of automation</td></tr>
+<tr class="searchable"><td><strong>Modifiability</strong></td><td><strong>Reduce size</strong>：Split module ｜ <strong>Increase cohesion</strong>：Increase semantic coherence ｜ <strong>Reduce coupling</strong>：Encapsulate, Use intermediary, Restrict dependencies</td></tr>
+<tr class="searchable"><td><strong>Performance</strong></td><td><strong>Control resource demand（控需求）</strong>：<strong>Manage sampling rate, Reduce overhead, Increase resource efficiency</strong>, Bound execution times, Bound queue sizes ｜ <strong>Manage resources（管资源）</strong>：Increase resources, Introduce concurrency, Maintain multiple copies</td></tr>
+<tr class="searchable"><td><strong>Security</strong></td><td><strong>Detect</strong>：Detect intrusion ｜ <strong>Resist</strong>：Authenticate, Authorize, Encrypt, Limit access ｜ <strong>React</strong>：Revoke access, Audit ｜ <strong>Recover</strong>：Restore, Availability</td></tr>
+<tr class="searchable"><td><strong>Testability</strong></td><td><strong>Control &amp; Observe</strong>：Record/Playback, Specialized interfaces ｜ <strong>Limit complexity</strong>：Limit structural complexity</td></tr>
+<tr class="searchable"><td><strong>Usability</strong></td><td><strong>Support user initiative</strong>：Cancel, Undo, Pause/Resume ｜ <strong>Support system initiative</strong>：Maintain task/user/system model</td></tr>
+</tbody></table>
+<h3>2.5 第 11 讲：虚拟化与云计算</h3>
+<ul>
+<li class="searchable"><strong>可虚拟化硬件资源（PPT 原词）</strong>：<strong>CPU、Memory、Hardware disk</strong>（注意：<strong>USB 接口、操作系统不算</strong>，小测3多选1）。</li>
+</ul>
+<h3>2.6 第 12 讲：三大类架构模式与关键考点</h3>
+<ul>
+<li class="searchable"><strong>Pattern 4 要素</strong>：<strong>Name、Context、Problem、Solution</strong>（小测4多选1）。</li>
+<li class="searchable"><strong>三大类归属</strong>：</li>
+</ul>
+<p>  - <strong>Module</strong>：Layered；</p>
+<p>  - <strong>C&amp;C</strong>：Client-Server (C/S)、Peer-to-Peer (P2P)、Broker、Publish-Subscribe、Pipe-and-Filter；</p>
+<p>  - <strong>Allocation</strong>：<strong>Map-Reduce</strong>、Multi-tier（小测4单选1：<code>Map-Reduce</code> = <strong>Allocation pattern</strong>）。</p>
+<ul>
+<li class="searchable"><strong>具有 Request/Reply 连接件的模式</strong>：<strong>C/S、P2P</strong>（Broker、Pipe-and-Filter、Map-Reduce <strong>不在内</strong>，小测4多选3）。</li>
+<li class="searchable"><strong>Broker 模式 4 大 Weaknesses（小测4多选2）</strong>：</li>
+</ul>
+<p>  1. <strong>Adds up-front complexity</strong>（增加前期复杂度）</p>
+<p>  2. <strong>Target for security attacks</strong>（成为安全攻击目标）</p>
+<p>  3. <strong>Difficult to test</strong>（难以测试）</p>
+<p>  4. <strong>Single point of failure</strong>（单点故障）</p>
+<h3>2.7 第 13 讲：设计模式与开闭原则（OCP）</h3>
+<ul>
+<li class="searchable"><strong>总纲句</strong>：<code>Many design patterns are usually designed for satisfying the open and close principle</code></li>
+<li class="searchable"><strong>满足开闭原则（小测5多选2）</strong>：<strong>Factory、Command、Adaptor、Iterator</strong>（及 Strategy、Observer 等）。</li>
+<li class="searchable"><strong>明确排除反例</strong>：<strong>Simple Factory（简单工厂）不满足</strong>、<strong>Singleton（单例）Merits 未提不选</strong>。</li>
+</ul>
+<h3>2.8 第 14–15 讲：ADD 五步宽口径 &amp; ATAM / CBAM</h3>
+<ul>
+<li class="searchable"><strong>ADD 五步（宽口径全选，小测5多选1）</strong>：<strong>Choose element → Identify ASRs → Generate design solution → Test the design solution → Iterator（Repeat steps 1–4）</strong>。</li>
+<li class="searchable"><strong>ATAM 核心概念</strong>：</li>
+</ul>
+<p>  - <strong>Sensitivity point（敏感点）</strong>：影响<strong>单个</strong>质量属性的参数；</p>
+<p>  - <strong>Tradeoff point（权衡点）</strong>：同时影响<strong>多个相互冲突</strong>质量属性的参数（如加密↑安全但↓性能）；</p>
+<p>  - <strong>Risk / Non-risk</strong>：有潜在风险 / 无风险的架构决策。</p>
+<ul>
+<li class="searchable"><strong>CBAM</strong>：在 ATAM 基础上引入经济成本与收益，计算 <strong>ROI = Benefit / Cost</strong> 排优先级。</li>
+</ul>
+<hr>
+<h2>板块 3 · 五次小测与半期考全部 14 道错题 + 高频陷阱速查</h2>
+<blockquote><strong>多选题黄金排坑法</strong>：先按课件分类总表/总纲句把候选<strong>全选</strong>（宁宽勿窄），再用明确反例排除！</blockquote>
+<table><thead><tr><th>考试</th><th>题干英文关键词</th><th>秒杀正确答案</th><th>陷阱与排坑依据</th></tr></thead><tbody>
+<tr class="searchable"><td><strong>小测1 单3</strong></td><td><code>fault tolerant</code> availability %</td><td><strong>99.99%</strong></td><td>3=99.9%, <strong>4=99.99%</strong>, 5=99.999%, 6=99.9999%</td></tr>
+<tr class="searchable"><td><strong>小测1 多2</strong></td><td>McCall <code>running</code> quality attributes</td><td><strong>Stability, Performance, Integrity</strong></td><td>别混进 Revision/Transition</td></tr>
+<tr class="searchable"><td><strong>半期 单1</strong></td><td>most relevant to <code>deployment delivery</code></td><td><strong>Test</strong></td><td>部署交付前最后人工介入靠测试验证</td></tr>
+<tr class="searchable"><td><strong>半期 单3</strong></td><td><code>cheapest</code> way to improve system quality</td><td><strong>Usability</strong></td><td>改善系统质量最便宜=Usability（加资源是立刻见效最便宜）</td></tr>
+<tr class="searchable"><td><strong>半期 多1</strong></td><td><code>dynamic structures</code></td><td><strong>Deployment, Concurrency, Service</strong></td><td>排除静态的 <code>Uses</code> 与 <code>Implementation</code></td></tr>
+<tr class="searchable"><td><strong>小测3 单3</strong></td><td><code>most expensive</code> way to improve satisfaction</td><td><strong>Availability</strong></td><td>最贵=Availability vs 最便宜=Usability</td></tr>
+<tr class="searchable"><td><strong>小测3 多1</strong></td><td>virtualized <code>hardware resources</code></td><td><strong>CPU, Memory, Hardware disk</strong></td><td>排除 USB 接口、OS</td></tr>
+<tr class="searchable"><td><strong>小测3 多2</strong></td><td><code>control resource demand</code> tactics</td><td><strong>Manage sampling rate, Reduce overhead, Increase resource efficiency</strong></td><td>排除 <code>Increase resources</code>（属管资源）</td></tr>
+<tr class="searchable"><td><strong>小测4 单1</strong></td><td><code>map-reduce</code> belongs to which pattern</td><td><strong>Allocation pattern</strong></td><td>与 Multi-tier 同属 Allocation</td></tr>
+<tr class="searchable"><td><strong>小测4 多1</strong></td><td>components of <code>architecture pattern</code></td><td><strong>Context, Problem, Name</strong>（+Solution）</td><td>Pattern 4 要素</td></tr>
+<tr class="searchable"><td><strong>小测4 多2</strong></td><td><code>weaknesses</code> of <code>broker</code></td><td><strong>Adds up-front complexity, target for security attacks, difficult to test, single point of failure</strong></td><td>4 弱点全选</td></tr>
+<tr class="searchable"><td><strong>小测4 多3</strong></td><td><code>request/reply</code> connector</td><td><strong>C/S, P2P</strong></td><td>排除 Broker、Pipe-and-Filter、Map-Reduce</td></tr>
+<tr class="searchable"><td><strong>小测5 多1</strong></td><td>steps of <code>ADD</code></td><td><strong>Choose element, Identify ASRs, Generate, Test, Iterator（5个全选）</strong></td><td>命题用宽口径，含 Test 与 Iterator</td></tr>
+<tr class="searchable"><td><strong>小测5 多2</strong></td><td>satisfy <code>open and close principle</code></td><td><strong>Factory, Command, Adaptor, Iterator</strong></td><td>排除 <strong>Singleton</strong>、Simple Factory</td></tr>
+</tbody></table>
+<hr>
+<h2>板块 4 · 简答 / 画图 / 计算大题考场照抄模板</h2>
+<h3>4.1 质量属性场景（Quality Attribute Scenario）6 要素模板</h3>
+<pre><code>
+[Source of stimulus] ──(Stimulus)──▶ [Artifact] (in Environment) ──▶ [Response] ──▶ [Response measure]
+</code></pre>
+<ul>
+<li class="searchable"><strong>考场照抄英文填空</strong>：</li>
+</ul>
+<p>  1. <strong>Source of stimulus</strong>：End user / External system / Hardware failure</p>
+<p>  2. <strong>Stimulus</strong>：Unanticipated message / Component crash / 1000 concurrent requests</p>
+<p>  3. <strong>Environment</strong>：Normal operation / Peak load / Degraded mode</p>
+<p>  4. <strong>Artifact</strong>：System / Specific module / Database</p>
+<p>  5. <strong>Response</strong>：System detects fault, switches to backup, logs error</p>
+<p>  6. <strong>Response measure</strong>：Within 2 seconds / 99.99% availability / Zero data loss</p>
+<h3>4.2 可变性成本公式（Variability Cost Formula）</h3>
+<ul>
+<li class="searchable"><strong>公式</strong>：<code>N × cost1</code> 与 <code>cost2 + (N × cost3)</code> 比较大小（<code>N</code> 为预测变更次数）。</li>
+<li class="searchable"><strong>步骤</strong>：代入题目给的 <code>N</code>（如 <code>N=5</code>），分别算出方案 A/B/C/D 的总成本，选<strong>数值最小</strong>的方案。</li>
+</ul>
+<h3>4.3 ADD（Attribute-Driven Design）5 步答题模板</h3>
+<ul>
+<li class="searchable"><strong>Choose an element</strong> of the system to decompose（选择待分解系统元素）；</li>
+<li class="searchable"><strong>Identify ASRs</strong>（架构重要需求）for the chosen element；</li>
+<li class="searchable"><strong>Generate a design solution</strong>（选择架构模式/战术）for the chosen element；</li>
+<li class="searchable"><strong>Verify / Test the design solution</strong> against ASRs（验证/测试设计是否满足需求）；</li>
+<li class="searchable"><strong>Repeat (Iterator)</strong> steps 1–4 for remaining elements until all ASRs are satisfied。</li>
+</ul>
+<h3>4.4 ATAM 评估答题模板</h3>
+<ul>
+<li class="searchable"><strong>Sensitivity point（敏感点）</strong>：影响<strong>单个</strong>质量属性的关键参数（例如：冗余节点数影响 Availability）。</li>
+<li class="searchable"><strong>Tradeoff point（权衡点）</strong>：同时影响<strong>多个相互冲突</strong>质量属性的参数（例如：强加密算法提升 Security，但降低 Performance）。</li>
+<li class="searchable"><strong>15 次思考题高频精华</strong>：</li>
+</ul>
+<p>  - 分层架构优点：关注点分离、可复用；缺点：性能开销、跨层调用破坏隔离；</p>
+<p>  - 微服务优点：独立部署、技术异构；缺点：分布式事务、网络延迟、运维复杂度；</p>
+<p>  - 技术债务：短期妥协换交付速度，靠重构、解耦与自动化测试偿还。</p>
+<hr>
+<h2>板块 5 · 四天急救复习勾选表（12/17 – 12/20）</h2>
+<ul>
+<li class="searchable">[ ] <strong>Day 1（12/17）</strong>：主攻第 11–12 讲（虚拟化硬件清单、Pattern 4 要素、Map-Reduce=Allocation、Broker 4 弱点、C/S &amp; P2P=Request/Reply）+ 刷小测 3/4 错题。</li>
+<li class="searchable">[ ] <strong>Day 2（12/18）</strong>：主攻第 13–15 讲（开闭原则总纲与 Singleton 反例、ADD 5 步宽口径、ATAM 敏感点/权衡点、CBAM ROI）+ 刷小测 5 与第 15 讲自测。</li>
+<li class="searchable">[ ] <strong>Day 3（12/19）</strong>：主攻第 1–10 讲（三大结构、McCall 三子域、可用性 99.99%、7 大 QA 战术、6 要素场景画法）+ 刷小测 1 与半期错题。</li>
+<li class="searchable">[ ] <strong>Day 4（12/20）</strong>：通背板块 1 A–Z 高频词 + 板块 3 全部 14 道错题速查 + 模拟 2 套大题模板，<strong>双面打印本宝典装入考场袋</strong>。</li>
+</ul></main>
+  <script>
+    (function () {
+      const inp = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const rows = Array.from(document.querySelectorAll('.searchable'));
+      inp.addEventListener('input', () => {
+        const v = inp.value.trim().toLowerCase();
+        if (v.length < 2) {
+          rows.forEach((r) => r.classList.remove('hidden-row', 'hit'));
+          cnt.textContent = '';
+          return;
+        }
+        let n = 0;
+        rows.forEach((r) => {
+          const ok = r.textContent.toLowerCase().includes(v);
+          r.classList.toggle('hidden-row', !ok);
+          r.classList.toggle('hit', ok);
+          if (ok) n++;
+        });
+        cnt.textContent = '命中 ' + n + ' 条';
+      });
+    })();
+  </script>
+</body>
+</html>
