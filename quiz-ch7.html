@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 7 章测验：ADD 与架构评估（20 题） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 7 章测验：ADD 与架构评估（20 题）</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="ch7-add-atam-cbam.html">📖 回看第 7 章讲义</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+  <main>
+    <h1>第 7 章测验：ADD 与架构评估（20 题）</h1>
+    
+    <div id="quiz-root"></div>
+    <section class="next-cta no-print" style="margin-top:20px;">
+      <div><strong>🚀 下一步推荐</strong><div class="exp">错题已自动同步至错题本，可随时集中重刷。</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="stage3-exam.html">进入阶段三综合模考 →</a>
+        
+      </div>
+    </section>
+  </main>
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    const QUESTIONS = [
+  {
+    "id": "c7_1",
+    "type": "single",
+    "lecture": "L14",
+    "badge": "小测5原题",
+    "q": "What does drive the architectural design in ADD method?",
+    "zh": "在 ADD 方法中，什么驱动架构设计？",
+    "options": [
+      "Code",
+      "ASR",
+      "UI",
+      "Database"
+    ],
+    "answer": "B",
+    "explanation": "ASR（Architecturally Significant Requirements）驱动架构设计。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-1",
+    "refLabel": "回看 ADD"
+  },
+  {
+    "id": "c7_2",
+    "type": "single",
+    "lecture": "L14",
+    "badge": "小测5原题",
+    "q": "In the ADD design method, what strategy of iteration will be used in general context?",
+    "zh": "ADD 方法在一般上下文中使用什么迭代策略？",
+    "options": [
+      "Depth first",
+      "Breadth first",
+      "Random",
+      "Waterfall"
+    ],
+    "answer": "B",
+    "explanation": "Breadth first（广度优先）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-1",
+    "refLabel": "回看 ADD 策略"
+  },
+  {
+    "id": "c7_3",
+    "type": "multi",
+    "lecture": "L14",
+    "badge": "历史错题",
+    "q": "Which steps does ADD method include?",
+    "zh": "ADD 方法包含哪些步骤？",
+    "options": [
+      "Choose an element of the system to design",
+      "Identify the ASRs for the chosen element",
+      "Generate a design solution for the chosen element",
+      "Test the design solution",
+      "Iterator"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "explanation": "命题采用宽口径，5 项全选（小测 5 多选 1 错题，含 Test 与 Iterator）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-3",
+    "refLabel": "回看 ADD 5 步"
+  },
+  {
+    "id": "c7_4",
+    "type": "multi",
+    "lecture": "L14",
+    "badge": "小测5原题",
+    "q": "Which collateral can be included when you initialize design hypothesis?",
+    "zh": "初始化设计假设时可以包含哪些参考物？",
+    "options": [
+      "Existing systems",
+      "Frameworks available to the project",
+      "Known architecture patterns",
+      "Domain decomposition",
+      "Previous code"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "4 项（Existing systems、Frameworks、Known patterns、Domain decomposition），不含 Previous code。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-2",
+    "refLabel": "回看初始假设"
+  },
+  {
+    "id": "c7_5",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "Architecture evaluation usually takes one of how many forms?",
+    "zh": "架构评估通常采用几种形式之一？",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": "B",
+    "explanation": "3 种形式：by the designer / by peers / by outsiders。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-1",
+    "refLabel": "回看评估形式"
+  },
+  {
+    "id": "c7_6",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "Evaluation by the designer is which part of the generate-and-test approach?",
+    "zh": "设计者自评属于 generate-and-test 方法的哪一部分？",
+    "options": [
+      "generate",
+      "test",
+      "document",
+      "maintain"
+    ],
+    "answer": "B",
+    "explanation": "属于 test 环节。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-1",
+    "refLabel": "回看评估形式"
+  },
+  {
+    "id": "c7_7",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "How many people does the ATAM evaluation team usually consist of?",
+    "zh": "ATAM 评估团队通常由多少人组成？",
+    "options": [
+      "One to two",
+      "Three to five",
+      "Six to eight",
+      "More than ten"
+    ],
+    "answer": "B",
+    "explanation": "通常为 3–5 人。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-2",
+    "refLabel": "回看 ATAM 团队"
+  },
+  {
+    "id": "c7_8",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "How many phases does an ATAM-based evaluation include?",
+    "zh": "基于 ATAM 的评估包含几个阶段？",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Nine"
+    ],
+    "answer": "C",
+    "explanation": "4 个阶段（Phases），9 个步骤（Steps）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-3",
+    "refLabel": "回看 ATAM 阶段"
+  },
+  {
+    "id": "c7_9",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "An architectural decision that has a marked effect on MORE THAN ONE quality attribute is called:",
+    "zh": "对超过一个质量属性有显著影响的架构决策称为：",
+    "options": [
+      "sensitivity point",
+      "tradeoff point",
+      "risk",
+      "nonrisk"
+    ],
+    "answer": "B",
+    "explanation": "Tradeoff point（权衡点）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-5",
+    "refLabel": "回看权衡点"
+  },
+  {
+    "id": "c7_10",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "In the CBAM, the value for cost (VFC) of an architectural strategy is calculated as:",
+    "zh": "在 CBAM 中，架构策略的性价比（VFC）如何计算？",
+    "options": [
+      "cost / benefit",
+      "benefit / cost",
+      "benefit * cost",
+      "benefit - cost"
+    ],
+    "answer": "B",
+    "explanation": "VFC = benefit / cost。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-6",
+    "refLabel": "回看 CBAM"
+  },
+  {
+    "id": "c7_11",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "In CBAM, scenarios commonly include stimulus, environment and:",
+    "zh": "在 CBAM 中，场景通常包含刺激、环境和：",
+    "options": [
+      "response",
+      "artifact",
+      "tactic",
+      "weight"
+    ],
+    "answer": "A",
+    "explanation": "包含 stimulus、environment 和 response。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-6",
+    "refLabel": "回看 CBAM"
+  },
+  {
+    "id": "c7_12",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "The root node of a quality attribute utility tree is:",
+    "zh": "质量属性效用树的根节点是：",
+    "options": [
+      "performance",
+      "utility",
+      "a scenario",
+      "availability"
+    ],
+    "answer": "B",
+    "explanation": "根节点是 utility。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-4",
+    "refLabel": "回看效用树"
+  },
+  {
+    "id": "c7_13",
+    "type": "multi",
+    "lecture": "L15",
+    "badge": "第15讲",
+    "q": "Which priority pairs in a Utility Tree does ATAM focus on?",
+    "zh": "效用树中 ATAM 重点关注哪些优先级组合？",
+    "options": [
+      "(H, H)",
+      "(H, M)",
+      "(M, H)",
+      "(L, L)",
+      "(M, L)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "只关心 (H,H)、(H,M)、(M,H)。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-4",
+    "refLabel": "回看效用树"
+  },
+  {
+    "id": "c7_14",
+    "type": "tf",
+    "lecture": "L15",
+    "badge": "第15讲",
+    "q": "ATAM focuses on technical tradeoffs of the product itself, whereas CBAM focuses on economic factors such as cost and benefit.",
+    "zh": "ATAM 关注产品本身的技术权衡，而 CBAM 关注成本与收益等经济因素。",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "正确。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-6",
+    "refLabel": "回看 ATAM vs CBAM"
+  },
+  {
+    "id": "c7_15",
+    "type": "tf",
+    "lecture": "L15",
+    "badge": "第15讲",
+    "q": "In CBAM Utility-Response Curve, worst-case is 0 and best-case is 100.",
+    "zh": "在 CBAM 效用-响应曲线中，worst-case 为 0，best-case 为 100。",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "正确。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-6",
+    "refLabel": "回看 URC"
+  },
+  {
+    "id": "c7_16",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "第15讲",
+    "q": "Which of the following is NOT one of the 5 roles in an ATAM evaluation team?",
+    "zh": "以下哪项不是 ATAM 评估团队的 5 个角色之一？",
+    "options": [
+      "Team Leader",
+      "Scenario Scribe",
+      "Questioner",
+      "Database Administrator"
+    ],
+    "answer": "D",
+    "explanation": "5 个角色是 Team Leader、Evaluation Leader、Scenario Scribe、Proceedings Scribe、Questioner。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-2",
+    "refLabel": "回看 5 角色"
+  },
+  {
+    "id": "c7_17",
+    "type": "short",
+    "lecture": "L14",
+    "badge": "L14思考题",
+    "q": "简答：ADD 方法的核心输入、5 个步骤与迭代策略是什么？",
+    "zh": "说明 ADD 的驱动力、5 步流程与迭代策略。",
+    "rubric": [
+      {
+        "point": "ASR 驱动、广度优先（Breadth first）",
+        "weight": "40%"
+      },
+      {
+        "point": "5 步：选元素->识别ASR->生成并测试方案->记录剩余需求->重复",
+        "weight": "60%"
+      }
+    ],
+    "answer": "ADD 由 ASR 驱动，采用 Breadth first 迭代策略。5 步：1) 选定元素；2) 识别 ASR；3) 生成并测试设计方案；4) 记录剩余需求；5) 重复步骤 1-4。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-3",
+    "refLabel": "回看 ADD"
+  },
+  {
+    "id": "c7_18",
+    "type": "short",
+    "lecture": "L15",
+    "badge": "L15思考题",
+    "q": "简答：区分 Sensitivity Point 与 Tradeoff Point，并各举一例。",
+    "zh": "对比敏感点与权衡点。",
+    "rubric": [
+      {
+        "point": "敏感点仅显著影响单一质量属性",
+        "weight": "50%"
+      },
+      {
+        "point": "权衡点同时显著影响多个质量属性（常此消彼长）",
+        "weight": "50%"
+      }
+    ],
+    "answer": "敏感点只显著影响一个质量属性（如密钥长度影响 Security）；权衡点同时显著影响超过一个质量属性（如加密强度同时影响 Security 与 Performance）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-5",
+    "refLabel": "回看四概念"
+  },
+  {
+    "id": "c7_19",
+    "type": "short",
+    "lecture": "L15",
+    "badge": "L15思考题",
+    "q": "简答：ATAM 效用树（Utility Tree）的结构与优先级筛选规则。",
+    "zh": "说明效用树的节点层级与 (H/M/L) 筛选规则。",
+    "rubric": [
+      {
+        "point": "根=utility，中层=质量属性，叶子=场景",
+        "weight": "50%"
+      },
+      {
+        "point": "按(重要性, 难度)打分，只关注 (H,H)(H,M)(M,H)",
+        "weight": "50%"
+      }
+    ],
+    "answer": "根为 utility，中间层为质量属性，叶子为具体场景；按(业务重要性, 技术难度)打 H/M/L，重点关注 (H,H)、(H,M)、(M,H)。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-4",
+    "refLabel": "回看效用树"
+  },
+  {
+    "id": "c7_20",
+    "type": "short",
+    "lecture": "L15",
+    "badge": "L15思考题",
+    "q": "简答：ATAM 与 CBAM 的核心区别是什么？CBAM 如何选型？",
+    "zh": "对比 ATAM 与 CBAM，并写出 VFC 公式。",
+    "rubric": [
+      {
+        "point": "ATAM 关注技术权衡；CBAM 关注经济性",
+        "weight": "50%"
+      },
+      {
+        "point": "CBAM 按 VFC = benefit / cost 在成本约束下选策略",
+        "weight": "50%"
+      }
+    ],
+    "answer": "ATAM 关注产品本身的技术权衡；CBAM 引入成本、收益等经济因素，用 URC 计算期望效用，按 VFC = benefit / cost 在预算内选择最优策略。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-6",
+    "refLabel": "回看 CBAM"
+  }
+];
+    (function () {
+      const root = document.getElementById('quiz-root');
+      let curMode = 'practice';
+      function mount() {
+        QuizHub.renderQuiz(root, { quizId: 'quiz_ch7', title: '第 7 章测验：ADD 与架构评估（20 题）', mode: curMode, durationMinutes: 30, questions: QUESTIONS });
+      }
+      if ('practice' === 'exam') {
+        const bP = document.getElementById('m-practice');
+        const bE = document.getElementById('m-exam');
+        bP.addEventListener('click', () => { curMode = 'practice'; bP.className = 'btn btn-primary'; bE.className = 'btn'; mount(); });
+        bE.addEventListener('click', () => { curMode = 'exam'; bE.className = 'btn btn-primary'; bP.className = 'btn'; mount(); });
+      }
+      mount();
+    })();
+  </script>
+</body>
+</html>

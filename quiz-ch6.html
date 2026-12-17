@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 6 章测验：设计模式与开闭原则（15 题） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 6 章测验：设计模式与开闭原则（15 题）</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="ch6-design-patterns.html">📖 回看第 6 章讲义</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+  <main>
+    <h1>第 6 章测验：设计模式与开闭原则（15 题）</h1>
+    
+    <div id="quiz-root"></div>
+    <section class="next-cta no-print" style="margin-top:20px;">
+      <div><strong>🚀 下一步推荐</strong><div class="exp">错题已自动同步至错题本，可随时集中重刷。</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="ch7-add-atam-cbam.html">下一章：ADD 与架构评估 →</a>
+        
+      </div>
+    </section>
+  </main>
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    const QUESTIONS = [
+  {
+    "id": "c6_1",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "小测5原题",
+    "q": "What purpose is behavioral design pattern?",
+    "zh": "行为型设计模式的目的是什么？",
+    "options": [
+      "Compose object",
+      "Create object",
+      "Transfer the complex control flows to relationship among objects",
+      "Deploy object"
+    ],
+    "answer": "C",
+    "explanation": "将复杂控制流转化为对象之间的关系。",
+    "refUrl": "ch6-design-patterns.html#sec-13-2",
+    "refLabel": "回看三类模式"
+  },
+  {
+    "id": "c6_2",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "小测5原题",
+    "q": "What is the correct order creating object in command design pattern?",
+    "zh": "命令模式中创建对象的正确顺序是？",
+    "options": [
+      "Client -> invoker -> command -> receiver",
+      "Client -> receiver -> command -> invoker",
+      "Invoker -> command -> receiver -> client",
+      "Receiver -> client -> invoker -> command"
+    ],
+    "answer": "B",
+    "explanation": "Client -> receiver -> command -> invoker。",
+    "refUrl": "ch6-design-patterns.html#sec-13-7",
+    "refLabel": "回看 Command"
+  },
+  {
+    "id": "c6_3",
+    "type": "multi",
+    "lecture": "L13",
+    "badge": "历史错题",
+    "q": "Which following design patterns satisfy the open and close principle?",
+    "zh": "以下哪些设计模式满足开闭原则？",
+    "options": [
+      "Factory",
+      "Command",
+      "Adaptor",
+      "Iterator",
+      "Singleton"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "Factory、Command、Adaptor、Iterator 均满足；Singleton 不提开闭原则（小测 5 多选 2 错题）。",
+    "refUrl": "ch6-design-patterns.html#sec-13-4",
+    "refLabel": "回看开闭原则"
+  },
+  {
+    "id": "c6_4",
+    "type": "multi",
+    "lecture": "L13",
+    "badge": "小测5原题",
+    "q": "Which following patterns belong to the structural design pattern?",
+    "zh": "以下哪些属于结构型设计模式？",
+    "options": [
+      "Composite",
+      "Adaptor",
+      "Facade",
+      "Factory",
+      "Visitor"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Composite、Adaptor、Facade 属结构型；Factory 属创建型，Visitor 属行为型。",
+    "refUrl": "ch6-design-patterns.html#sec-13-2",
+    "refLabel": "回看三类模式"
+  },
+  {
+    "id": "c6_5",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "Which factory pattern uses a static factory() method and violates the open-closed principle when adding new products?",
+    "zh": "哪种工厂使用静态 factory() 方法且新增产品时违反开闭原则？",
+    "options": [
+      "Simple Factory",
+      "Factory Method",
+      "Abstract Factory",
+      "Singleton"
+    ],
+    "answer": "A",
+    "explanation": "Simple Factory 使用静态方法，新增产品需修改工厂类。",
+    "refUrl": "ch6-design-patterns.html#sec-13-3",
+    "refLabel": "回看三种工厂"
+  },
+  {
+    "id": "c6_6",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "In Composite pattern, which implementation declares add() and remove() only in the Composite class?",
+    "zh": "在组合模式中，只在 Composite 类中声明 add() 和 remove() 的是哪种实现？",
+    "options": [
+      "Transparent mode",
+      "Safe mode",
+      "Lazy mode",
+      "Singleton mode"
+    ],
+    "answer": "B",
+    "explanation": "Safe mode（安全式）只在 Composite 中定义管理方法。",
+    "refUrl": "ch6-design-patterns.html#sec-13-5",
+    "refLabel": "回看组合模式"
+  },
+  {
+    "id": "c6_7",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "Which pattern converts the interface of a class into another interface clients expect?",
+    "zh": "哪种模式将一个类的接口转换成客户端期望的另一个接口？",
+    "options": [
+      "Facade",
+      "Adaptor",
+      "Observer",
+      "Strategy"
+    ],
+    "answer": "B",
+    "explanation": "Adaptor（适配器模式）。",
+    "refUrl": "ch6-design-patterns.html#sec-13-6",
+    "refLabel": "回看 Adaptor"
+  },
+  {
+    "id": "c6_8",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "Which pattern provides a unified simplified interface to a set of interfaces in a subsystem?",
+    "zh": "哪种模式为子系统中的一组接口提供统一的高层简化接口？",
+    "options": [
+      "Facade",
+      "Composite",
+      "Visitor",
+      "Iterator"
+    ],
+    "answer": "A",
+    "explanation": "Facade（外观模式）。",
+    "refUrl": "ch6-design-patterns.html#sec-13-6",
+    "refLabel": "回看 Facade"
+  },
+  {
+    "id": "c6_9",
+    "type": "tf",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "Abstract Factory satisfies the open-closed principle when adding a new product family, but violates it when adding a new product level.",
+    "zh": "抽象工厂增加新产品族时满足开闭原则，增加新产品等级时违反开闭原则。",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "正确。",
+    "refUrl": "ch6-design-patterns.html#sec-13-3",
+    "refLabel": "回看三种工厂"
+  },
+  {
+    "id": "c6_10",
+    "type": "tf",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "Architectural patterns and design patterns differ primarily in the granularity of design they address.",
+    "zh": "架构模式与设计模式的主要区别在于它们作用的粒度不同。",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "正确，架构模式管总体结构，设计模式管局部实现。",
+    "refUrl": "ch6-design-patterns.html#sec-13-1",
+    "refLabel": "回看粒度差异"
+  },
+  {
+    "id": "c6_11",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "Which behavioral pattern defines a one-to-many dependency so that when one object changes state, all dependents are notified?",
+    "zh": "哪种行为型模式定义了一对多依赖，使一个对象状态改变时所有依赖者自动收到通知？",
+    "options": [
+      "Strategy",
+      "Observer",
+      "Command",
+      "Visitor"
+    ],
+    "answer": "B",
+    "explanation": "Observer（观察者模式）。",
+    "refUrl": "ch6-design-patterns.html#sec-13-8",
+    "refLabel": "回看 Observer"
+  },
+  {
+    "id": "c6_12",
+    "type": "short",
+    "lecture": "L13",
+    "badge": "作业13原题",
+    "q": "名词解释：Behavioral design pattern",
+    "zh": "解释行为型设计模式的定义与核心思想。",
+    "rubric": [
+      {
+        "point": "关心对象之间的责任分配与交互",
+        "weight": "50%"
+      },
+      {
+        "point": "将复杂控制流转化为对象之间的关系",
+        "weight": "50%"
+      }
+    ],
+    "answer": "关心对象之间的责任分配与交互，把运行时难以跟踪的复杂控制流转化为对象之间的关系。代表：Command、Iterator、Visitor。",
+    "refUrl": "ch6-design-patterns.html#sec-13-2",
+    "refLabel": "回看三类模式"
+  },
+  {
+    "id": "c6_13",
+    "type": "short",
+    "lecture": "L13",
+    "badge": "作业13原题",
+    "q": "简答：设计模式和构架模式的关系。",
+    "zh": "比较设计模式与架构模式的异同。",
+    "rubric": [
+      {
+        "point": "相同点：都是可复用的设计经验",
+        "weight": "40%"
+      },
+      {
+        "point": "不同点：作用粒度不同（架构=总体，设计=局部）",
+        "weight": "60%"
+      }
+    ],
+    "answer": "两者都是可复用的软件设计经验；区别在于作用粒度不同：架构模式是高层设计，适用于总体结构；设计模式适用于局部实现。",
+    "refUrl": "ch6-design-patterns.html#sec-13-1",
+    "refLabel": "回看粒度差异"
+  },
+  {
+    "id": "c6_14",
+    "type": "short",
+    "lecture": "L13",
+    "badge": "作业13原题",
+    "q": "简答：简单工厂、工厂、抽象工厂的差异。",
+    "zh": "对比三种工厂模式的实现与开闭原则表现。",
+    "rubric": [
+      {
+        "point": "简单工厂：单类静态方法，不满足 OCP",
+        "weight": "33%"
+      },
+      {
+        "point": "工厂模式：创造者层次+多态，满足 OCP",
+        "weight": "33%"
+      },
+      {
+        "point": "抽象工厂：一组创造者对一组产品族，加族易加等级难",
+        "weight": "34%"
+      }
+    ],
+    "answer": "简单工厂用静态 factory()，加产品需改代码（不满足 OCP）；工厂模式用创造者层次与多态，满足 OCP；抽象工厂对应多个产品族，加产品族满足 OCP，加产品等级需改所有工厂。",
+    "refUrl": "ch6-design-patterns.html#sec-13-3",
+    "refLabel": "回看三种工厂"
+  },
+  {
+    "id": "c6_15",
+    "type": "short",
+    "lecture": "L13",
+    "badge": "作业13原题",
+    "q": "简答：组合模式的原理（含 4 角色与安全/透明式）。",
+    "zh": "说明组合模式的核心原理、4 个角色及两种实现方式。",
+    "rubric": [
+      {
+        "point": "树形结构，整体与部分同等看待",
+        "weight": "30%"
+      },
+      {
+        "point": "4 角色：Component、Leaf、Composite、Client",
+        "weight": "40%"
+      },
+      {
+        "point": "安全式 vs 透明式区别",
+        "weight": "30%"
+      }
+    ],
+    "answer": "将对象组合成树形结构，统一整体与部分接口。4 角色：Component、Leaf、Composite、Client。安全式只在 Composite 中定义 add/remove；透明式在 Component 中定义，接口一致但 Leaf 有风险。",
+    "refUrl": "ch6-design-patterns.html#sec-13-5",
+    "refLabel": "回看组合模式"
+  }
+];
+    (function () {
+      const root = document.getElementById('quiz-root');
+      let curMode = 'practice';
+      function mount() {
+        QuizHub.renderQuiz(root, { quizId: 'quiz_ch6', title: '第 6 章测验：设计模式与开闭原则（15 题）', mode: curMode, durationMinutes: 30, questions: QUESTIONS });
+      }
+      if ('practice' === 'exam') {
+        const bP = document.getElementById('m-practice');
+        const bE = document.getElementById('m-exam');
+        bP.addEventListener('click', () => { curMode = 'practice'; bP.className = 'btn btn-primary'; bE.className = 'btn'; mount(); });
+        bE.addEventListener('click', () => { curMode = 'exam'; bE.className = 'btn btn-primary'; bP.className = 'btn'; mount(); });
+      }
+      mount();
+    })();
+  </script>
+</body>
+</html>

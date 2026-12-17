@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 9–10 讲章节测验（15 题） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段二 · L7–L10</span>
+      <span>/</span>
+      <strong>第 9–10 讲章节测验（15 题）</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="ch4-usability-atc.html">📖 回看 Ch4 讲义</a>
+      <a class="btn" href="wrongbook.html">📌 错题本</a>
+      <a class="btn btn-primary" href="stage2-exam.html">进入阶段二模考 →</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>第 9–10 讲章节测验（15 题）</h1>
+    
+    <div id="quiz-root"></div>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+  {
+    "id": "c4_1",
+    "type": "single",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Usability measures how easy it is for a user to accomplish a desired task and ____.",
+    "zh": "易用性衡量用户完成目标任务的容易程度以及____。",
+    "options": [
+      "hardware cost",
+      "the kind of user support the system provides",
+      "network bandwidth",
+      "lines of code"
+    ],
+    "answer": "B",
+    "explanation": "两个得分点：完成任务容易程度（60%）+ 系统提供的支持类型（40%）。",
+    "refUrl": "ch4-usability-atc.html#sec-9-1",
+    "refLabel": "回看易用性"
+  },
+  {
+    "id": "c4_2",
+    "type": "multi",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Which tactics belong to Support User Initiative in Usability?",
+    "zh": "以下哪些属于易用性中“支持用户主动性”的战术？",
+    "options": [
+      "Cancel",
+      "Undo",
+      "Pause/Resume",
+      "Maintain Task Model"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Maintain Task Model 属于支持系统主动性（Support System Initiative）。",
+    "refUrl": "ch4-usability-atc.html#sec-9-2",
+    "refLabel": "回看易用性战术"
+  },
+  {
+    "id": "c4_3",
+    "type": "single",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "In cloud computing, Elasticity is defined as ____.",
+    "zh": "在云计算中，弹性（Elasticity）定义为____。",
+    "options": [
+      "vertical scaling only",
+      "horizontal scalability allowing add/remove VMs",
+      "static partitioning",
+      "encryption strength"
+    ],
+    "answer": "B",
+    "explanation": "弹性是云环境中的水平可伸缩性属性，允许按需增删虚拟机。",
+    "refUrl": "ch4-usability-atc.html#sec-9-3",
+    "refLabel": "回看弹性"
+  },
+  {
+    "id": "c4_4",
+    "type": "single",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "For flight control software, when Usability conflicts with Performance, which one takes priority?",
+    "zh": "对于飞行控制软件，当易用性与性能冲突时优先保证哪一项？",
+    "options": [
+      "Usability",
+      "Performance",
+      "Portability",
+      "Style"
+    ],
+    "answer": "B",
+    "explanation": "实时性要求极高的飞行控制软件必须优先保证 Performance。",
+    "refUrl": "ch4-usability-atc.html#sec-9-4",
+    "refLabel": "回看权衡"
+  },
+  {
+    "id": "c4_5",
+    "type": "multi",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Which are the four categories of Security tactics?",
+    "zh": "安全性战术的四大分类是什么？",
+    "options": [
+      "Detect attacks",
+      "Resist attacks",
+      "React to attacks",
+      "Recover from attacks"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "Detect / Resist / React / Recover 四大类全选。",
+    "refUrl": "ch4-usability-atc.html#sec-9-5",
+    "refLabel": "回看安全性"
+  },
+  {
+    "id": "c4_6",
+    "type": "multi",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Which tactics belong to Testability?",
+    "zh": "以下哪些属于可测试性（Testability）战术？",
+    "options": [
+      "Record/Playback",
+      "Specialized interfaces",
+      "Limit structural complexity",
+      "Scale Rollouts"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Scale Rollouts 属于 Deployability。",
+    "refUrl": "ch4-usability-atc.html#sec-9-5",
+    "refLabel": "回看可测试性"
+  },
+  {
+    "id": "c4_7",
+    "type": "multi",
+    "lecture": "L10",
+    "badge": "作业10原题",
+    "q": "Which mechanisms are used in ATC (ISSS) to achieve high availability?",
+    "zh": "ATC 空中交通管制系统采用了哪些机制实现高可用？",
+    "options": [
+      "Dual redundant hardware & parallel networks",
+      "PAS and SAS separation",
+      "Heartbeat and state resynchronization",
+      "Single unbacked server"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "双冗余硬件、并行网络、PAS/SAS 主从分离、心跳与状态重同步。",
+    "refUrl": "ch4-usability-atc.html#sec-10-2",
+    "refLabel": "回看 ATC 案例"
+  },
+  {
+    "id": "c4_8",
+    "type": "tf",
+    "lecture": "L10",
+    "badge": "作业10原题",
+    "q": "If ATC did not need to support availability, it would still require PAS and SAS separation.",
+    "zh": "判断：如果 ATC 不需要支持可用性，它仍然需要 PAS 与 SAS 分离。",
+    "answer": "B",
+    "explanation": "错误。不支持可用性时不再有 PAS 与 SAS 的区分，系统会变简单。",
+    "refUrl": "ch4-usability-atc.html#sec-10-3",
+    "refLabel": "回看 ATC 对比"
+  },
+  {
+    "id": "c4_9",
+    "type": "single",
+    "lecture": "L10",
+    "badge": "第10讲",
+    "q": "In ATC process view, what do PAS and SAS stand for?",
+    "zh": "在 ATC 进程视图中，PAS 和 SAS 代表什么？",
+    "options": [
+      "Public/Static",
+      "Primary Address Space / Standby Address Space",
+      "Parallel/Serial",
+      "Process/System"
+    ],
+    "answer": "B",
+    "explanation": "主地址空间（PAS）与从/备地址空间（SAS）。",
+    "refUrl": "ch4-usability-atc.html#sec-10-2",
+    "refLabel": "回看 ATC 视图"
+  },
+  {
+    "id": "c4_10",
+    "type": "tf",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "Supporting usability tactics usually consumes extra resources and may reduce performance.",
+    "zh": "判断：支持易用性的战术通常会消耗额外资源并可能降低性能。",
+    "answer": "A",
+    "explanation": "正确。二者在资源消耗上存在互斥，需要权衡。",
+    "refUrl": "ch4-usability-atc.html#sec-9-4",
+    "refLabel": "回看权衡"
+  },
+  {
+    "id": "c4_11",
+    "type": "single",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Which architectural quality attribute is listed in ISO/IEC 25010 / Lecture 9 alongside Effectiveness and Efficiency?",
+    "zh": "与 Effectiveness、Efficiency 并列的架构质量属性是？",
+    "options": [
+      "Conceptual integrity / Freedom from risk",
+      "Compilation speed",
+      "Font size",
+      "Disk brand"
+    ],
+    "answer": "A",
+    "explanation": "小测 3 单选 4：Effectiveness、Efficiency、Conceptual integrity、Freedom from risk。",
+    "refUrl": "ch4-usability-atc.html#sec-9-5",
+    "refLabel": "回看第9讲"
+  },
+  {
+    "id": "c4_12",
+    "type": "short",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "名词解释：Usability（易用性）与 Elasticity（弹性）。",
+    "answer": "Usability：用户完成目标任务的容易程度（60%）及系统提供的支持类型（40%）。Elasticity：云环境中的水平可伸缩性属性，允许按需增删虚拟机。",
+    "rubric": [
+      "Usability 两个得分点 (50%)",
+      "Elasticity 水平可伸缩性+增删VM (50%)"
+    ],
+    "refUrl": "ch4-usability-atc.html#sec-9-1",
+    "refLabel": "回看第9讲"
+  },
+  {
+    "id": "c4_13",
+    "type": "short",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "简答：如何权衡易用性（Usability）和性能（Performance）质量属性？请举例说明。",
+    "answer": "二者相互排斥（易用性战术消耗更多资源从而降低性能）。一般软件在性能下降不明显时优先易用性；飞行控制软件等对性能要求极高的系统以性能为主。",
+    "rubric": [
+      "互斥关系说明 (40%)",
+      "取舍原则 (30%)",
+      "具体软件举例（如飞控 vs 通用App）(30%)"
+    ],
+    "refUrl": "ch4-usability-atc.html#sec-9-4",
+    "refLabel": "回看权衡"
+  },
+  {
+    "id": "c4_14",
+    "type": "short",
+    "lecture": "L10",
+    "badge": "作业10原题",
+    "q": "简答：ATC（ISSS）如何实现高可用性？使用了哪些战术？",
+    "answer": "物理视图采用分布式双冗余硬件与并行网络；进程视图采用 PAS/SAS 主从分离；容错视图采用分层容错、硬件/软件冗余、心跳、状态重同步与异常检测（答题需附构架简图）。",
+    "rubric": [
+      "物理/容错视图与冗余机制 (40%)",
+      "心跳/重同步/异常检测战术 (40%)",
+      "附带构架简图 (20%)"
+    ],
+    "refUrl": "ch4-usability-atc.html#sec-10-2",
+    "refLabel": "回看 ATC"
+  },
+  {
+    "id": "c4_15",
+    "type": "short",
+    "lecture": "L10",
+    "badge": "作业10原题",
+    "q": "简答：如果 ATC 系统不支持可用性，其构架会变成什么样？",
+    "answer": "系统将变得简单易实现：不再有大量冗余战术，不再区分主地址空间（PAS）与从地址空间（SAS），也不再有大量并行网络。",
+    "rubric": [
+      "系统变简单 (25%)",
+      "无冗余战术 (25%)",
+      "无 PAS/SAS 区分 (25%)",
+      "无并行网络 (25%)"
+    ],
+    "refUrl": "ch4-usability-atc.html#sec-10-3",
+    "refLabel": "回看 ATC 对比"
+  }
+];
+      let curMode = 'practice';
+      function mount() {
+        QuizHub.mountQuiz({
+          containerId: 'quiz-root',
+          quizId: 'quiz_ch4',
+          questions: QUESTIONS,
+          mode: curMode,
+          durationMinutes: 25
+        });
+      }
+      const mp = document.getElementById('m-practice');
+      const me = document.getElementById('m-exam');
+      if (mp && me) {
+        mp.addEventListener('click', () => { curMode = 'practice'; mp.className = 'btn btn-primary'; me.className = 'btn'; mount(); });
+        me.addEventListener('click', () => { curMode = 'exam'; me.className = 'btn btn-primary'; mp.className = 'btn'; mount(); });
+      }
+      mount();
+    })();
+  </script>
+</body>
+</html>

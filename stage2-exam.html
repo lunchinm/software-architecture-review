@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阶段二综合模考（L7–L10 · 20 题） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段二 · L7–L10</span>
+      <span>/</span>
+      <strong>阶段二综合模考（L7–L10 · 20 题）</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="ch4-usability-atc.html">📖 回看讲义</a>
+      <a class="btn" href="wrongbook.html">📌 错题本</a>
+      <a class="btn btn-primary" href="ch5-cloud-patterns.html">进入阶段三 Ch5 →</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>阶段二综合模考（L7–L10 · 20 题）</h1>
+    <div class="no-print" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;">
+         <button id="m-practice" class="btn" type="button">📝 练手模式</button>
+         <button id="m-exam" class="btn btn-primary" type="button">⏱️ 计时模考（25分钟）</button>
+       </div>
+    <div id="quiz-root"></div>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+  {
+    "id": "c3_1",
+    "type": "single",
+    "lecture": "L8",
+    "badge": "小测3原题",
+    "q": "Which modifiability tactics category does \"abstract common services\" tactic belong to?",
+    "zh": "“抽象通用服务”战术属于可修改性的哪一类？",
+    "options": [
+      "Reduce size of a module",
+      "Increase cohesion",
+      "Reduce coupling",
+      "Defer binding"
+    ],
+    "answer": "C",
+    "explanation": "Abstract common services 属于 Reduce coupling（降低耦合）。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-8-2",
+    "refLabel": "回看可修改性战术"
+  },
+  {
+    "id": "c3_2",
+    "type": "single",
+    "lecture": "L8",
+    "badge": "历史错题",
+    "q": "Which quality attribute is the most expensive method that increases user satisfaction?",
+    "zh": "提升用户满意度最贵的质量属性是哪一项？",
+    "options": [
+      "Modifiability",
+      "Availability",
+      "Performance",
+      "Usability"
+    ],
+    "answer": "B",
+    "explanation": "最贵 = Availability（小测 3 单选 3 错题）；最便宜 = Usability。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-8-1",
+    "refLabel": "回看第8讲"
+  },
+  {
+    "id": "c3_3",
+    "type": "multi",
+    "lecture": "L8",
+    "badge": "历史错题",
+    "q": "Which following are the control resource demand performance tactics?",
+    "zh": "以下哪些属于性能的“控制资源需求”战术？",
+    "options": [
+      "Manage sampling rate",
+      "Increase resources",
+      "Reduce overhead",
+      "Bound queue sizes",
+      "Increase resource efficiency"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": "Manage sampling rate、Reduce overhead、Increase resource efficiency 属于控需求；Increase resources 属管资源（小测 3 多选 2 错题）。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-8-5",
+    "refLabel": "回看性能战术"
+  },
+  {
+    "id": "c3_4",
+    "type": "multi",
+    "lecture": "L8",
+    "badge": "小测3原题",
+    "q": "Which questions should be considered when architect plans for modifiability?",
+    "zh": "架构师规划可修改性时应考虑哪些问题？",
+    "options": [
+      "What can be changed?",
+      "When is the change made?",
+      "Who makes change?",
+      "What is the cost of the change?",
+      "What is the likelihood of the change?"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "explanation": "5 个问题全选（小测 3 多选 3）。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-8-1",
+    "refLabel": "回看可修改性"
+  },
+  {
+    "id": "c3_5",
+    "type": "single",
+    "lecture": "L7",
+    "badge": "作业7原题",
+    "q": "Integrability can be thought of as a function of ____.",
+    "zh": "可集成性可以看作____的函数。",
+    "options": [
+      "LOC and classes",
+      "dependency size and dependency distance",
+      "CPU and memory",
+      "cost and schedule"
+    ],
+    "answer": "B",
+    "explanation": "integrability = f(dependency size, dependency distance)。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-7-3",
+    "refLabel": "回看可集成性"
+  },
+  {
+    "id": "c3_6",
+    "type": "single",
+    "lecture": "L7",
+    "badge": "作业7原题",
+    "q": "What is the third category of energy efficiency tactics besides Resource Monitoring and Resource Allocation?",
+    "zh": "除了资源监控与资源分配，能源效率战术的第三类是什么？",
+    "options": [
+      "Reduce resources",
+      "Resource adaptation",
+      "Increase resources",
+      "Defer binding"
+    ],
+    "answer": "B",
+    "explanation": "第三类是 Resource adaptation（资源适配），不是“减少资源”。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-7-2",
+    "refLabel": "回看能效战术"
+  },
+  {
+    "id": "c3_7",
+    "type": "single",
+    "lecture": "L8",
+    "badge": "半期原题",
+    "q": "In Variability Cost Formula (N*cost1 vs cost2 + N*cost3), how to pick when N=5?",
+    "zh": "可变性成本公式中，预测变更 N=5 次时如何选型？",
+    "options": [
+      "Pick the largest cost",
+      "Substitute N=5 and pick the minimum total cost",
+      "Always pick A",
+      "Ignore cost1"
+    ],
+    "answer": "B",
+    "explanation": "代入 N=5 算出总成本，选最小值。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-8-3",
+    "refLabel": "回看成本公式"
+  },
+  {
+    "id": "c3_8",
+    "type": "single",
+    "lecture": "L8",
+    "badge": "作业8原题",
+    "q": "In the performance scenario \"download 50M software\", what should the Artifact be?",
+    "zh": "在“下载 50M 软件”的性能场景中，制品（Artifact）应填什么？",
+    "options": [
+      "App Store System",
+      "Stored software / application",
+      "External user",
+      "Network cable"
+    ],
+    "answer": "B",
+    "explanation": "制品是被处理的对象（存储的软件），不要填“手机应用商店系统”。",
+    "refUrl": "ch3-energy-mod-perf.html#sec-8-6",
+    "refLabel": "回看场景实例"
+  },
+  {
+    "id": "c4_1",
+    "type": "single",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Usability measures how easy it is for a user to accomplish a desired task and ____.",
+    "zh": "易用性衡量用户完成目标任务的容易程度以及____。",
+    "options": [
+      "hardware cost",
+      "the kind of user support the system provides",
+      "network bandwidth",
+      "lines of code"
+    ],
+    "answer": "B",
+    "explanation": "两个得分点：完成任务容易程度（60%）+ 系统提供的支持类型（40%）。",
+    "refUrl": "ch4-usability-atc.html#sec-9-1",
+    "refLabel": "回看易用性"
+  },
+  {
+    "id": "c4_2",
+    "type": "multi",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Which tactics belong to Support User Initiative in Usability?",
+    "zh": "以下哪些属于易用性中“支持用户主动性”的战术？",
+    "options": [
+      "Cancel",
+      "Undo",
+      "Pause/Resume",
+      "Maintain Task Model"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Maintain Task Model 属于支持系统主动性（Support System Initiative）。",
+    "refUrl": "ch4-usability-atc.html#sec-9-2",
+    "refLabel": "回看易用性战术"
+  },
+  {
+    "id": "c4_3",
+    "type": "single",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "In cloud computing, Elasticity is defined as ____.",
+    "zh": "在云计算中，弹性（Elasticity）定义为____。",
+    "options": [
+      "vertical scaling only",
+      "horizontal scalability allowing add/remove VMs",
+      "static partitioning",
+      "encryption strength"
+    ],
+    "answer": "B",
+    "explanation": "弹性是云环境中的水平可伸缩性属性，允许按需增删虚拟机。",
+    "refUrl": "ch4-usability-atc.html#sec-9-3",
+    "refLabel": "回看弹性"
+  },
+  {
+    "id": "c4_4",
+    "type": "single",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "For flight control software, when Usability conflicts with Performance, which one takes priority?",
+    "zh": "对于飞行控制软件，当易用性与性能冲突时优先保证哪一项？",
+    "options": [
+      "Usability",
+      "Performance",
+      "Portability",
+      "Style"
+    ],
+    "answer": "B",
+    "explanation": "实时性要求极高的飞行控制软件必须优先保证 Performance。",
+    "refUrl": "ch4-usability-atc.html#sec-9-4",
+    "refLabel": "回看权衡"
+  },
+  {
+    "id": "c4_5",
+    "type": "multi",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Which are the four categories of Security tactics?",
+    "zh": "安全性战术的四大分类是什么？",
+    "options": [
+      "Detect attacks",
+      "Resist attacks",
+      "React to attacks",
+      "Recover from attacks"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "Detect / Resist / React / Recover 四大类全选。",
+    "refUrl": "ch4-usability-atc.html#sec-9-5",
+    "refLabel": "回看安全性"
+  },
+  {
+    "id": "c4_6",
+    "type": "multi",
+    "lecture": "L9",
+    "badge": "第9讲",
+    "q": "Which tactics belong to Testability?",
+    "zh": "以下哪些属于可测试性（Testability）战术？",
+    "options": [
+      "Record/Playback",
+      "Specialized interfaces",
+      "Limit structural complexity",
+      "Scale Rollouts"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Scale Rollouts 属于 Deployability。",
+    "refUrl": "ch4-usability-atc.html#sec-9-5",
+    "refLabel": "回看可测试性"
+  },
+  {
+    "id": "c4_7",
+    "type": "multi",
+    "lecture": "L10",
+    "badge": "作业10原题",
+    "q": "Which mechanisms are used in ATC (ISSS) to achieve high availability?",
+    "zh": "ATC 空中交通管制系统采用了哪些机制实现高可用？",
+    "options": [
+      "Dual redundant hardware & parallel networks",
+      "PAS and SAS separation",
+      "Heartbeat and state resynchronization",
+      "Single unbacked server"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "双冗余硬件、并行网络、PAS/SAS 主从分离、心跳与状态重同步。",
+    "refUrl": "ch4-usability-atc.html#sec-10-2",
+    "refLabel": "回看 ATC 案例"
+  },
+  {
+    "id": "c4_8",
+    "type": "tf",
+    "lecture": "L10",
+    "badge": "作业10原题",
+    "q": "If ATC did not need to support availability, it would still require PAS and SAS separation.",
+    "zh": "判断：如果 ATC 不需要支持可用性，它仍然需要 PAS 与 SAS 分离。",
+    "answer": "B",
+    "explanation": "错误。不支持可用性时不再有 PAS 与 SAS 的区分，系统会变简单。",
+    "refUrl": "ch4-usability-atc.html#sec-10-3",
+    "refLabel": "回看 ATC 对比"
+  },
+  {
+    "id": "c3_15",
+    "type": "short",
+    "lecture": "L7",
+    "badge": "作业7原题",
+    "q": "名词解释：Integrability（可集成性）。",
+    "answer": "Integrability is about the costs and the technical risks of integration. It is a function of dependency size and dependency distance between units {Ci} and system S; 本质是识别并弥合潜在依赖各元素之间的距离。",
+    "rubric": [
+      "成本与技术风险 (30%)",
+      "依赖规模与依赖距离的函数 (30%)",
+      "识别并弥合元素间距离 (40%)"
+    ],
+    "refUrl": "ch3-energy-mod-perf.html#sec-7-3",
+    "refLabel": "回看可集成性"
+  },
+  {
+    "id": "c3_17",
+    "type": "short",
+    "lecture": "L8",
+    "badge": "作业8原题",
+    "q": "简答：实现可修改性（Modifiability）的三类战术及各自具体手段。",
+    "answer": "高内聚（分解模块、增强语义一致性）；低耦合（封装、使用中间人、限制依赖、重构、抽象通用服务）；推迟绑定时间（组件替换、编译参数化、配置参数更改、资源文件、动态参数改变）。",
+    "rubric": [
+      "三类框架 (30%)",
+      "高内聚/低耦合/推迟绑定各自具体战术 (70%)"
+    ],
+    "refUrl": "ch3-energy-mod-perf.html#sec-8-2",
+    "refLabel": "回看可修改性战术"
+  },
+  {
+    "id": "c4_13",
+    "type": "short",
+    "lecture": "L9",
+    "badge": "作业9原题",
+    "q": "简答：如何权衡易用性（Usability）和性能（Performance）质量属性？请举例说明。",
+    "answer": "二者相互排斥（易用性战术消耗更多资源从而降低性能）。一般软件在性能下降不明显时优先易用性；飞行控制软件等对性能要求极高的系统以性能为主。",
+    "rubric": [
+      "互斥关系说明 (40%)",
+      "取舍原则 (30%)",
+      "具体软件举例（如飞控 vs 通用App）(30%)"
+    ],
+    "refUrl": "ch4-usability-atc.html#sec-9-4",
+    "refLabel": "回看权衡"
+  },
+  {
+    "id": "c4_14",
+    "type": "short",
+    "lecture": "L10",
+    "badge": "作业10原题",
+    "q": "简答：ATC（ISSS）如何实现高可用性？使用了哪些战术？",
+    "answer": "物理视图采用分布式双冗余硬件与并行网络；进程视图采用 PAS/SAS 主从分离；容错视图采用分层容错、硬件/软件冗余、心跳、状态重同步与异常检测（答题需附构架简图）。",
+    "rubric": [
+      "物理/容错视图与冗余机制 (40%)",
+      "心跳/重同步/异常检测战术 (40%)",
+      "附带构架简图 (20%)"
+    ],
+    "refUrl": "ch4-usability-atc.html#sec-10-2",
+    "refLabel": "回看 ATC"
+  }
+];
+      let curMode = 'exam';
+      function mount() {
+        QuizHub.mountQuiz({
+          containerId: 'quiz-root',
+          quizId: 'stage2_exam',
+          questions: QUESTIONS,
+          mode: curMode,
+          durationMinutes: 25
+        });
+      }
+      const mp = document.getElementById('m-practice');
+      const me = document.getElementById('m-exam');
+      if (mp && me) {
+        mp.addEventListener('click', () => { curMode = 'practice'; mp.className = 'btn btn-primary'; me.className = 'btn'; mount(); });
+        me.addEventListener('click', () => { curMode = 'exam'; me.className = 'btn btn-primary'; mp.className = 'btn'; mount(); });
+      }
+      mount();
+    })();
+  </script>
+</body>
+</html>

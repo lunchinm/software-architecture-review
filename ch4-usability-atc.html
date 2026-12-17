@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch4 易用性、扩展属性与 ATC 高可用案例（第 9–10 讲） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段二 · L7–L10</span>
+      <span>/</span>
+      <strong>Ch4 易用性、扩展属性与 ATC 高可用案例（第 9–10 讲）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>Ch4 易用性、扩展属性与 ATC 高可用案例（第 9–10 讲）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>Usability 是改进系统质量<strong>最便宜</strong>的方法；Usability 与 Performance 往往相互排斥需权衡；第 9 讲掌握 <strong>Security 四步闭环（Detect/Resist/React/Recover）</strong> 与 <strong>Testability 两大战术</strong>；第 10 讲吃透 <strong>ATC（ISSS）99.999% 高可用架构（双硬件 + PAS/SAS 主从地址空间 + 心跳与状态重同步）</strong>。
+</div>
+
+<h2 id="sec-9">一、第 9 讲：易用性与扩展质量属性 <span class="tag-freq">高频</span></h2>
+
+<h3 id="sec-9-1">1.1 作业 9 原题：Usability（易用性）定义</h3>
+<p><span class="kp">核心定义</span>：<span class="exp">衡量<strong>用户完成目标任务的容易程度</strong>（60% 权重）以及<strong>系统为用户提供的支持类型</strong>（40% 权重）。</span></p>
+<p><span class="kp">5 大子维度</span>：<span class="exp">学习新特性（Learning system features）、高效使用系统（Using a system efficiently）、最小化错误影响（Minimizing impact of errors）、适应用户需求（Adapting to user needs）、增强信心与满意度（Increasing confidence and satisfaction）。<strong>Usability 是提升系统质量最便宜、最容易的方法</strong>（与 Availability 最贵形成鲜明对比）。</span></p>
+
+<h3 id="sec-9-2">1.2 易用性双向主动战术实例（User Initiative vs System Initiative）</h3>
+<table>
+  <thead><tr><th>战术方向</th><th>核心子战术（PPT 原文）</th><th>典型实例</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Support User Initiative</strong><br>（支持用户主动操作）</td><td>Cancel（取消）、Undo（撤销）、Pause/Resume（暂停/恢复）、Aggregate（聚合批处理）</td><td>耗时导出提供 Cancel 按钮；文档编辑提供 Ctrl+Z 撤销；批量勾选删除</td></tr>
+    <tr><td><strong>Support System Initiative</strong><br>（支持系统主动辅助）</td><td>Maintain Task Model（维护任务模型）、Maintain User Model（维护用户模型）、Maintain System Model（维护系统模型）</td><td>IDE 根据上下文自动补全代码；系统记住用户偏好的语言/主题与常用操作</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：Usability 战术中，Undo 和 Cancel 属于哪个方向？</summary><div class="cp-answer">Support User Initiative（支持用户主动操作）。</div></details></div>
+
+<h3 id="sec-9-3">1.3 作业 9 原题：Elasticity（弹性）与 Scalability 辨析</h3>
+<p><span class="kp">Elasticity 定义</span>：<span class="exp">系统能够<strong>根据实际工作负载的变化</strong>，<strong>自动地（automatically）增加或减少计算/存储资源</strong>的能力（既能自动扩容，也能在低谷时自动缩容以节省成本）。</span></p>
+<p><span class="kp">与 Scalability 的区别</span>：<span class="exp">Scalability（可扩展性）关注系统通过增加资源能支撑更大负载的潜力；Elasticity 强调<strong>自动化、按需双向伸缩（Scale out &amp; Scale in）</strong>。</span></p>
+
+<h3 id="sec-9-4">1.4 作业 9 原题：Usability 与 Performance 权衡（必背案例）</h3>
+<p><span class="kp">为什么往往相互排斥</span>：<span class="exp">提升易用性通常需要更丰富的交互反馈、实时校验、动画提示与后台用户模型维护，这会增加额外的 CPU/网络/延迟开销，从而降低系统性能。</span></p>
+<table>
+  <thead><tr><th>应用场景</th><th>权衡倾向</th><th>架构决策依据</th></tr></thead>
+  <tbody>
+    <tr><td><strong>航空飞行控制系统 / 实时雷达</strong></td><td><strong>性能优先（Performance &gt; Usability）</strong></td><td>毫秒级延迟关乎飞行安全，必须牺牲华丽 UI 与复杂交互，保证确定性实时响应</td></tr>
+    <tr><td><strong>通用消费级 App / 电商前台</strong></td><td><strong>易用性优先（Usability &gt; Performance）</strong></td><td>在可接受响应时间（如 &lt; 2s）内，优先保证界面友好、引导清晰与容错体验</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec-9-5">1.5 Security（安全性）四大类战术完整对照表</h3>
+<table>
+  <thead><tr><th>战术大类</th><th>核心子战术（PPT 原文）</th><th>工程实例</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Detect Attacks</strong>（检测攻击）</td><td>Detect Intrusion（入侵检测）、Detect Service Denial（拒绝服务检测）、Verify Message Integrity（校验消息完整性）、Detect Message Delay（检测消息延迟）</td><td>IDS/IPS 流量异常检测、HMAC/数字签名防篡改</td></tr>
+    <tr><td><strong>2. Resist Attacks</strong>（抵御攻击）</td><td>Identify Actors（识别主体）、Authenticate Actors（认证）、Authorize Actors（授权）、Limit Access（限制访问）、Encrypt Data（加密数据）、Separate Entities（隔离实体）</td><td>RBAC 权限控制、TLS 传输加密、DMZ 隔离区</td></tr>
+    <tr><td><strong>3. React to Attacks</strong>（响应攻击）</td><td>Revoke Access（吊销权限）、Lock Computer（锁定主机）、Inform Actors（通知管理员）</td><td>连续输错密码 5 次锁定账号、自动拉黑恶意 IP</td></tr>
+    <tr><td><strong>4. Recover from Attacks</strong>（从攻击恢复）</td><td>Audit（审计追踪，不可抵赖）+ 借用 Availability 恢复战术（冗余备份恢复）</td><td>保留完整操作日志审计溯源、从离线快照恢复数据库</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec-9-6">1.6 Testability（可测试性）与 Safety（安全性/生命安全）对比</h3>
+<table>
+  <thead><tr><th>质量属性</th><th>核心关注点</th><th>两大类核心战术（PPT 原文）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Testability</strong><br>（可测试性）</td><td>软件通过测试暴露缺陷的难易程度（可控性 + 可观测性）</td><td>1) <strong>Control and Observe System State</strong>（控制与观测状态：Specialized Interfaces、Record/Playback、Localize State Storage、Abstract Data Sources、Sandbox）<br>2) <strong>Limit Complexity</strong>（限制复杂度：Limit Structural Complexity、Limit Nondeterminism）</td></tr>
+    <tr><td><strong>Safety</strong><br>（生命/物理安全）</td><td>预防并从<strong>危害性故障（hazardous failures）</strong>中恢复，避免人员伤亡或财产损失</td><td>Unsafe state avoidance（避免不安全状态）、Fail-safe（故障安全，如铁路信号灯故障自动变红）、Redundancy &amp; Interlock（冗余与互锁）</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：Security 的四大类战术分别是什么？</summary><div class="cp-answer">Detect Attacks、Resist Attacks、React to Attacks、Recover from Attacks。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：Testability 战术中，“限制非确定性（Limit Nondeterminism）”属于哪一大类？</summary><div class="cp-answer">Limit Complexity（限制复杂度）。</div></details></div>
+
+<h2 id="sec-10">二、第 10 讲：高可用案例研究——ATC 空中交通管制系统（ISSS） <span class="tag-must">必考</span></h2>
+
+<h3 id="sec-10-1">2.1 系统背景与极高可用指标（99.999%）</h3>
+<p><span class="kp">ISSS 系统背景</span>：<span class="exp">ISSS（Initial Sector Suite System）是美国联邦航空局（FAA）用于空中交通管制的终端显示与控制子系统，直接服务于管制员实时监控航线与飞机位置。</span></p>
+<p><span class="kp">极高可用性指标</span>：<span class="exp">目标可用性高达 <strong>99.999%</strong>（5 个 9），即<strong>每年停机时间少于 5 分钟（&lt; 5 minutes/year）</strong>！这是整个架构设计的首要驱动力（Driving Force）。</span></p>
+
+<h3 id="sec-10-2">2.2 ISSS 物理视图与软件冗余架构（PAS / SAS / OU）</h3>
+<p><span class="kp">物理视图（Physical View）</span>：<span class="exp">采用<strong>双处理器（Dual-Processor）+ 双局域网（Dual-LAN / 4 条独立总线网络）</strong>硬件全冗余，消除任何单点物理故障。</span></p>
+<p><span class="kp">核心软件概念（作业 10 必背）</span>：</p>
+<ul>
+  <li><strong>PAS（Primary Address Space，主地址空间）</strong>：当前正在执行业务逻辑并向客户端提供服务的主副本。</li>
+  <li><strong>SAS（Standby Address Space，备用地址空间）</strong>：处于热备状态、持续接收 PAS 状态同步的从副本（可配置 1 个或多个）。</li>
+  <li><strong>OU（Operational Unit，运行单元）</strong>：由 <strong>1 个 PAS + 若干个附属 SAS</strong> 组成的逻辑容错单元。PAS 与 SAS 运行<strong>完全相同的源代码</strong>。</li>
+</ul>
+
+<h3 id="sec-10-3">2.3 作业 10 原题：故障检测与 SAS 接管 PAS 切换四步曲</h3>
+<p><span class="kp">故障检测机制</span>：<span class="exp">通过 <strong>Heartbeat（心跳机制）</strong> 与 <strong>Ping/Echo</strong> 周期性探测节点存活；主副本周期性向备副本发送 <strong>State Resynchronization（状态重同步）</strong> 消息。</span></p>
+<p><span class="kp">SAS 晋升接管 PAS 的标准流程（PPT 原文 4 步）</span>：</p>
+<ol>
+  <li>原 PAS 发生故障后，其中一个 <strong>SAS 晋升（promoted）为新的 PAS</strong>；</li>
+  <li>新的 PAS 向该运行单元（OU）的所有客户端发送消息，<strong>重建连接（reconstitutes with clients）</strong>；</li>
+  <li>系统自动<strong>启动一个新的 SAS</strong> 来替代刚才晋升的旧 SAS；</li>
+  <li>新启动的 SAS 向新的 PAS <strong>宣告自身就绪（announces itself）</strong> 并开始接收状态同步。</li>
+</ol>
+
+<h3 id="sec-10-4">2.4 ATC 系统多质量属性权衡分析与作业 10 踩分要点</h3>
+<table>
+  <thead><tr><th>质量属性 / 架构目标</th><th>ATC（ISSS）采取的战术</th><th>产生的权衡代价（Tradeoff）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Availability（99.999%）</strong></td><td>双硬件冗余、PAS/SAS 主动冗余、Heartbeat、State Resynchronization、Removal from service</td><td>硬件与运维成本极高（Availability 最贵）；状态同步占用网络带宽与 CPU</td></tr>
+    <tr><td><strong>Modifiability（可修改性）</strong></td><td>PAS 与 SAS 共享同一套代码模板、分层隔离硬件差异</td><td>代码模板复杂度上升，开发调试门槛高</td></tr>
+    <tr><td><strong>Performance（实时性）</strong></td><td>专用双 LAN 隔离通信、固定优先级调度、限制状态同步消息大小</td><td>必须牺牲部分通用性来换取确定性低延迟</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec-10-5">2.5 作业 10 原题：如果不支持可用性，ATC 架构会是什么样</h3>
+<p><span class="kp">核心踩分点</span>：<span class="exp">系统将变得简单（容易实现）：① 不再存在大量冗余战术；② 进程视图不再有主地址空间（<strong>PAS</strong>）与从地址空间（<strong>SAS</strong>）的区分；③ 不再有大量并行网络，客户端与服务器直接单链连接。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 4：ISSS 系统的 99.999% 可用性对应每年最多停机多久？</summary><div class="cp-answer">每年少于 5 分钟（&lt; 5 minutes/year）。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 5：一个 Operational Unit（OU）由什么组成？SAS 接管 PAS 后会怎样？</summary><div class="cp-answer">1 个 PAS + 若干个 SAS；SAS 晋升为新 PAS 并与客户端重建连接，同时系统启动一个新 SAS 替代并向新 PAS 宣告就绪。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲义？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="ch3-energy-mod-perf.html">← Ch3 可修改性与性能</a>
+        <a class="btn btn-primary" href="quiz-ch4.html">📝 第 9–10 讲章节测验（15 题）</a>
+        <a class="btn" href="ch5-cloud-patterns.html">下一讲：Ch5 云虚拟化与架构模式 →</a>
+        <a class="btn" href="stage2-exam.html">⏱️ 阶段二模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['ch4']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['ch4']?.read);
+        QuizHub.markChapterRead('ch4', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

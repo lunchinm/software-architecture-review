@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch1 架构基础、三大结构与 AIC（第 1–3 讲） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段一 · L1–L6</span>
+      <span>/</span>
+      <strong>Ch1 架构基础、三大结构与 AIC（第 1–3 讲）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>Ch1 架构基础、三大结构与 AIC（第 1–3 讲）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>软件架构是「用于推理系统的结构集合（elements + relations + properties）」；三大结构中 <strong>Module 静态、C&amp;C 与 Allocation(Deployment) 动态</strong>；AIC 必须背熟 <strong>technology / project / business / professional</strong> 四大环境因素。
+</div>
+
+<h2 id="sec-1">一、第 1 讲：为什么需要软件架构（Hook &amp; 导论） <span class="tag-info">基础</span></h2>
+<h3 id="sec-1-1">1.1 架构的工程意义与小论文核心观点</h3>
+<p><span class="kp">软件架构（Software Architecture）</span>不是画几张漂亮的框图，而是系统早期最难修改、影响最深远的设计决策集合。<span class="exp">它决定了系统能否满足可用性、性能、安全性、可修改性等质量属性，同时也是干系人沟通、任务分工、成本估算与可复用资产沉淀的蓝图。</span></p>
+<p><span class="kp">权威定义演进</span>：<span class="exp">课程重点引用 Bass 等人的定义以及 IEEE 1471 标准表述，强调架构设计本质上是在多个相互冲突的质量属性之间做<strong>权衡（Tradeoff）</strong>，并随业务与技术演进持续演化。</span></p>
+
+<h2 id="sec-2">二、第 2 讲：什么是软件架构与三大结构 <span class="tag-must">必考</span></h2>
+<h3 id="sec-2-1">2.1 作业 2 原题：Software Architecture 标准定义</h3>
+<p><span class="kp">英文原话（必背踩分句）</span>：<span class="exp"><em>The software architecture of a system is the set of structures needed to <strong>reason about the system</strong>, which comprise <strong>software elements</strong>, <strong>relations among them</strong>, and <strong>properties of both</strong>.</em></span></p>
+<blockquote>教师批语避坑：名词解释必须贴参考答案关键词！<code>software architecture</code> 必须点出 <strong>reason about the system（推理系统）</strong> 以及元素、关系、属性三要素。</blockquote>
+
+<h3 id="sec-2-2">2.2 作业 2 原题：Structure 标准定义</h3>
+<p><span class="kp">英文原话（必背踩分句）</span>：<span class="exp"><em>A structure is a set of <strong>elements itself</strong> and its <strong>relations</strong>, as they exist in software or hardware.</em></span></p>
+<blockquote>教师批语避坑：<code>structure</code> 强调「元素本身 + 关系」，不要只泛泛而谈“组织方式”。</blockquote>
+
+<h3 id="sec-2-3">2.3 三大结构全子项静动态对比总表</h3>
+<p><span class="kp">半期考试多选 1 历史错题</span>：<span class="exp">判断哪些结构属于动态结构（Dynamic Structures）时，必须严格对照下表。</span></p>
+<table>
+  <thead><tr><th>结构大类</th><th>包含子结构（PPT 原词）</th><th>动/静属性</th><th>考场秒杀要点</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Module structures</strong></td><td>Decomposition, Uses, Generalization, Implementation</td><td><strong>静态（Static）</strong></td><td>代码/模块层面；<code>Uses</code> 与 <code>Implementation</code> 绝对不是动态结构</td></tr>
+    <tr><td><strong>C&amp;C structures</strong></td><td>Service, Concurrency, Client-Server, Pipe-and-Filter</td><td><strong>动态（Dynamic）</strong></td><td>运行时交互；看到 <code>Service</code>、<code>Concurrency</code> 必选</td></tr>
+    <tr><td><strong>Allocation structures</strong></td><td>Deployment, Work assignment</td><td><strong>动态/映射</strong></td><td><code>Deployment structure</code> 在半期多选中属于动态结构！</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec-2-4">2.4 作业 2 原题：为什么用图来表示架构（Why Diagrams）</h3>
+<p><span class="kp">核心踩分点</span>：<span class="exp">图形<strong>简洁、抽象</strong>，能够隐藏不必要细节，便于不同背景的干系人（开发、测试、客户、管理层）理解与沟通；同时<strong>图仍需配合文字说明</strong>以便准确理解。</span></p>
+<blockquote>教师批语避坑：图不包含细节，可以简化表示，更容易沟通！不要在“为什么用图”里堆砌实现细节。</blockquote>
+
+<h3 id="sec-2-5">2.5 作业 2 原题：架构设计应遵循的建议（过程建议 vs 产品建议）</h3>
+<table>
+  <thead><tr><th>维度</th><th>核心要点（参考答案原话提炼）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>过程建议（Process）</strong></td><td>指定单一架构师或小型领导团队；具备技术需求并明确、排序质量属性；用各方都懂的标记法完整记录架构；评估架构交付重要质量属性的能力；支持可增量生长的骨架系统。</td></tr>
+    <tr><td><strong>产品建议（Product）</strong></td><td>用信息隐藏、关注点分离、定义良好的接口划分功能模块；使用成熟架构模式与战术；不依赖特定版本商业产品；分离数据生产者与消费者；不要求模块与组件一一对应；进程到处理器分配可（甚至运行时）更改；组件交互方式少而统一；明确并维护资源争用区域方案。</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：为什么半期多选不能选 Uses structure 和 Implementation structure？</summary><div class="cp-answer">它们属于 Module structures（静态结构），动态结构是 Deployment、Concurrency、Service。</div></details></div>
+
+<h2 id="sec-3">三、第 3 讲：干系人与架构影响环（AIC） <span class="tag-must">必考</span></h2>
+<h3 id="sec-3-1">3.1 作业 3 原题：Stakeholder（干系人）</h3>
+<p><span class="kp">核心定义</span>：<span class="exp">与软件系统存在利益关系的个人、团队或组织，既包括参与项目建设的内部角色（架构师、开发、测试、运维、项目经理），也包括受系统影响的外部相关方（最终用户、客户、监管方）。不同干系人对质量属性的诉求往往存在冲突。</span></p>
+
+<h3 id="sec-3-2">3.2 作业 3 原题：Architecture Influence Cycle (AIC)</h3>
+<p><span class="kp">英文原话（必背踩分句）</span>：<span class="exp"><em>The architecture is influenced by and feeds back to its context (<strong>technology, project, business, professional</strong>) — this mechanism is called the Architecture Influence Cycle (AIC).</em></span></p>
+<table>
+  <thead><tr><th>Context 环境维度</th><th>英文原词</th><th>对架构的具体影响</th></tr></thead>
+  <tbody>
+    <tr><td><strong>技术环境</strong></td><td>Technology</td><td>当前可用技术栈、中间件、云原生与前沿 IT 技术（Web、移动、IoT、AI/AR/VR/MR、量子计算）</td></tr>
+    <tr><td><strong>项目环境</strong></td><td>Project</td><td>工期预算、团队规模、人员技能结构与组织架构（康威定律）</td></tr>
+    <tr><td><strong>商业环境</strong></td><td>Business</td><td>商业目标、上市时间（TTM）、产品线复用与市场竞争策略</td></tr>
+    <tr><td><strong>专业性环境</strong></td><td>Professional</td><td>架构师个人经验、熟悉的架构模式与过往踩坑记忆</td></tr>
+  </tbody>
+</table>
+<blockquote>教师批语避坑：AIC 名词解释只写“诉求输入-设计输出-运行反馈”循环会被扣一半分！必须点出 <strong>technology, project, business, professional</strong> 四大环境因素！</blockquote>
+
+<h3 id="sec-3-3">3.3 作业 3 原题：相同需求下不同设计师结果是否相同</h3>
+<p><span class="kp">标准结论</span>：<span class="exp"><strong>通常不同</strong>（占 30% 分值）。核心原因在于<strong>构架师所处环境不同</strong>（占 70% 分值）：设计师经验、熟悉的模式与战术、对质量属性优先级的权衡以及对干系人隐性诉求的理解各异。</span></p>
+
+<h3 id="sec-3-4">3.4 前沿 IT 技术与 AI 辅助架构</h3>
+<p><span class="kp">前沿 IT 技术清单</span>：<span class="exp">Web、面向对象、移动感知、基于云、物联网、AI/AR/VR/MR、量子计算（答题至少列举 3 项并简介）。</span></p>
+<p><span class="kp">AI 如何辅助架构设计</span>：<span class="exp">帮助架构师完善需求、搜寻解决特定质量属性问题的模式与战术、模拟推演识别风险、生成架构文档并同步变更。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：AIC 的四大 Context 环境因素是哪四个英文词？</summary><div class="cp-answer">technology, project, business, professional。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：Software architecture 定义中最核心的三个组成是什么？</summary><div class="cp-answer">software elements（软件元素）、relations among them（元素间关系）、properties of both（两者的属性）。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 4：不同设计师面对相同需求结果通常相同吗？</summary><div class="cp-answer">通常不同（30%），因为构架师所处环境、经验与权衡优先级不同（70%）。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲义？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        
+        <a class="btn btn-primary" href="quiz-ch1.html">📝 第 1–3 讲章节测验（15 题）</a>
+        <a class="btn" href="ch2-qa-avail-deploy.html">下一讲：Ch2 质量属性与可用/可部署 →</a>
+        <a class="btn" href="stage1-exam.html">⏱️ 阶段一模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['ch1']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['ch1']?.read);
+        QuizHub.markChapterRead('ch1', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

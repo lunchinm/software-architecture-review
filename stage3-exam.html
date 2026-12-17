@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阶段三综合模考：L11–15 错题重灾区（25 题） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>阶段三综合模考：L11–15 错题重灾区（25 题）</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="ch5-cloud-patterns.html">📖 回看阶段三讲义</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+  <main>
+    <h1>阶段三综合模考：L11–15 错题重灾区（25 题）</h1>
+    <div class="no-print" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;">
+         <button id="m-practice" class="btn" type="button">📝 练手模式</button>
+         <button id="m-exam" class="btn btn-primary" type="button">⏱️ 计时模考（30分钟）</button>
+       </div>
+    <div id="quiz-root"></div>
+    <section class="next-cta no-print" style="margin-top:20px;">
+      <div><strong>🚀 下一步推荐</strong><div class="exp">错题已自动同步至错题本，可随时集中重刷。</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="final-mock.html">进入终极全真模考 →</a>
+        <a class="btn" href="essays.html">主观大题速背 →</a>
+      </div>
+    </section>
+  </main>
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    const QUESTIONS = [
+  {
+    "id": "c5_1",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "What pattern category is the map-reduce architecture pattern?",
+    "zh": "Map-Reduce 架构模式属于哪一类？",
+    "options": [
+      "Module pattern",
+      "Component and connector pattern",
+      "Allocation pattern",
+      "Create pattern"
+    ],
+    "answer": "C",
+    "explanation": "Map-Reduce 属于 Allocation pattern（小测 4 单选 1 错题）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看三大类模式"
+  },
+  {
+    "id": "c5_2",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "How many architectural patterns does a system can include?",
+    "zh": "一个系统可以包含多少个架构模式？",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Uncertain"
+    ],
+    "answer": "D",
+    "explanation": "Uncertain（不确定），大型系统通常组合多种模式。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-1",
+    "refLabel": "回看模式概念"
+  },
+  {
+    "id": "c5_3",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "What is the relation among elements in layer architectural pattern?",
+    "zh": "分层架构模式中元素之间的关系是什么？",
+    "options": [
+      "Allow to use",
+      "Attachment",
+      "Notify",
+      "Message"
+    ],
+    "answer": "A",
+    "explanation": "分层架构的元素关系是 Allow to use。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看分层模式"
+  },
+  {
+    "id": "c5_4",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "Which architectural pattern support find out needed service dynamically in distributed environment?",
+    "zh": "哪种架构模式支持在分布式环境中动态发现所需服务？",
+    "options": [
+      "C/S architectural pattern",
+      "Publish-subscribe architectural pattern",
+      "SOA architectural pattern",
+      "Map-Reduce architectural pattern"
+    ],
+    "answer": "C",
+    "explanation": "SOA 支持动态服务发现。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看 C&C 模式"
+  },
+  {
+    "id": "c5_5",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "Which parts does architectural pattern include?",
+    "zh": "架构模式包含哪些部分？",
+    "options": [
+      "Context",
+      "Problem",
+      "Name",
+      "Application",
+      "Merits"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "4 要素为 Name、Context、Problem、Solution（小测 4 多选 1 错题，不含 Application/Merits）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-1",
+    "refLabel": "回看 4 要素"
+  },
+  {
+    "id": "c5_6",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "What weaknesses does the broker pattern have?",
+    "zh": "Broker 模式有哪些弱点？",
+    "options": [
+      "Adds up-front complexity",
+      "A broker may be a target for security attacks",
+      "A broker may be difficult to test",
+      "Not be worth it for simple user interfaces",
+      "The broker can be a single point of failure"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": "Broker 4 弱点：增加前期复杂度、安全攻击目标、难以测试、单点故障（小测 4 多选 2 错题）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-4",
+    "refLabel": "回看 Broker 弱点"
+  },
+  {
+    "id": "c5_7",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "Which following architectural pattern have request/reply relation?",
+    "zh": "以下哪些架构模式具有请求/响应（Request/Reply）关系？",
+    "options": [
+      "C/S architectural pattern",
+      "Pipe and filter architectural pattern",
+      "P2P architectural pattern",
+      "Broker architectural pattern",
+      "Map-Reduce architectural pattern"
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "C/S 和 P2P 具有 Request/Reply 关系（小测 4 多选 3 错题）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看 C&C 模式"
+  },
+  {
+    "id": "c5_8",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "Which constraints does solution of P2P architectural pattern include?",
+    "zh": "P2P 架构模式的解决方案包含哪些约束？",
+    "options": [
+      "Service consumers are connected to service providers, but intermediary components may be used",
+      "The number of allowable attachments to any given peer",
+      "The number of hops used for searching for a peer",
+      "Which peers know about which other peers?",
+      "Peers can be added and removed with no significant impact"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "explanation": "5 项全选（小测 4 多选 4）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-6",
+    "refLabel": "回看 P2P 约束"
+  },
+  {
+    "id": "c6_1",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "小测5原题",
+    "q": "What purpose is behavioral design pattern?",
+    "zh": "行为型设计模式的目的是什么？",
+    "options": [
+      "Compose object",
+      "Create object",
+      "Transfer the complex control flows to relationship among objects",
+      "Deploy object"
+    ],
+    "answer": "C",
+    "explanation": "将复杂控制流转化为对象之间的关系。",
+    "refUrl": "ch6-design-patterns.html#sec-13-2",
+    "refLabel": "回看三类模式"
+  },
+  {
+    "id": "c6_2",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "小测5原题",
+    "q": "What is the correct order creating object in command design pattern?",
+    "zh": "命令模式中创建对象的正确顺序是？",
+    "options": [
+      "Client -> invoker -> command -> receiver",
+      "Client -> receiver -> command -> invoker",
+      "Invoker -> command -> receiver -> client",
+      "Receiver -> client -> invoker -> command"
+    ],
+    "answer": "B",
+    "explanation": "Client -> receiver -> command -> invoker。",
+    "refUrl": "ch6-design-patterns.html#sec-13-7",
+    "refLabel": "回看 Command"
+  },
+  {
+    "id": "c6_3",
+    "type": "multi",
+    "lecture": "L13",
+    "badge": "历史错题",
+    "q": "Which following design patterns satisfy the open and close principle?",
+    "zh": "以下哪些设计模式满足开闭原则？",
+    "options": [
+      "Factory",
+      "Command",
+      "Adaptor",
+      "Iterator",
+      "Singleton"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "Factory、Command、Adaptor、Iterator 均满足；Singleton 不提开闭原则（小测 5 多选 2 错题）。",
+    "refUrl": "ch6-design-patterns.html#sec-13-4",
+    "refLabel": "回看开闭原则"
+  },
+  {
+    "id": "c6_4",
+    "type": "multi",
+    "lecture": "L13",
+    "badge": "小测5原题",
+    "q": "Which following patterns belong to the structural design pattern?",
+    "zh": "以下哪些属于结构型设计模式？",
+    "options": [
+      "Composite",
+      "Adaptor",
+      "Facade",
+      "Factory",
+      "Visitor"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "Composite、Adaptor、Facade 属结构型；Factory 属创建型，Visitor 属行为型。",
+    "refUrl": "ch6-design-patterns.html#sec-13-2",
+    "refLabel": "回看三类模式"
+  },
+  {
+    "id": "c6_5",
+    "type": "single",
+    "lecture": "L13",
+    "badge": "第13讲",
+    "q": "Which factory pattern uses a static factory() method and violates the open-closed principle when adding new products?",
+    "zh": "哪种工厂使用静态 factory() 方法且新增产品时违反开闭原则？",
+    "options": [
+      "Simple Factory",
+      "Factory Method",
+      "Abstract Factory",
+      "Singleton"
+    ],
+    "answer": "A",
+    "explanation": "Simple Factory 使用静态方法，新增产品需修改工厂类。",
+    "refUrl": "ch6-design-patterns.html#sec-13-3",
+    "refLabel": "回看三种工厂"
+  },
+  {
+    "id": "c7_1",
+    "type": "single",
+    "lecture": "L14",
+    "badge": "小测5原题",
+    "q": "What does drive the architectural design in ADD method?",
+    "zh": "在 ADD 方法中，什么驱动架构设计？",
+    "options": [
+      "Code",
+      "ASR",
+      "UI",
+      "Database"
+    ],
+    "answer": "B",
+    "explanation": "ASR（Architecturally Significant Requirements）驱动架构设计。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-1",
+    "refLabel": "回看 ADD"
+  },
+  {
+    "id": "c7_2",
+    "type": "single",
+    "lecture": "L14",
+    "badge": "小测5原题",
+    "q": "In the ADD design method, what strategy of iteration will be used in general context?",
+    "zh": "ADD 方法在一般上下文中使用什么迭代策略？",
+    "options": [
+      "Depth first",
+      "Breadth first",
+      "Random",
+      "Waterfall"
+    ],
+    "answer": "B",
+    "explanation": "Breadth first（广度优先）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-1",
+    "refLabel": "回看 ADD 策略"
+  },
+  {
+    "id": "c7_3",
+    "type": "multi",
+    "lecture": "L14",
+    "badge": "历史错题",
+    "q": "Which steps does ADD method include?",
+    "zh": "ADD 方法包含哪些步骤？",
+    "options": [
+      "Choose an element of the system to design",
+      "Identify the ASRs for the chosen element",
+      "Generate a design solution for the chosen element",
+      "Test the design solution",
+      "Iterator"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "explanation": "命题采用宽口径，5 项全选（小测 5 多选 1 错题，含 Test 与 Iterator）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-3",
+    "refLabel": "回看 ADD 5 步"
+  },
+  {
+    "id": "c7_4",
+    "type": "multi",
+    "lecture": "L14",
+    "badge": "小测5原题",
+    "q": "Which collateral can be included when you initialize design hypothesis?",
+    "zh": "初始化设计假设时可以包含哪些参考物？",
+    "options": [
+      "Existing systems",
+      "Frameworks available to the project",
+      "Known architecture patterns",
+      "Domain decomposition",
+      "Previous code"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "4 项（Existing systems、Frameworks、Known patterns、Domain decomposition），不含 Previous code。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-2",
+    "refLabel": "回看初始假设"
+  },
+  {
+    "id": "c7_5",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "Architecture evaluation usually takes one of how many forms?",
+    "zh": "架构评估通常采用几种形式之一？",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": "B",
+    "explanation": "3 种形式：by the designer / by peers / by outsiders。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-1",
+    "refLabel": "回看评估形式"
+  },
+  {
+    "id": "c7_6",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "Evaluation by the designer is which part of the generate-and-test approach?",
+    "zh": "设计者自评属于 generate-and-test 方法的哪一部分？",
+    "options": [
+      "generate",
+      "test",
+      "document",
+      "maintain"
+    ],
+    "answer": "B",
+    "explanation": "属于 test 环节。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-1",
+    "refLabel": "回看评估形式"
+  },
+  {
+    "id": "c7_7",
+    "type": "single",
+    "lecture": "L15",
+    "badge": "15讲自测",
+    "q": "How many people does the ATAM evaluation team usually consist of?",
+    "zh": "ATAM 评估团队通常由多少人组成？",
+    "options": [
+      "One to two",
+      "Three to five",
+      "Six to eight",
+      "More than ten"
+    ],
+    "answer": "B",
+    "explanation": "通常为 3–5 人。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-2",
+    "refLabel": "回看 ATAM 团队"
+  },
+  {
+    "id": "c5_15",
+    "type": "short",
+    "lecture": "L11",
+    "badge": "作业11原题",
+    "q": "名词解释：Cloud Region",
+    "zh": "解释 Cloud Region 的定义与作用。",
+    "rubric": [
+      {
+        "point": "既是逻辑也是物理概念",
+        "weight": "30%"
+      },
+      {
+        "point": "组织化的数据中心（organized data center）",
+        "weight": "30%"
+      },
+      {
+        "point": "物理上靠近用户以降低延迟",
+        "weight": "40%"
+      }
+    ],
+    "answer": "A cloud region is both a logical and physical organized data center. It helps ensure that services are physically close to users to reduce latency.",
+    "refUrl": "ch5-cloud-patterns.html#sec-11-5",
+    "refLabel": "回看 Cloud Region"
+  },
+  {
+    "id": "c5_17",
+    "type": "short",
+    "lecture": "L12",
+    "badge": "作业12原题",
+    "q": "简答：为何 Broker 模式既支持又阻碍可用性与性能？",
+    "zh": "解释 Broker 模式的双向权衡。",
+    "rubric": [
+      {
+        "point": "点明“从不同角度观察同一问题”总纲",
+        "weight": "20%"
+      },
+      {
+        "point": "中间人角度：单点故障（可用性）+ 性能瓶颈（性能）",
+        "weight": "40%"
+      },
+      {
+        "point": "服务器角度：多服务器冗余（可用性）+ 并发处理（性能）",
+        "weight": "40%"
+      }
+    ],
+    "answer": "这是从不同角度观察的结果。从中间人角度看，它是单点故障且是性能瓶颈；从后端服务器角度看，多台服务器形成冗余提高可用性，并发处理提高整体性能。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-4",
+    "refLabel": "回看 Broker 权衡"
+  },
+  {
+    "id": "c6_14",
+    "type": "short",
+    "lecture": "L13",
+    "badge": "作业13原题",
+    "q": "简答：简单工厂、工厂、抽象工厂的差异。",
+    "zh": "对比三种工厂模式的实现与开闭原则表现。",
+    "rubric": [
+      {
+        "point": "简单工厂：单类静态方法，不满足 OCP",
+        "weight": "33%"
+      },
+      {
+        "point": "工厂模式：创造者层次+多态，满足 OCP",
+        "weight": "33%"
+      },
+      {
+        "point": "抽象工厂：一组创造者对一组产品族，加族易加等级难",
+        "weight": "34%"
+      }
+    ],
+    "answer": "简单工厂用静态 factory()，加产品需改代码（不满足 OCP）；工厂模式用创造者层次与多态，满足 OCP；抽象工厂对应多个产品族，加产品族满足 OCP，加产品等级需改所有工厂。",
+    "refUrl": "ch6-design-patterns.html#sec-13-3",
+    "refLabel": "回看三种工厂"
+  },
+  {
+    "id": "c7_17",
+    "type": "short",
+    "lecture": "L14",
+    "badge": "L14思考题",
+    "q": "简答：ADD 方法的核心输入、5 个步骤与迭代策略是什么？",
+    "zh": "说明 ADD 的驱动力、5 步流程与迭代策略。",
+    "rubric": [
+      {
+        "point": "ASR 驱动、广度优先（Breadth first）",
+        "weight": "40%"
+      },
+      {
+        "point": "5 步：选元素->识别ASR->生成并测试方案->记录剩余需求->重复",
+        "weight": "60%"
+      }
+    ],
+    "answer": "ADD 由 ASR 驱动，采用 Breadth first 迭代策略。5 步：1) 选定元素；2) 识别 ASR；3) 生成并测试设计方案；4) 记录剩余需求；5) 重复步骤 1-4。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-14-3",
+    "refLabel": "回看 ADD"
+  },
+  {
+    "id": "c7_18",
+    "type": "short",
+    "lecture": "L15",
+    "badge": "L15思考题",
+    "q": "简答：区分 Sensitivity Point 与 Tradeoff Point，并各举一例。",
+    "zh": "对比敏感点与权衡点。",
+    "rubric": [
+      {
+        "point": "敏感点仅显著影响单一质量属性",
+        "weight": "50%"
+      },
+      {
+        "point": "权衡点同时显著影响多个质量属性（常此消彼长）",
+        "weight": "50%"
+      }
+    ],
+    "answer": "敏感点只显著影响一个质量属性（如密钥长度影响 Security）；权衡点同时显著影响超过一个质量属性（如加密强度同时影响 Security 与 Performance）。",
+    "refUrl": "ch7-add-atam-cbam.html#sec-15-5",
+    "refLabel": "回看四概念"
+  }
+];
+    (function () {
+      const root = document.getElementById('quiz-root');
+      let curMode = 'exam';
+      function mount() {
+        QuizHub.renderQuiz(root, { quizId: 'stage3_exam', title: '阶段三综合模考：L11–15 错题重灾区（25 题）', mode: curMode, durationMinutes: 30, questions: QUESTIONS });
+      }
+      if ('exam' === 'exam') {
+        const bP = document.getElementById('m-practice');
+        const bE = document.getElementById('m-exam');
+        bP.addEventListener('click', () => { curMode = 'practice'; bP.className = 'btn btn-primary'; bE.className = 'btn'; mount(); });
+        bE.addEventListener('click', () => { curMode = 'exam'; bE.className = 'btn btn-primary'; bP.className = 'btn'; mount(); });
+      }
+      mount();
+    })();
+  </script>
+</body>
+</html>

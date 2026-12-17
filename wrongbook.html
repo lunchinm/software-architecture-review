@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动态错题本 · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <strong>📌 动态错题本</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <select id="filter-type" class="btn">
+        <option value="">全部题型</option>
+        <option value="single">单选</option>
+        <option value="multi">多选</option>
+        <option value="tf">判断</option>
+        <option value="short">主观自评</option>
+      </select>
+      <select id="filter-lec" class="btn">
+        <option value="">全部讲次</option>
+      </select>
+      <button id="btn-clear" class="btn btn-bad" type="button">🗑️ 清空错题本</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="tldr" id="wb-summary">加载中...</div>
+    <div id="wb-list"></div>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const fType = document.getElementById('filter-type');
+      const fLec = document.getElementById('filter-lec');
+      const listEl = document.getElementById('wb-list');
+      const sumEl = document.getElementById('wb-summary');
+
+      function initLectures(items) {
+        const cur = fLec.value;
+        const lecs = [...new Set(items.map((x) => x.lecture).filter(Boolean))].sort();
+        fLec.innerHTML = '<option value="">全部讲次</option>';
+        lecs.forEach((l) => {
+          const o = document.createElement('option');
+          o.value = l; o.textContent = l;
+          fLec.appendChild(o);
+        });
+        if (lecs.includes(cur)) fLec.value = cur;
+      }
+
+      function render() {
+        const book = QuizHub.getWrongBook();
+        const all = Object.values(book).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        initLectures(all);
+
+        const filtered = all.filter((q) => {
+          if (fType.value && q.type !== fType.value) return false;
+          if (fLec.value && q.lecture !== fLec.value) return false;
+          return true;
+        });
+
+        sumEl.textContent = `错题本共 ${all.length} 题，当前筛选显示 ${filtered.length} 题。重做答对或自评掌握后可一键移出。`;
+        listEl.innerHTML = '';
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="q-card">🎉 当前没有待处理的错题！</div>';
+          return;
+        }
+
+        filtered.forEach((q, idx) => {
+          const card = document.createElement('div');
+          card.className = 'q-card';
+          const head = document.createElement('div');
+          head.className = 'q-head';
+          head.innerHTML = `<div class="q-meta"><span>${idx + 1}. [${q.type}]</span>${q.lecture ? `<span class="tag-info">${q.lecture}</span>` : ''}</div>`;
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-ok no-print';
+          delBtn.textContent = '✅ 已掌握（移出）';
+          delBtn.addEventListener('click', () => {
+            QuizHub.removeWrongById(q.id);
+            render();
+          });
+          head.appendChild(delBtn);
+          card.appendChild(head);
+
+          const qt = document.createElement('div');
+          qt.innerHTML = q.q;
+          card.appendChild(qt);
+
+          if (q.type === 'short') {
+            const ans = document.createElement('div');
+            ans.className = 'rubric-box';
+            ans.innerHTML = `<strong>参考答案：</strong>${q.answer || ''}`;
+            card.appendChild(ans);
+          } else {
+            const ansEl = document.createElement('div');
+            ansEl.className = 'result-box';
+            const ansStr = Array.isArray(q.answer) ? q.answer.join('') : q.answer;
+            ansEl.innerHTML = `<strong>正确答案：${ansStr}</strong> ｜ ${q.explanation || ''}`;
+            card.appendChild(ansEl);
+          }
+          listEl.appendChild(card);
+        });
+      }
+
+      fType.addEventListener('change', render);
+      fLec.addEventListener('change', render);
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        if (confirm('确定清空全部错题本记录吗？')) {
+          QuizHub.clearWrongBook();
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

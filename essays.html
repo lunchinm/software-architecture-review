@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主观大题与 13 次作业标准答案总库 · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .tab-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;}
+    .essay-card{background:var(--card-bg);border:1px solid var(--divider);border-radius:8px;padding:12px 14px;margin-bottom:10px;}
+    .essay-card h4{margin:0 0 6px 0;font-size:15px;}
+  </style>
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>考场工具</span>
+      <span>/</span>
+      <strong>主观大题与 13 次作业标准答案总库</strong>
+    </div>
+    <button class="btn no-print" onclick="window.print()">🖨️ 打印本页</button>
+  </header>
+  <main>
+    <h1>主观大题与 13 次作业标准答案总库</h1>
+    <div class="no-print" style="margin:10px 0;">
+      <input id="search-box" type="search" placeholder="输入关键词实时过滤（如：Broker / CRE / 制品 / ATAM / 组合模式）..." style="width:100%;padding:8px 12px;border:1px solid var(--divider);border-radius:6px;background:#fffdf7;">
+    </div>
+    <div class="tab-bar no-print">
+      <button class="btn btn-primary" data-tab="t1">① 13次作业名词解释踩分词典</button>
+      <button class="btn" data-tab="t2">② 13次作业简答/画图/场景全集</button>
+      <button class="btn" data-tab="t3">③ 15次思考题与课堂讨论骨架</button>
+    </div>
+
+    <section id="t1" class="tab-panel active">
+      <h2>① 全 15 讲英文名词解释踩分词典（13 次作业原题）</h2>
+      <div class="essay-card"><h4>1. Software Architecture（软件架构 · 作业1）</h4><p>一组软件设计决策的总和，包括系统组件、组件间的外部可见属性及相互关系。</p></div>
+      <div class="essay-card"><h4>2. Architectural Structure vs View（结构与视图 · 作业2）</h4><p>Structure 是系统中实际存在的元素与关系；View 是架构师对一个或多个结构的文档化表达。</p></div>
+      <div class="essay-card"><h4>3. Architecture Influence Cycle（AIC · 作业3）</h4><p>架构受利益相关者、开发组织、技术环境与架构师经验影响，同时架构反过来影响这些因素，形成双向循环。</p></div>
+      <div class="essay-card"><h4>4. Quality Attribute Scenario（质量属性场景 · 作业4）</h4><p>由 6 要素构成：Source、Stimulus、Artifact、Environment、Response、Response Measure。</p></div>
+      <div class="essay-card"><h4>5. Availability（可用性 · 作业5）</h4><p>系统在需要时能够正常提供服务的概率：<code>Availability = MTBF / (MTBF + MTTR)</code>。</p></div>
+      <div class="essay-card"><h4>6. Deployability（可部署性 · 作业6）</h4><p>衡量软件从代码提交到生产环境安全、快速、可回滚发布的能力（含 Blue-Green、Canary、A/B）。</p></div>
+      <div class="essay-card"><h4>7. Energy Efficiency（能效 · 作业7）</h4><p>在完成规定计算任务的同时尽量降低能源消耗；三大类战术：Monitor resources、Resource allocation、Resource adaptation。</p></div>
+      <div class="essay-card"><h4>8. Integrability（可集成性 · 作业7）</h4><p>独立开发的组件组合成协同系统的难易程度：<code>Integrability = f(dependency size, dependency distance)</code>。</p></div>
+      <div class="essay-card"><h4>9. Throughput（吞吐量 · 作业8）</h4><p>单位时间内系统能够处理的事务或请求数量（如 TPS、QPS）。</p></div>
+      <div class="essay-card"><h4>10. Usability（易用性 · 作业9）</h4><p>衡量用户完成目标任务的容易程度（60%）以及系统为用户提供的支持类型（40%），是提升系统质量最便宜的方法。</p></div>
+      <div class="essay-card"><h4>11. Elasticity（弹性 · 作业9）</h4><p>系统根据实际工作负载变化，自动增加或减少计算/存储资源的能力。</p></div>
+      <div class="essay-card"><h4>12. Hypervisor（虚拟机监控器 · 作业11）</h4><p>虚拟机的操作系统（The operating system of VMs），负责物理资源调度与 VM 隔离。</p></div>
+      <div class="essay-card"><h4>13. Cloud Region（云区域 · 作业11）</h4><p>既是逻辑也是物理概念（30%），是组织化的数据中心（30%），确保服务物理上靠近用户以降低延迟（40%）。</p></div>
+      <div class="essay-card"><h4>14. Architectural Pattern（架构模式 · 作业12）</h4><p>实践中反复出现的设计决策（40%）、具有可复用的已知性质（30%）、描述一类架构（30%）。</p></div>
+      <div class="essay-card"><h4>15. Layer Bridge（层桥 · 作业12）</h4><p>分层架构中，高层软件直接使用非紧邻低层提供的服务。</p></div>
+      <div class="essay-card"><h4>16. Peer（对等体 · 作业12）</h4><p>所有交互组件地位平等（40%）、既是客户又是服务器（30%）、采用相同协议提供/使用类似服务（30%）。</p></div>
+      <div class="essay-card"><h4>17. Reduce Function（归约函数 · 作业12）</h4><p>执行特定程序分析功能并给出结果，输出集远小于输入集。</p></div>
+      <div class="essay-card"><h4>18. Design Pattern（设计模式 · 作业13）</h4><p>软件局部设计经验的总结，核心思想是软件复用；4 要素：名称、问题、解决方案、效果。</p></div>
+    </section>
+
+    <section id="t2" class="tab-panel">
+      <h2>② 13 次作业简答 / 战术展开 / 场景 / 画图标准答案全集</h2>
+      <div class="essay-card"><h4>【作业 8】可修改性三层战术与“下载 50M 软件”场景制品</h4><p>可修改性三层：Reduce size of a module、Increase cohesion、Reduce coupling（含 Abstract common services）、Defer binding。场景制品（Artifact）填“存储的软件”，绝不填“手机应用商店系统”。</p><blockquote>教师批语避坑：场景题的 Artifact 填被处理对象，不要填整个系统名！</blockquote></div>
+      <div class="essay-card"><h4>【作业 9】Usability 与 Performance 权衡</h4><p>两者往往相互排斥：飞行控制/实时系统优先 Performance；通用消费级 App 优先 Usability。</p></div>
+      <div class="essay-card"><h4>【作业 10】ATC（ISSS）高可用与“无可用性”简化</h4><p>99.999%（&lt;5 分钟/年）；双硬件+PAS/SAS/OU+心跳+状态重同步。若不支持可用性：无大量冗余战术、无 PAS/SAS 区分、无大量并行网络。</p></div>
+      <div class="essay-card"><h4>【作业 11】容器 CRE 机制与 VM vs 容器 4 点差异</h4><p>容器打包为可执行镜像，CRE 充当虚拟化 OS，同主机容器通过 CRE 共享同一 OS 内核（必画分层图）。4 点差异：可运行系统、服务启停方式、生命周期、端口限制。</p></div>
+      <div class="essay-card"><h4>【作业 12】Broker 为何既支持又阻碍可用性与性能？</h4><p>核心总纲：从不同角度观察同一问题。中间人角度：单点故障+性能瓶颈；服务器角度：多机冗余提高可用性+并发处理提高性能。</p></div>
+      <div class="essay-card"><h4>【作业 12】MapReduce 原理</h4><p>解决超大数据集分布式并行排序与分析；由基础设施（分配实例）、map（过滤排序并行）、reduce（分析归并输出）三部分构成。</p></div>
+      <div class="essay-card"><h4>【作业 13】简单工厂 vs 工厂 vs 抽象工厂 &amp; 组合模式</h4><p>简单工厂静态方法不满足 OCP；工厂模式多态满足 OCP；抽象工厂加产品族易、加产品等级难。组合模式 4 角色：Component、Leaf、Composite、Client；安全式 vs 透明式。</p></div>
+    </section>
+
+    <section id="t3" class="tab-panel">
+      <h2>③ 15 次课程思考题与课堂讨论高频论述骨架</h2>
+      <div class="essay-card"><h4>【L14 思考题】ADD 5 步与宽口径</h4><p>ASR 驱动、Breadth first 策略。5 步：选元素 → 识别 ASR → 生成并测试设计方案 → 记录剩余需求 → 重复（宽口径多选含 Test 与 Iterator）。</p></div>
+      <div class="essay-card"><h4>【L15 思考题】ATAM 效用树与四概念</h4><p>效用树：根=utility，中层=质量属性，叶子=场景，只关注 (H,H)(H,M)(M,H)。Sensitivity Point（影响单一属性）vs Tradeoff Point（影响超过一个属性）。</p></div>
+      <div class="essay-card"><h4>【L15 思考题】CBAM 经济模型</h4><p>ATAM 管技术权衡，CBAM 管经济性（成本/收益）。<code>VFC = benefit / cost</code>，URC 四特殊点：best=100, worst=0, current, desired。</p></div>
+    </section>
+  </main>
+  <script>
+    (function(){
+      const tabs = document.querySelectorAll('[data-tab]');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach(b => b.addEventListener('click', () => {
+        tabs.forEach(x => x.className = 'btn');
+        b.className = 'btn btn-primary';
+        panels.forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+      }));
+      const sb = document.getElementById('search-box');
+      sb.addEventListener('input', () => {
+        const kw = sb.value.trim().toLowerCase();
+        document.querySelectorAll('.essay-card').forEach(c => {
+          c.style.display = !kw || c.textContent.toLowerCase().includes(kw) ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

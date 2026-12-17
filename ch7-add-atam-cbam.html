@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 7 章：ADD 与架构评估 ATAM/CBAM（L14–15） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 7 章：ADD 与架构评估 ATAM/CBAM（L14–15）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 7 章：ADD 与架构评估 ATAM/CBAM（L14–15）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 14 讲 ADD 方法由 <strong>ASR 驱动</strong>、采用 <strong>Breadth first（广度优先）</strong> 策略，多选题用<strong>含 Test 与 Iterator 的 5 步宽口径</strong>；第 15 讲掌握 <strong>ATAM 4 阶段 9 步骤与效用树</strong>、<strong>Sensitivity/Tradeoff/Risk/Non-risk 四概念</strong>，以及 <strong>CBAM 经济模型 VFC = benefit / cost</strong>。
+</div>
+
+<h2 id="sec-14">一、第 14 讲：ADD 属性驱动设计方法 <span class="tag-must">必考</span></h2>
+
+<h3 id="sec-14-1">1.1 ADD 核心概念：ASR 驱动与广度优先（小测 5 单选）</h3>
+<p><span class="kp">什么是 ASR</span>：<span class="exp"><strong>ASR（Architecturally Significant Requirements，架构显著需求）</strong>是真正决定架构形状的需求（核心质量属性场景、关键功能与约束）。在 ADD 中，<strong>ASR 驱动架构设计（The ASR drive the architectural design）</strong>。</span></p>
+<p><span class="kp">迭代策略（小测 5 单选 4）</span>：<span class="exp">在一般上下文中，ADD 采用 <strong>Breadth first（广度优先）</strong> 迭代策略——第一轮先产出“宽而浅（broad, shallow）”的整体结构，再逐层细化。</span></p>
+
+<h3 id="sec-14-2">1.2 初始设计假设（Initial Hypothesis）的 4 个来源（小测 5 多选 3）</h3>
+<p><span class="kp">创建初始假设时包含的 4 项</span>：<span class="exp">1) <strong>Existing systems</strong>（现有系统）；2) <strong>Frameworks available to the project</strong>（项目可用框架）；3) <strong>Known architecture patterns</strong>（已知架构模式）；4) <strong>Domain decomposition</strong>（领域分解）。（干扰项：Previous code 是 Existing systems 的换名，不选！）</span></p>
+
+<h3 id="sec-14-3">1.3 ADD 5 步流程与宽口径多选坑（小测 5 错题重杀！）</h3>
+<table>
+  <thead><tr><th>ADD 窄口径原文 5 步（P31）</th><th>每步输入 / 输出与动作</th><th>考场宽口径对应（小测 5 多选 1）</th></tr></thead>
+  <tbody>
+    <tr><td>1. Choose an element of the system to design</td><td>输入：系统整体或上一步分解出的子模块</td><td>✅ Choose an element of the system to design</td></tr>
+    <tr><td>2. Identify the ASRs for the chosen element</td><td>筛选出影响该元素的质量属性与核心需求</td><td>✅ Identify the ASRs for the chosen element</td></tr>
+    <tr><td>3. Generate a design solution for the chosen element</td><td>应用架构模式与战术，“Create and test a design”</td><td>✅ Generate a design solution + ✅ <strong>Test the design solution</strong></td></tr>
+    <tr><td>4. Inventory remaining requirements</td><td>记录未解决需求，作为下一轮输入</td><td>包含在迭代准备中</td></tr>
+    <tr><td>5. Repeat steps 1–4</td><td>对所有未完成元素循环执行</td><td>✅ <strong>Iterator</strong></td></tr>
+  </tbody>
+</table>
+<blockquote>教师批语避坑：小测 5 多选题问 ADD 包含哪些步骤，系统给的正确答案是<strong>五个选项全对（含 Test the design solution 和 Iterator）</strong>！千万别把 Test 和 Iterator 当干扰项剔掉。</blockquote>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：ADD 方法由什么驱动？一般采用什么迭代策略？</summary><div class="cp-answer">由 ASR 驱动；采用 Breadth first（广度优先）策略。</div></details></div>
+
+<h2 id="sec-15">二、第 15 讲：架构评估——ATAM 与 CBAM <span class="tag-must">必考</span></h2>
+
+<h3 id="sec-15-1">2.1 架构评估的 3 种形式与时机（自测题 1-2）</h3>
+<p><span class="kp">三种评估形式</span>：<span class="exp">1) <strong>By the designer</strong>（设计者自评，即 generate-and-test 中的 <strong>test</strong> 环节）；2) <strong>By peers</strong>（同行评审，通常持续几小时到一天）；3) <strong>By outsiders</strong>（外部评估，如项目外、事业部外或公司外团队）。</span></p>
+<p><span class="kp">做多少分析看 3 点</span>：<span class="exp">决策重要性、备选方案数量、追求 <strong>good enough</strong> 而非 perfect。</span></p>
+
+<h3 id="sec-15-2">2.2 ATAM 参与方（3 组）与评估团队（5 角色）</h3>
+<p><span class="kp">三组参与方</span>：<span class="exp">1) <strong>Evaluation team</strong>（外部评估团队，通常 <strong>3–5 人</strong>）；2) <strong>Project decision makers</strong>（项目决策者）；3) <strong>Architecture stakeholders</strong>（架构涉众）。</span></p>
+<p><span class="kp">评估团队 5 个角色</span>：<span class="exp">Team Leader、Evaluation Leader、Scenario Scribe（场景记录员）、Proceedings Scribe（过程记录员）、Questioner（提问者）。</span></p>
+
+<h3 id="sec-15-3">2.3 ATAM 4 个阶段与 9 个核心步骤</h3>
+<table>
+  <thead><tr><th>ATAM 4 阶段</th><th>包含的 9 个评估步骤（Phase 1 &amp; 2 内）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Phase 0</strong>：Partnership &amp; Preparation</td><td>组建团队、准备材料、约定日程</td></tr>
+    <tr><td><strong>Phase 1</strong>：Evaluation 1（核心技术分析）</td><td>1. Present the ATAM → 2. Present Business Drivers → 3. Present Architecture → 4. Identify Architectural Approaches → 5. <strong>Generate Quality Attribute Utility Tree</strong> → 6. Analyze Architectural Approaches</td></tr>
+    <tr><td><strong>Phase 2</strong>：Evaluation 2（涉众头脑风暴）</td><td>7. Brainstorm and Prioritize Scenarios → 8. Analyze Architectural Approaches → 9. Present Results</td></tr>
+    <tr><td><strong>Phase 3</strong>：Follow-up</td><td>产出最终报告与改进跟踪</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：ATAM 评估团队通常有几人？整个评估分为几个阶段？</summary><div class="cp-answer">3–5 人；4 个阶段（Phases）。</div></details></div>
+
+<h3 id="sec-15-4">2.4 效用树（Utility Tree）结构与优先级筛选</h3>
+<p><span class="kp">树形结构</span>：<span class="exp">根节点 = <strong>utility</strong>；中间层 = 质量属性（如 Performance、Availability）；叶子节点 = 具体的质量属性场景。</span></p>
+<p><span class="kp">二维优先级打分</span>：<span class="exp">每个叶子场景按 <strong>(业务重要性, 实现难度)</strong> 打 H/M/L。ATAM 只重点关注 <strong>(H, H)、(H, M)、(M, H)</strong> 三类高优先级场景。</span></p>
+
+<h3 id="sec-15-5">2.5 ATAM 四大核心输出概念对比（必考单选/简答）</h3>
+<table>
+  <thead><tr><th>概念</th><th>精准定义（PPT 原文）</th><th>典型例子</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Sensitivity Point</strong><br>（敏感点）</td><td>对<strong>某一个</strong>质量属性有显著影响的架构决策/参数</td><td>加密密钥长度（仅显著影响 Security）</td></tr>
+    <tr><td><strong>Tradeoff Point</strong><br>（权衡点）</td><td>对<strong>超过一个（MORE THAN ONE）</strong>质量属性有显著影响的架构决策（往往此消彼长）</td><td>消息加密强度（同时影响 Security 和 Performance）</td></tr>
+    <tr><td><strong>Risk</strong>（风险）</td><td>可能导致负面后果、尚未解决的潜在问题决策</td><td>单节点数据库无主从热备</td></tr>
+    <tr><td><strong>Non-risk</strong>（非风险）</td><td>经分析确认安全、合理的架构决策</td><td>已配置双机热备且满足 99.999% 指标</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 3：对“超过一个”质量属性有显著影响的架构决策叫什么？</summary><div class="cp-answer">Tradeoff point（权衡点）。</div></details></div>
+
+<h3 id="sec-15-6">2.6 CBAM 经济模型：VFC = benefit / cost 与 9 步流程</h3>
+<table>
+  <thead><tr><th>维度</th><th>ATAM（架构权衡分析方法）</th><th>CBAM（成本收益分析方法）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>核心关注点</strong></td><td>技术权衡（产品本身的质量属性冲突）</td><td>经济性（成本、收益、风险、进度、ROI）</td></tr>
+    <tr><td><strong>核心工具</strong></td><td>效用树（Utility Tree）、敏感点/权衡点</td><td>效用-响应曲线（URC）、VFC = benefit / cost</td></tr>
+    <tr><td><strong>输出决策</strong></td><td>识别 Risks、Non-risks、Risk themes</td><td>在预算约束下按 VFC 从高到低选择架构策略</td></tr>
+  </tbody>
+</table>
+
+<h3 id="sec-15-7">2.7 CBAM 效用-响应曲线（URC）与 VFC 计算例题</h3>
+<p><span class="kp">计算实例</span>：<span class="exp">假设某系统有两个候选架构策略：策略 S1 成本 <code>cost = 40 万</code>，经 URC 插值算得总收益 <code>benefit = 120</code>，则 <code>VFC = 120 / 40 = 3.0</code>；策略 S2 成本 <code>cost = 50 万</code>，总收益 <code>benefit = 100</code>，则 <code>VFC = 100 / 50 = 2.0</code>。在预算有限时优先选择 <strong>VFC 更高的策略 S1</strong>。</span></p>
+
+<h3 id="sec-15-8">2.8 第 14–15 讲考场高频数字速记</h3>
+<p><span class="kp">必背数字</span>：<span class="exp">架构评估 <strong>3</strong> 种形式；ATAM 评估团队 <strong>3–5</strong> 人、<strong>5</strong> 个角色、<strong>4</strong> 个阶段、<strong>9</strong> 个步骤；CBAM <strong>9</strong> 个步骤（先留 <strong>1/3</strong>，再砍到 <strong>1/6</strong>）；URC best-case = <strong>100</strong>，worst-case = <strong>0</strong>。</span></p>
+<p><span class="kp">ATAM vs CBAM</span>：<span class="exp">ATAM 关心<strong>技术权衡（产品本身）</strong>；CBAM（Cost Benefit Analysis Method）关心<strong>经济性（成本、收益、风险、进度）</strong>。</span></p>
+<p><span class="kp">核心公式</span>：<span class="exp"><code>VFC (Value for Cost / ROI) = benefit / cost</code>。其中 <strong>benefit</strong> 用 <strong>Utility-Response Curve（URC，效用-响应曲线）</strong>表达，包含 4 个特殊点：<code>best-case = 100</code>、<code>worst-case = 0</code>、<code>current = x%</code>、<code>desired = y%</code>。</span></p>
+<p><span class="kp">CBAM 9 步核心脉络</span>：<span class="exp">1) Collate 场景（留 1/3）→ 2) Refine（定 4 个特殊点）→ 3) Prioritize（再砍一半到 1/6）→ 4) Assign utility → 5) Develop strategies → 6) 插值求期望效用 → 7) 算总收益 <code>Bi</code> → 8) 按 <strong>VFC = benefit / cost</strong> 在成本约束下选策略 → 9) 用直觉确认。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 4：CBAM 中策略的性价比（VFC）如何计算？URC 的 best-case 和 worst-case 分别是多少？</summary><div class="cp-answer">VFC = benefit / cost；best-case = 100，worst-case = 0。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 5：效用树（Utility Tree）的根节点是什么？</summary><div class="cp-answer">utility。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲义？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="ch6-design-patterns.html">← 第 6 章：设计模式</a>
+        <a class="btn btn-primary" href="quiz-ch7.html">📝 第 7 章测验（20 题）</a>
+        
+        <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
+        <a class="btn" href="final-mock.html">🏆 终极模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['ch7']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['ch7']?.read);
+        QuizHub.markChapterRead('ch7', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

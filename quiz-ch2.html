@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4–6 讲章节测验（18 题） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段一 · L1–L6</span>
+      <span>/</span>
+      <strong>第 4–6 讲章节测验（18 题）</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="ch2-qa-avail-deploy.html">📖 回看 Ch2 讲义</a>
+      <a class="btn" href="wrongbook.html">📌 错题本</a>
+      <a class="btn btn-primary" href="stage1-exam.html">进入阶段一模考 →</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>第 4–6 讲章节测验（18 题）</h1>
+    
+    <div id="quiz-root"></div>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+  {
+    "id": "c2_1",
+    "type": "single",
+    "lecture": "L4",
+    "badge": "小测1原题",
+    "q": "Which statements of the following are wrong?",
+    "zh": "以下哪项陈述是错误的？",
+    "options": [
+      "Quality goes beyond function",
+      "Quality is how well the function satisfies stakeholders",
+      "Function goes beyond quality",
+      "A quality attribute is a measurable or testable property"
+    ],
+    "answer": "C",
+    "explanation": "正确表述是 Quality goes beyond function（质量超越功能），而非 Function goes beyond quality。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-4-2",
+    "refLabel": "回看第4讲"
+  },
+  {
+    "id": "c2_2",
+    "type": "single",
+    "lecture": "L4",
+    "badge": "小测1原题",
+    "q": "How do you express quantitatively the quality?",
+    "zh": "如何定量表达软件质量？",
+    "options": [
+      "By quality attribute model",
+      "By quality attribute scenarios",
+      "By tactics",
+      "By design decision"
+    ],
+    "answer": "B",
+    "explanation": "通过质量属性场景（Quality attribute scenarios）定量描述质量需求。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-4-3",
+    "refLabel": "回看场景6要素"
+  },
+  {
+    "id": "c2_3",
+    "type": "single",
+    "lecture": "L5",
+    "badge": "历史错题",
+    "q": "Which following percentage is the fault tolerant degree availability?",
+    "zh": "容错（Fault Tolerant）级别对应的可用性百分比是多少？",
+    "options": [
+      "99.9%",
+      "99.99%",
+      "99.999%",
+      "99.9999%"
+    ],
+    "answer": "B",
+    "explanation": "4 级 Fault Tolerant = 99.99%（小测 1 单选 3 错题）。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-5-2",
+    "refLabel": "回看可用性分级"
+  },
+  {
+    "id": "c2_4",
+    "type": "single",
+    "lecture": "L5",
+    "badge": "小测1原题",
+    "q": "Which class of availability tactics does \"exception handling\" tactic belong to?",
+    "zh": "“异常处理”战术属于可用性战术的哪一类？",
+    "options": [
+      "Fault detection",
+      "Fault prevention",
+      "Preparation and repair",
+      "Reintroduction"
+    ],
+    "answer": "C",
+    "explanation": "Exception handling 属于 Preparation and repair（准备与修复/恢复类）。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-5-3",
+    "refLabel": "回看可用性战术"
+  },
+  {
+    "id": "c2_5",
+    "type": "multi",
+    "lecture": "L5",
+    "badge": "小测1原题",
+    "q": "Which following items belong to stimulus of general availability quality attribute scenario?",
+    "zh": "以下哪些属于通用可用性场景的刺激（Stimulus）？",
+    "options": [
+      "Entity",
+      "Incorrect timing",
+      "Processor",
+      "Omission",
+      "Crash"
+    ],
+    "answer": [
+      "B",
+      "D",
+      "E"
+    ],
+    "explanation": "可用性刺激包括 Omission、Crash、Incorrect timing、Incorrect response。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-5-1",
+    "refLabel": "回看可用性"
+  },
+  {
+    "id": "c2_6",
+    "type": "multi",
+    "lecture": "L4",
+    "badge": "历史错题",
+    "q": "Which quality attributes belong to running quality subdomain in McCall software quality model?",
+    "zh": "McCall 模型中运行期（Running）子域包含哪些质量属性？",
+    "options": [
+      "Testability",
+      "Stability",
+      "Portability",
+      "Performance",
+      "Integrity"
+    ],
+    "answer": [
+      "B",
+      "D",
+      "E"
+    ],
+    "explanation": "Running 子域 = Stability、Performance、Integrity（小测 1 多选 2 错题）。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-4-5",
+    "refLabel": "回看 McCall"
+  },
+  {
+    "id": "c2_7",
+    "type": "multi",
+    "lecture": "L4",
+    "badge": "小测1原题",
+    "q": "Which parts does the quality attribute scenario include?",
+    "zh": "质量属性场景包含哪些部分？",
+    "options": [
+      "Source of stimulus",
+      "Stimulus",
+      "Response",
+      "Environment",
+      "Response measure"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "explanation": "加上 Artifact 共 6 部分，本选项 5 项全选。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-4-3",
+    "refLabel": "回看场景6要素"
+  },
+  {
+    "id": "c2_8",
+    "type": "multi",
+    "lecture": "L5",
+    "badge": "小测1/半期",
+    "q": "What following availability tactics belong to redundancy tactics?",
+    "zh": "以下哪些可用性战术属于冗余战术？",
+    "options": [
+      "Active redundancy",
+      "Passive redundancy",
+      "Spare",
+      "Monitor",
+      "Increase competence set"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "冗余战术为 Active、Passive、Spare；Monitor 属于错误检测。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-5-3",
+    "refLabel": "回看冗余战术"
+  },
+  {
+    "id": "c2_9",
+    "type": "single",
+    "lecture": "L6",
+    "badge": "历史错题",
+    "q": "Which of the following is most relevant to deployment delivery?",
+    "zh": "以下哪项与部署交付（deployment delivery）最相关？",
+    "options": [
+      "Requirement",
+      "Code",
+      "Design",
+      "Test"
+    ],
+    "answer": "D",
+    "explanation": "选 Test（半期单选 1 错题）。部署交付前最后人工介入靠测试验证。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-6-1",
+    "refLabel": "回看第6讲"
+  },
+  {
+    "id": "c2_10",
+    "type": "single",
+    "lecture": "L6",
+    "badge": "半期原题",
+    "q": "Which of the following testing is for the purpose of testing market response?",
+    "zh": "以下哪种测试旨在测试市场响应？",
+    "options": [
+      "Canary testing",
+      "A/B testing",
+      "Functional testing",
+      "Quality testing"
+    ],
+    "answer": "B",
+    "explanation": "A/B testing 是由营销人员对真实用户做的市场响应测试。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-6-3",
+    "refLabel": "回看 A/B 测试"
+  },
+  {
+    "id": "c2_11",
+    "type": "single",
+    "lecture": "L5",
+    "badge": "半期原题",
+    "q": "Which of the following redundancy techniques can prevent errors in programming languages?",
+    "zh": "以下哪种冗余技术可以防止编程语言层面的错误？",
+    "options": [
+      "Replication",
+      "Functional redundancy",
+      "Analyze redundancy",
+      "Passive redundancy"
+    ],
+    "answer": "C",
+    "explanation": "Analyze redundancy（分析冗余）。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-5-3",
+    "refLabel": "回看冗余战术"
+  },
+  {
+    "id": "c2_12",
+    "type": "multi",
+    "lecture": "L6",
+    "badge": "半期原题",
+    "q": "What indicators are used to measure the quality of deployment pipelines?",
+    "zh": "衡量部署流水线质量的指标有哪些？",
+    "options": [
+      "Cycle time",
+      "Traceability",
+      "Repeatability",
+      "Test type",
+      "Degree of automation"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": "四大指标：Cycle time、Traceability、Repeatability、Degree of automation。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-6-2",
+    "refLabel": "回看流水线"
+  },
+  {
+    "id": "c2_13",
+    "type": "multi",
+    "lecture": "L6",
+    "badge": "半期原题",
+    "q": "Which following tactics belong to deployability QA tactics?",
+    "zh": "以下哪些战术属于可部署性（Deployability）质量属性战术？",
+    "options": [
+      "Scale Rollouts",
+      "Heart beat",
+      "A/B test",
+      "Rollback",
+      "Manage service interactions"
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ],
+    "explanation": "Scale Rollouts、Rollback、Manage service interactions 属于可部署性战术；Heartbeat 属于可用性。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-6-2",
+    "refLabel": "回看可部署性战术"
+  },
+  {
+    "id": "c2_14",
+    "type": "multi",
+    "lecture": "L6",
+    "badge": "半期原题",
+    "q": "Which of the following environments are included in the deployment pipeline?",
+    "zh": "部署流水线包含以下哪些环境？",
+    "options": [
+      "Development environment",
+      "Integration environment",
+      "Staging environment",
+      "Production environment",
+      "Running environment"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "四个标准环境：Development、Integration、Staging、Production。",
+    "refUrl": "ch2-qa-avail-deploy.html#sec-6-2",
+    "refLabel": "回看流水线环境"
+  },
+  {
+    "id": "c2_15",
+    "type": "short",
+    "lecture": "L4",
+    "badge": "作业4原题",
+    "q": "简答：按照设计决策维度，战术（Tactic）包含哪 7 类？",
+    "answer": "责任分配、协调模型、数据模型、资源管理、架构元素之间的映射、绑定时间决策、技术选择。",
+    "rubric": [
+      "明确区分“设计决策维度”而非质量属性维度",
+      "列出 7 类（每类约 14%）"
+    ],
+    "refUrl": "ch2-qa-avail-deploy.html#sec-4-4",
+    "refLabel": "回看战术分类"
+  },
+  {
+    "id": "c2_16",
+    "type": "short",
+    "lecture": "L5",
+    "badge": "作业5原题",
+    "q": "简答：列出可用性故障探测（Fault Detection）的 9 种战术。",
+    "answer": "Ping/Echo、Monitor、Heartbeat、Time Stamp、Sanity Checking、Condition Monitoring、Voting、Exception Detection、Self-Test。",
+    "rubric": [
+      "Voting (20%)",
+      "其余 8 项每项约 10%"
+    ],
+    "refUrl": "ch2-qa-avail-deploy.html#sec-5-3",
+    "refLabel": "回看故障探测"
+  },
+  {
+    "id": "c2_17",
+    "type": "short",
+    "lecture": "L5",
+    "badge": "作业5原题",
+    "q": "简答：写出 Word 绘图崩溃重启的可用性 6 要素场景。",
+    "answer": "刺激源：用户；刺激：绘图时程序崩溃；制品：Word 程序；环境：正常操作环境；响应：收集错误原因、重启程序；响应度量：1 分钟内重启完成。",
+    "rubric": [
+      "刺激源必须写“用户”(20%)",
+      "其余 5 要素齐全 (80%)"
+    ],
+    "refUrl": "ch2-qa-avail-deploy.html#sec-4-3",
+    "refLabel": "回看场景实例"
+  },
+  {
+    "id": "c2_18",
+    "type": "short",
+    "lecture": "L6",
+    "badge": "作业6原题",
+    "q": "简答：支持可部署性（Deployability）的两类 6 个战术是什么？",
+    "answer": "1) 管理部署流水线：Scale Rollouts、Script deployment commands、Rollback；2) 管理已部署系统：Manage service interactions、Package dependencies、Toggle features。",
+    "rubric": [
+      "两类标准分类 (40%)",
+      "6 个具体英文/中文战术 (60%)"
+    ],
+    "refUrl": "ch2-qa-avail-deploy.html#sec-6-2",
+    "refLabel": "回看可部署性战术"
+  }
+];
+      let curMode = 'practice';
+      function mount() {
+        QuizHub.mountQuiz({
+          containerId: 'quiz-root',
+          quizId: 'quiz_ch2',
+          questions: QUESTIONS,
+          mode: curMode,
+          durationMinutes: 25
+        });
+      }
+      const mp = document.getElementById('m-practice');
+      const me = document.getElementById('m-exam');
+      if (mp && me) {
+        mp.addEventListener('click', () => { curMode = 'practice'; mp.className = 'btn btn-primary'; me.className = 'btn'; mount(); });
+        me.addEventListener('click', () => { curMode = 'exam'; me.className = 'btn btn-primary'; mp.className = 'btn'; mount(); });
+      }
+      mount();
+    })();
+  </script>
+</body>
+</html>

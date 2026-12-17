@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 5 章测验：虚拟化、云与架构模式（18 题） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 5 章测验：虚拟化、云与架构模式（18 题）</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="ch5-cloud-patterns.html">📖 回看第 5 章讲义</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+  <main>
+    <h1>第 5 章测验：虚拟化、云与架构模式（18 题）</h1>
+    
+    <div id="quiz-root"></div>
+    <section class="next-cta no-print" style="margin-top:20px;">
+      <div><strong>🚀 下一步推荐</strong><div class="exp">错题已自动同步至错题本，可随时集中重刷。</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="ch6-design-patterns.html">下一章：设计模式 →</a>
+        
+      </div>
+    </section>
+  </main>
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    const QUESTIONS = [
+  {
+    "id": "c5_1",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "What pattern category is the map-reduce architecture pattern?",
+    "zh": "Map-Reduce 架构模式属于哪一类？",
+    "options": [
+      "Module pattern",
+      "Component and connector pattern",
+      "Allocation pattern",
+      "Create pattern"
+    ],
+    "answer": "C",
+    "explanation": "Map-Reduce 属于 Allocation pattern（小测 4 单选 1 错题）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看三大类模式"
+  },
+  {
+    "id": "c5_2",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "How many architectural patterns does a system can include?",
+    "zh": "一个系统可以包含多少个架构模式？",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Uncertain"
+    ],
+    "answer": "D",
+    "explanation": "Uncertain（不确定），大型系统通常组合多种模式。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-1",
+    "refLabel": "回看模式概念"
+  },
+  {
+    "id": "c5_3",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "What is the relation among elements in layer architectural pattern?",
+    "zh": "分层架构模式中元素之间的关系是什么？",
+    "options": [
+      "Allow to use",
+      "Attachment",
+      "Notify",
+      "Message"
+    ],
+    "answer": "A",
+    "explanation": "分层架构的元素关系是 Allow to use。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看分层模式"
+  },
+  {
+    "id": "c5_4",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "Which architectural pattern support find out needed service dynamically in distributed environment?",
+    "zh": "哪种架构模式支持在分布式环境中动态发现所需服务？",
+    "options": [
+      "C/S architectural pattern",
+      "Publish-subscribe architectural pattern",
+      "SOA architectural pattern",
+      "Map-Reduce architectural pattern"
+    ],
+    "answer": "C",
+    "explanation": "SOA 支持动态服务发现。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看 C&C 模式"
+  },
+  {
+    "id": "c5_5",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "Which parts does architectural pattern include?",
+    "zh": "架构模式包含哪些部分？",
+    "options": [
+      "Context",
+      "Problem",
+      "Name",
+      "Application",
+      "Merits"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "4 要素为 Name、Context、Problem、Solution（小测 4 多选 1 错题，不含 Application/Merits）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-1",
+    "refLabel": "回看 4 要素"
+  },
+  {
+    "id": "c5_6",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "What weaknesses does the broker pattern have?",
+    "zh": "Broker 模式有哪些弱点？",
+    "options": [
+      "Adds up-front complexity",
+      "A broker may be a target for security attacks",
+      "A broker may be difficult to test",
+      "Not be worth it for simple user interfaces",
+      "The broker can be a single point of failure"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": "Broker 4 弱点：增加前期复杂度、安全攻击目标、难以测试、单点故障（小测 4 多选 2 错题）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-4",
+    "refLabel": "回看 Broker 弱点"
+  },
+  {
+    "id": "c5_7",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "历史错题",
+    "q": "Which following architectural pattern have request/reply relation?",
+    "zh": "以下哪些架构模式具有请求/响应（Request/Reply）关系？",
+    "options": [
+      "C/S architectural pattern",
+      "Pipe and filter architectural pattern",
+      "P2P architectural pattern",
+      "Broker architectural pattern",
+      "Map-Reduce architectural pattern"
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "C/S 和 P2P 具有 Request/Reply 关系（小测 4 多选 3 错题）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-2",
+    "refLabel": "回看 C&C 模式"
+  },
+  {
+    "id": "c5_8",
+    "type": "multi",
+    "lecture": "L12",
+    "badge": "小测4原题",
+    "q": "Which constraints does solution of P2P architectural pattern include?",
+    "zh": "P2P 架构模式的解决方案包含哪些约束？",
+    "options": [
+      "Service consumers are connected to service providers, but intermediary components may be used",
+      "The number of allowable attachments to any given peer",
+      "The number of hops used for searching for a peer",
+      "Which peers know about which other peers?",
+      "Peers can be added and removed with no significant impact"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "explanation": "5 项全选（小测 4 多选 4）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-6",
+    "refLabel": "回看 P2P 约束"
+  },
+  {
+    "id": "c5_9",
+    "type": "multi",
+    "lecture": "L11",
+    "badge": "小测3原题",
+    "q": "Which hardware resources can be virtualized?",
+    "zh": "哪些硬件资源可以被虚拟化？",
+    "options": [
+      "CPU",
+      "Memory",
+      "Hardware disk",
+      "Software license"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "CPU、Memory、Hardware disk 均可虚拟化。",
+    "refUrl": "ch5-cloud-patterns.html#sec-11-1",
+    "refLabel": "回看虚拟化硬件"
+  },
+  {
+    "id": "c5_10",
+    "type": "single",
+    "lecture": "L11",
+    "badge": "第11讲",
+    "q": "In container architecture, what acts as the virtualized operating system?",
+    "zh": "在容器架构中，什么充当虚拟化的操作系统？",
+    "options": [
+      "Guest OS",
+      "Container Runtime Engine (CRE)",
+      "BIOS",
+      "Load Balancer"
+    ],
+    "answer": "B",
+    "explanation": "CRE 充当虚拟化的操作系统，容器通过 CRE 共享内核。",
+    "refUrl": "ch5-cloud-patterns.html#sec-11-3",
+    "refLabel": "回看容器机制"
+  },
+  {
+    "id": "c5_11",
+    "type": "single",
+    "lecture": "L11",
+    "badge": "第11讲",
+    "q": "Which statement best describes a Cloud Region?",
+    "zh": "哪项最准确地描述了 Cloud Region？",
+    "options": [
+      "A single server rack",
+      "Both a logical and physical organized data center close to users",
+      "A virtual machine image",
+      "A container network"
+    ],
+    "answer": "B",
+    "explanation": "既是逻辑也是物理的组织化数据中心，靠近用户。",
+    "refUrl": "ch5-cloud-patterns.html#sec-11-5",
+    "refLabel": "回看 Cloud Region"
+  },
+  {
+    "id": "c5_12",
+    "type": "tf",
+    "lecture": "L11",
+    "badge": "第11讲",
+    "q": "Containers on the same host share the same operating system kernel through the CRE.",
+    "zh": "同一主机上的容器通过 CRE 共享同一个操作系统内核。",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "正确，这也是容器比 VM 轻量的核心原因。",
+    "refUrl": "ch5-cloud-patterns.html#sec-11-3",
+    "refLabel": "回看容器机制"
+  },
+  {
+    "id": "c5_13",
+    "type": "tf",
+    "lecture": "L12",
+    "badge": "第12讲",
+    "q": "In MapReduce, the output set of the reduce function is usually much larger than its input set.",
+    "zh": "在 MapReduce 中，reduce 函数的输出集通常远大于输入集。",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "False",
+    "explanation": "错误，输出集远小于输入集，因此得名 reduce。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-5",
+    "refLabel": "回看 MapReduce"
+  },
+  {
+    "id": "c5_14",
+    "type": "single",
+    "lecture": "L12",
+    "badge": "第12讲",
+    "q": "Using services of a non-adjacent lower layer in a layered architecture is called:",
+    "zh": "在分层架构中高层使用非紧邻低层的服务称为：",
+    "options": [
+      "Layer bridge",
+      "Broker",
+      "Peer",
+      "Adapter"
+    ],
+    "answer": "A",
+    "explanation": "称为 Layer bridge（层桥）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-3",
+    "refLabel": "回看层桥"
+  },
+  {
+    "id": "c5_15",
+    "type": "short",
+    "lecture": "L11",
+    "badge": "作业11原题",
+    "q": "名词解释：Cloud Region",
+    "zh": "解释 Cloud Region 的定义与作用。",
+    "rubric": [
+      {
+        "point": "既是逻辑也是物理概念",
+        "weight": "30%"
+      },
+      {
+        "point": "组织化的数据中心（organized data center）",
+        "weight": "30%"
+      },
+      {
+        "point": "物理上靠近用户以降低延迟",
+        "weight": "40%"
+      }
+    ],
+    "answer": "A cloud region is both a logical and physical organized data center. It helps ensure that services are physically close to users to reduce latency.",
+    "refUrl": "ch5-cloud-patterns.html#sec-11-5",
+    "refLabel": "回看 Cloud Region"
+  },
+  {
+    "id": "c5_16",
+    "type": "short",
+    "lecture": "L11",
+    "badge": "作业11原题",
+    "q": "简答：Describe the container mechanism (with architecture layers).",
+    "zh": "简述容器机制及其分层结构。",
+    "rubric": [
+      {
+        "point": "打包为可执行镜像、缩短传输与启动时间",
+        "weight": "50%"
+      },
+      {
+        "point": "CRE 作为虚拟化 OS、容器通过 CRE 共享内核（含图）",
+        "weight": "50%"
+      }
+    ],
+    "answer": "容器打包为可执行镜像，缩短传输与启动时间；CRE 充当虚拟化操作系统，同主机所有容器通过 CRE 共享同一 OS 内核（自上而下：Containers -> CRE -> OS Kernel -> Hypervisor/物理机）。",
+    "refUrl": "ch5-cloud-patterns.html#sec-11-3",
+    "refLabel": "回看容器机制图"
+  },
+  {
+    "id": "c5_17",
+    "type": "short",
+    "lecture": "L12",
+    "badge": "作业12原题",
+    "q": "简答：为何 Broker 模式既支持又阻碍可用性与性能？",
+    "zh": "解释 Broker 模式的双向权衡。",
+    "rubric": [
+      {
+        "point": "点明“从不同角度观察同一问题”总纲",
+        "weight": "20%"
+      },
+      {
+        "point": "中间人角度：单点故障（可用性）+ 性能瓶颈（性能）",
+        "weight": "40%"
+      },
+      {
+        "point": "服务器角度：多服务器冗余（可用性）+ 并发处理（性能）",
+        "weight": "40%"
+      }
+    ],
+    "answer": "这是从不同角度观察的结果。从中间人角度看，它是单点故障且是性能瓶颈；从后端服务器角度看，多台服务器形成冗余提高可用性，并发处理提高整体性能。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-4",
+    "refLabel": "回看 Broker 权衡"
+  },
+  {
+    "id": "c5_18",
+    "type": "short",
+    "lecture": "L12",
+    "badge": "作业12原题",
+    "q": "简答：MapReduce 解决什么问题、怎么解决？",
+    "zh": "简述 MapReduce 的目标与三部分工作机制。",
+    "rubric": [
+      {
+        "point": "解决超大数据集的分布式并行排序与分析",
+        "weight": "20%"
+      },
+      {
+        "point": "三部分：基础设施、map、reduce",
+        "weight": "20%"
+      },
+      {
+        "point": "基础设施分配实例；map 过滤排序并行；reduce 归并输出",
+        "weight": "60%"
+      }
+    ],
+    "answer": "解决超大数据集的分布式并行排序与分析。由基础设施、map、reduce 三部分构成：基础设施分配实例；map 过滤排序并多实例并行；reduce 执行分析归并并输出结果。",
+    "refUrl": "ch5-cloud-patterns.html#sec-12-5",
+    "refLabel": "回看 MapReduce"
+  }
+];
+    (function () {
+      const root = document.getElementById('quiz-root');
+      let curMode = 'practice';
+      function mount() {
+        QuizHub.renderQuiz(root, { quizId: 'quiz_ch5', title: '第 5 章测验：虚拟化、云与架构模式（18 题）', mode: curMode, durationMinutes: 30, questions: QUESTIONS });
+      }
+      if ('practice' === 'exam') {
+        const bP = document.getElementById('m-practice');
+        const bE = document.getElementById('m-exam');
+        bP.addEventListener('click', () => { curMode = 'practice'; bP.className = 'btn btn-primary'; bE.className = 'btn'; mount(); });
+        bE.addEventListener('click', () => { curMode = 'exam'; bE.className = 'btn btn-primary'; bP.className = 'btn'; mount(); });
+      }
+      mount();
+    })();
+  </script>
+</body>
+</html>
