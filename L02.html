@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 2 讲：什么是软件架构（79 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段一：第 1–6 讲</span>
+      <span>/</span>
+      <strong>第 2 讲：什么是软件架构（79 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 2 讲：什么是软件架构（79 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 2 讲是全书基石（79 页）：背死 <strong>Software Architecture（reason about）</strong> 与 <strong>Structure（elements + relations）</strong> 两大作业原题定义；吃透 <strong>6 条深度解读</strong>、<strong>三大架构辨析</strong>、<strong>3 大类 × 10 子结构</strong>，以及 <strong>好架构的 Process / Product 全部建议</strong>与<strong>用图原则</strong>。
+</div>
+
+<h2>一、软件架构的定义与核心隐喻 <span class="tag-must">[P1-P7]</span></h2>
+<h3 id="l02-1">1.1 作业 2 原题：Software Architecture 权威定义 [P4]</h3>
+<p><span class="kp">英文原句（100% 必背）</span>：<span class="exp"><em>"The software architecture of a system is the set of structures needed to <strong>reason about</strong> the system, which comprise <strong>software elements</strong>, <strong>relations</strong> among them, and <strong>properties</strong> of both."</em></span></p>
+<p><span class="kp">大白话翻译</span>：<span class="exp">系统的软件架构，就是<strong>用来推理/理解该系统（reason about the system）所需的一组结构</strong>，这些结构由<strong>软件元素</strong>、<strong>元素之间的关系</strong>以及<strong>两者的属性</strong>组成。</span></p>
+<blockquote>教师批语避坑：名词解释必须紧扣参考答案关键词——<strong>architecture 强调 “reason about the system”</strong>，缺了这句核心动词短语必扣分！</blockquote>
+
+<h3 id="l02-2">1.2 神经网络类比与 Idea → Architecture → Software 桥梁 [P5-P6]</h3>
+<p><span class="kp">神经网络结构类比 [P5]</span>：<span class="exp">就像人工智能中的神经网络，同一个网络拥有神经元（Elements）、连接权重（Relations）与激活特性（Properties），不同的拓扑结构决定了网络能解决什么问题。</span></p>
+<p><span class="kp">桥梁角色 [P6]</span>：<span class="exp">软件架构是连接<strong>脑海中的想法（Idea）</strong>与<strong>最终可运行的软件（Software）</strong>之间的桥梁：<code>Idea → Architecture → Software</code>。</span></p>
+
+<h2>二、架构概念的 6 条深度解读 <span class="tag-must">[P8-P20]</span></h2>
+<h3 id="l02-3">2.1 解读 1：架构是一组结构的集合（Set of Structures） [P8-P15]</h3>
+<p><span class="kp">为什么不是单一结构？</span>：<span class="exp">没有哪一种单一结构能完整描述一个复杂系统。就像看人体需要骨骼图、血管图、神经图一样，看软件也需要<strong>模块结构（静态代码）</strong>、<strong>组件-连接器结构（运行时交互）</strong>和<strong>分配结构（部署与团队）</strong>。</span></p>
+
+<h3 id="l02-4">2.2 解读 2：架构是一种抽象（Abstraction） [P16]</h3>
+<p><span class="kp">只管 Public，隐藏 Private</span>：<span class="exp">架构关注元素之间<strong>外部可见的公共接口（public interfaces）与交互关系</strong>，刻意忽略元素内部的私有实现细节（private data structures &amp; algorithms）。如果把所有代码细节都画进架构图，架构就失去了抽象意义。</span></p>
+
+<h3 id="l02-5">2.3 解读 3：每个系统都有架构，且独立于源码与文档 [P17]</h3>
+<p><span class="kp">客观存在性</span>：<span class="exp">只要系统存在，它就一定有架构——哪怕是一个没有画过任何图纸、代码写得一团糟的系统，也有它的“大泥球”架构。架构<strong>独立于它的文档描述或源码注释</strong>而客观存在。</span></p>
+
+<h3 id="l02-6">2.4 解读 4：架构包含元素行为（Behavior）且需文档说明 [P18]</h3>
+<p><span class="kp">英文原句</span>：<span class="exp"><em>"The behavior of each element is part of the architecture. The behavior can be used to reason about the system."</em></span></p>
+<p><span class="kp">含义</span>：<span class="exp">元素能做什么、如何响应其他元素（即外部可见行为），是推理系统性能、可用性与安全性的基础，必须在架构文档中予以说明。</span></p>
+
+<h3 id="l02-7">2.5 解读 5：并非所有架构都是好架构（Good vs Bad） [P19]</h3>
+<p><span class="kp">评价标准</span>：<span class="exp">架构没有绝对的对错，但有好坏之分。评判标准是它<strong>是否能够支撑系统达成预期的质量属性（如高可用、易修改）与业务目标</strong>。</span></p>
+
+<h3 id="l02-8">2.6 解读 6：Architecture vs Design（架构 vs 设计） [P20]</h3>
+<p><span class="kp">包含关系</span>：<span class="exp"><strong>所有架构都是设计，但并非所有设计都是架构（All architecture is design, but not all design is architecture）</strong>。架构聚焦于影响全局质量属性与系统结构的高层决策，而详细设计关注单个模块内部的数据结构与算法实现。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：名词解释 Software Architecture 最核心的英文动词短语是什么？</summary><div class="cp-answer">reason about the system（以及 elements, relations, properties）。</div></details></div>
+
+<h2>三、三大架构辨析：软件、系统与企业架构 <span class="tag-freq">[P22-P27]</span></h2>
+<h3 id="l02-9">3.1 System Architecture &amp; Enterprise Architecture [P22-P27]</h3>
+<table>
+  <thead><tr><th>架构层级</th><th>包含要素（PPT P22-P27）</th><th>约束关系与共性</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Enterprise Architecture</strong>（企业架构）</td><td>业务流程（Processes）、信息流（Information flows）、人员（People）、子部门（Sub-units）</td><td>最高层：为满足企业商业目标而设计，<strong>约束</strong>下层的系统架构</td></tr>
+    <tr><td><strong>System Architecture</strong>（系统架构）</td><td>软件（Software）+ <strong>硬件（Hardware）</strong> + <strong>人（People）</strong>（如 DAA 采集系统）</td><td>中间层：将软件与物理设备、操作人员集成为完整系统，<strong>约束</strong>软件架构</td></tr>
+    <tr><td><strong>Software Architecture</strong>（软件架构）</td><td>软件元素、关系及其属性</td><td>最底层：在系统与企业架构的约束下，实现软件自身的质量属性</td></tr>
+  </tbody>
+</table>
+<p><span class="kp">三者共性</span>：<span class="exp">三者都关注<strong>元素、关系与属性</strong>，都服务于各自层级的<strong>利益相关者（Stakeholders）</strong>目标。</span></p>
+
+<h2>四、结构（Structure）与视图（View）：3 大类 × 10 子结构全解 <span class="tag-must">[P28-P69]</span></h2>
+<h3 id="l02-10">4.1 作业 2 原题：Structure 定义与多结构必要性 [P28-P30]</h3>
+<p><span class="kp">Structure 英文原句（作业 2 原题）</span>：<span class="exp"><em>"A structure is a set of <strong>elements</strong> itself and its <strong>relations</strong>, as they exist in software or hardware."</em>（存在于软件或硬件中的元素集合及其关系）。</span></p>
+<p><span class="kp">View（视图）与 Structure（结构）的区别</span>：<span class="exp"><strong>Structure</strong> 是系统中客观存在的元素与关系；<strong>View</strong> 是架构师对一个或多个结构的<strong>文档化表达（Representation）</strong>。</span></p>
+<p><span class="kp">人体 4 系统类比 [P29-P30]</span>：<span class="exp">医学上用神经系统、骨骼系统、消化系统、循环系统来分别描述人体；软件同样需要三大类结构来描述不同侧面。</span></p>
+
+<h3 id="l02-11">4.2 Module Structures（模块结构，静态代码组织）5 大子类 [P31-P45]</h3>
+<table>
+  <thead><tr><th>子结构名称</th><th>元素（Elements）</th><th>关系（Relations）</th><th>核心作用（Useful for）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Decomposition</strong>（分解结构）</td><td>Module / Submodule</td><td><code>is-a-submodule-of</code>（部分-整体）</td><td>团队任务分配、项目进度追踪、明确修改影响范围</td></tr>
+    <tr><td><strong>2. Uses</strong>（使用结构）</td><td>Module / Procedure</td><td><code>uses</code>（requires the correct presence of）</td><td>支持增量开发与子集提取（构建最小可运行系统）</td></tr>
+    <tr><td><strong>3. Layers</strong>（分层结构）</td><td>Layer（一组虚拟化模块）</td><td><code>uses the services of</code> / <code>allowed-to-use</code></td><td>隔离底层硬件/OS 变化，提高可移植性与可修改性</td></tr>
+    <tr><td><strong>4. Class / Generalization</strong>（类结构）</td><td>Class / Object</td><td><code>inherits from</code> / <code>is-an-instance-of</code></td><td>面向对象复用、多态与增量扩展</td></tr>
+    <tr><td><strong>5. Data Model</strong>（数据模型）</td><td>Entity（实体）</td><td>Entity-Relationship（E-R 关系）</td><td>数据库表结构设计、数据一致性与持久化</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l02-12">4.3 C&amp;C Structures（组件-连接器结构，运行时动态交互） [P46-P53]</h3>
+<p><span class="kp">核心特征</span>：<span class="exp">描述系统<strong>运行时（Runtime）</strong>的动态行为。元素是<strong>组件（Components，如进程、服务、客户端、服务器、数据库）</strong>，关系是<strong>连接器（Connectors，如管道、RPC、消息总线、HTTP 请求）</strong>。</span></p>
+<table>
+  <thead><tr><th>常见 C&amp;C 子结构</th><th>典型元素与连接器</th><th>核心作用</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Service Structure</strong>（服务结构）</td><td>Service / Service Consumer + SOAP/REST</td><td>分析分布式服务调用与动态发现</td></tr>
+    <tr><td><strong>Concurrency Structure</strong>（并发结构）</td><td>Process / Thread + 同步/互斥/消息队列</td><td>分析并发性能、死锁、资源争用与吞吐量</td></tr>
+    <tr><td><strong>Client-Server / Pipe-and-Filter</strong></td><td>Client/Server 或 Filter/Pipe</td><td>分析请求响应延迟或流式数据处理</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l02-13">4.4 Allocation Structures（分配结构，软件映射到外部环境）3 大子类 [P54-P62]</h3>
+<table>
+  <thead><tr><th>子结构名称</th><th>映射关系（软件元素 → 外部环境）</th><th>核心作用</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Deployment</strong>（部署结构）</td><td>软件组件（C&amp;C） → <strong>硬件节点/网络（Hardware/CPU）</strong></td><td>分析性能、可用性（冗余容错）与网络带宽</td></tr>
+    <tr><td><strong>2. Implementation</strong>（实现结构）</td><td>Module → <strong>文件系统目录/代码仓库路径</strong></td><td>配置管理、构建打包与版本控制</td></tr>
+    <tr><td><strong>3. Work Assignment</strong>（工作分配）</td><td>Module → <strong>开发团队/个人（Teams/Developers）</strong></td><td>康威定律落地、明确各团队职责边界</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l02-14">4.5 多结构关系、Fewer is Better 与选结构原则 [P64-P69]</h3>
+<p><span class="kp">Fewer is better（少即是多）</span>：<span class="exp">虽然有 10 种常见子结构，但<strong>不要为画图而画图</strong>。只选择那些能够回答关键质量属性问题、服务于当前涉众的最小结构集合。</span></p>
+<p><span class="kp">Architectural Patterns 简介 [P69]</span>：<span class="exp">某些结构组合在实践中反复出现，就沉淀为<strong>架构模式（Architectural Patterns）</strong>，如 Layered、Client-Server、Pipe-and-Filter 等（第 12 讲详述）。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：把软件模块映射到开发团队的是哪种分配结构？</summary><div class="cp-answer">Work assignment structure（工作分配结构）。</div></details></div>
+
+<h2>五、什么是好架构：Process &amp; Product 建议与用图原则 <span class="tag-must">[P71-P79]</span></h2>
+<h3 id="l02-15">5.1 作业 2 原题：Process Recommendations（过程建议，5 条全背） [P71-P72]</h3>
+<ol>
+  <li><strong>指定单一架构师或小型领导团队</strong>（Have a single architect or a small team of leaders）——保证概念完整性。</li>
+  <li><strong>具备系统技术需求并明确、排序质量属性</strong>（Have a list of prioritized quality attribute requirements）。</li>
+  <li><strong>用各方都懂的标记法完整记录架构</strong>（Document the architecture using a notation that all stakeholders understand）。</li>
+  <li><strong>评估架构交付重要质量属性的能力</strong>（Evaluate the architecture for its ability to deliver important quality attributes）。</li>
+  <li><strong>架构应支持可增量生长的骨架系统</strong>（Architecture should lend itself to incremental implementation via a skeletal system）。</li>
+</ol>
+
+<h3 id="l02-16">5.2 作业 2 原题：Product Recommendations（产品建议，8 条全背） [P73-P75]</h3>
+<ol>
+  <li><strong>用信息隐藏、关注点分离、定义良好的接口划分功能模块</strong>（Well-defined modules with information hiding &amp; separation of concerns）。</li>
+  <li><strong>使用成熟架构模式和对应质量属性的战术</strong>（Use well-known architectural patterns and tactics）。</li>
+  <li><strong>不依赖特定版本的商业产品或工具</strong>（Do not depend on a particular version of a commercial product or tool）。</li>
+  <li><strong>分离数据生产者与消费者</strong>（Separate modules that produce data from modules that consume data）。</li>
+  <li><strong>不要求模块（静态）与组件（动态）一一对应</strong>（Do not expect a one-to-one correspondence between modules and components）。</li>
+  <li><strong>进程到处理器的分配可（甚至运行时）更改</strong>（Every process should be written so that its assignment to a specific processor can be easily changed, perhaps even at runtime）。</li>
+  <li><strong>组件交互方式少而统一</strong>（Feature a small number of simple interaction patterns）。</li>
+  <li><strong>明确并维护资源争用区域的解决方案</strong>（Identify and maintain explicit solutions for resource contention areas）。</li>
+</ol>
+
+<h3 id="l02-17">5.3 作业 2 原题：为什么用图来表示架构？ [P76-P79]</h3>
+<p><span class="kp">标准答案核心</span>：<span class="exp">图形<strong>简洁、抽象（不含过多代码细节）</strong>，便于不同背景的人群（管理者、客户、开发）<strong>理解与沟通</strong>；但架构虽以图表达，<strong>仍需配合文字说明</strong>以便准确理解（图+文缺一不可）。</span></p>
+<blockquote>教师批语避坑：第 4 题用图说明“为什么用图”时，图示应当简化、便于沟通，<strong>不要堆砌细节</strong>！</blockquote>
+
+<h3 id="l02-18">5.4 第 2 讲考场高频名词解释与结构速查表</h3>
+<table>
+  <thead><tr><th>三大结构</th><th>包含子结构</th><th>关注视角</th></tr></thead>
+  <tbody>
+    <tr><td>Module</td><td>Decomposition、Uses、Layers、Class、Data Model</td><td>静态代码组织</td></tr>
+    <tr><td>C&amp;C</td><td>Service、Concurrency、Client-Server、Pipe-and-Filter</td><td>运行时动态交互</td></tr>
+    <tr><td>Allocation</td><td>Deployment、Implementation、Work Assignment</td><td>映射到硬件/文件/团队</td></tr>
+  </tbody>
+</table>
+<p><span class="kp">必背双定义</span>：<span class="exp">1) <strong>Software Architecture</strong> = set of structures needed to reason about the system (elements + relations + properties)；2) <strong>Structure</strong> = set of elements itself and its relations, as they exist in software or hardware。记住：所有架构都是设计，但并非所有设计都是架构；用图表示架构必须简洁抽象并配合文字说明。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 3：Product recommendations 中，对模块与组件关系的建议是什么？</summary><div class="cp-answer">不要求模块（静态）与组件（动态）一一对应（Do not expect a 1-to-1 correspondence）。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L01.html">← 第 1 讲：导论</a>
+        <a class="btn btn-primary" href="quiz-ch1.html">📝 第 1–3 讲测验（15 题）</a>
+        <a class="btn" href="L03.html">下一讲：第 3 讲：软件架构的多重语境 →</a>
+        <a class="btn" href="stage1-exam.html">⏱️ 阶段一模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L02']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L02']?.read);
+        QuizHub.markChapterRead('L02', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

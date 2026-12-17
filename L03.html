@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 讲：软件架构的多重语境（64 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段一：第 1–6 讲</span>
+      <span>/</span>
+      <strong>第 3 讲：软件架构的多重语境（64 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 3 讲：软件架构的多重语境（64 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 3 讲揭示架构不是孤立产生的，而是处于<strong>四大语境（Technical / Project Life-Cycle / Business / Professional）</strong>之中；架构受这四大语境与 <strong>5 大 Stakeholder</strong> 影响，又反过来影响它们，形成<strong>Architecture Influence Cycle（AIC，作业 3 核心失分点）</strong>。
+</div>
+
+<h2>一、四大语境总览与视角隐喻 <span class="tag-info">[P1-P5]</span></h2>
+<h3 id="l03-1">1.1 Saul Steinberg 视角隐喻与四大 Context [P3-P5]</h3>
+<p><span class="kp">Saul Steinberg《纽约客看世界》(1976) [P3]</span>：<span class="exp">不同的人站在自己的位置上，对世界的重要性排序完全不同。同样，软件系统周围的不同角色看架构的视角也截然不同。</span></p>
+<p><span class="kp">四大语境（4 Contexts，必背）</span>：<span class="exp">1) <strong>Technical Context（技术语境）</strong>；2) <strong>Project Life-Cycle Context（项目生命周期语境）</strong>；3) <strong>Business Context（商业语境）</strong>；4) <strong>Professional Context（从业者专业性语境）</strong>。</span></p>
+
+<h2>二、Technical Context（技术语境） <span class="tag-freq">[P6-P16]</span></h2>
+<h3 id="l03-2">2.1 架构促成或抑制质量属性（Testability 示例） [P6-P9]</h3>
+<p><span class="kp">核心规律</span>：<span class="exp">架构决策直接<strong>促成（Promote）或抑制（Inhibit）</strong>特定质量属性。例如：若架构将组件接口良好隔离、支持桩（Stub）替换与状态观测，则极大促成 <strong>Testability（可测试性）</strong>；反之若高度紧耦合，则抑制可测试性。</span></p>
+
+<h3 id="l03-3">2.2 技术环境与历史教训：Vasa 瓦萨战舰 [P10-P16]</h3>
+<p><span class="kp">Vasa 瓦萨战舰沉船教训 [P11-P12]</span>：<span class="exp">1628 年瑞典瓦萨号战舰下水仅航行 1300 米便沉没——并非因为木匠手艺差，而是因为国王不断要求增加第二层火炮甲板，破坏了船体整体的重心与稳定性架构。教训：<strong>脱离技术可行性与物理规律的盲目加需求，必然导致系统性崩溃</strong>。</span></p>
+<p><span class="kp">前沿 IT 技术（作业 3 原题，至少列举 3 项） [P13-P16]</span>：<span class="exp">当前影响架构的技术环境包括：<strong>Web 技术、面向对象（OO）、移动感知（Mobile）、云计算（Cloud）、物联网（IoT）、AI / AR / VR / MR、量子计算（Quantum Computing）</strong>等（如 AI 辅助无创血压监测 NIBP 与 Starship 航天系统）。</span></p>
+<blockquote>教师批语避坑：作业 3 第 4 题列举前沿 IT 技术时，要按课件清单铺开（如 <strong>AI/AR/VR/MR、Cloud、IoT、Web</strong>），不要漏掉 AI/AR/VR/MR！</blockquote>
+
+<h2>三、Project Life-Cycle Context（项目生命周期语境） <span class="tag-must">[P17-P35]</span></h2>
+<h3 id="l03-4">3.1 四大开发过程与敏捷是否需要架构 [P18-P25]</h3>
+<table>
+  <thead><tr><th>开发过程</th><th>核心特征</th><th>架构在其中的角色</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Waterfall（瀑布模型）</strong></td><td>阶段严格串行（需求→设计→编码→测试）</td><td>在编码前完成完整架构设计与评审</td></tr>
+    <tr><td><strong>2. Iterative（迭代模型）</strong></td><td>多轮迭代逐步演进</td><td>每轮迭代完善部分架构（如增量骨架）</td></tr>
+    <tr><td><strong>3. Agile（敏捷：Scrum / XP）</strong></td><td>短周期交付、拥抱变化、强调可工作软件</td><td>⚠️ <strong>敏捷也需要架构！</strong>只是不做“过度前期大设计”，而是通过“刚好够用（Just enough）”的架构骨架支撑快速迭代</td></tr>
+    <tr><td><strong>4. Model-Driven Development (MDD)</strong></td><td>以模型为核心，自动生成代码</td><td>架构模型本身就是核心资产</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l03-5">3.2 生命周期中的 7 项核心架构活动 [P26-P35]</h3>
+<table>
+  <thead><tr><th>活动名称</th><th>PPT 页码</th><th>核心内容与作用</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Making a Business Case</strong></td><td>[P27-P29]</td><td>评估系统的商业价值、成本预算与投资回报，决定项目是否立项</td></tr>
+    <tr><td><strong>2. Understanding Requirements (ASRs)</strong></td><td>[P30]</td><td>识别真正影响架构的<strong>架构显著需求（ASRs）</strong></td></tr>
+    <tr><td><strong>3. Creating/Selecting Architecture (Conceptual Integrity)</strong></td><td>[P31]</td><td>保持<strong>概念完整性（Conceptual Integrity）</strong>——系统整体设计风格统一、像一个人设计的</td></tr>
+    <tr><td><strong>4. Documenting &amp; Communicating</strong></td><td>[P32]</td><td>用各方都能理解的视图与文字记录架构并有效沟通</td></tr>
+    <tr><td><strong>5. Analyzing / Evaluating</strong></td><td>[P33]</td><td>在编码前通过评估（如 ATAM）验证架构能否满足质量属性</td></tr>
+    <tr><td><strong>6. Implementing &amp; Testing</strong></td><td>[P34]</td><td>按架构蓝图编码实现，并开展单元/集成/系统测试</td></tr>
+    <tr><td><strong>7. Ensuring Conformance</strong></td><td>[P35]</td><td><strong>防止维护期架构退化（Architecture Erosion）</strong>，确保代码实现始终符合架构约束</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：什么是 Conceptual Integrity（概念完整性）？</summary><div class="cp-answer">指系统整体设计风格高度一致、和谐统一，仿佛由一个统一的思想指导完成。</div></details></div>
+
+<h2>四、Business Context &amp; Professional Context <span class="tag-freq">[P36-P45]</span></h2>
+<h3 id="l03-6">4.1 Business Context：商业目标与 DAAS 基础设施投资 [P36-P43]</h3>
+<p><span class="kp">商业语境的双重视角</span>：<span class="exp">开发组织不仅看<strong>短期目标（Immediate goals）</strong>（如按时交付当前项目、控制本次预算），更看<strong>长期目标（Long-term goals）</strong>（如构建可复用的产品线平台、占领市场份额）。</span></p>
+<p><span class="kp">DAAS 基础设施投资案例 [P42-P43]</span>：<span class="exp">生命科学领域的数据采集与分析系统（DAAS）通过前期投资构建通用基础设施平台，虽然短期增加了成本，但长期大幅降低了后续衍生产品的开发周期与成本。</span></p>
+
+<h3 id="l03-7">4.2 Professional Context：架构师职责、技能与背景经验 [P44-P45]</h3>
+<p><span class="kp">为什么相同需求下不同设计师结果不同？（作业 3 原题）</span>：<span class="exp"><strong>通常不同（30%）</strong>。因为不同架构师所处的<strong>专业背景与环境不同（70%）</strong>：包括个人过往经验、熟悉的技术栈与架构模式、对质量属性优先级的理解以及捕捉到的干系人隐性诉求不同。</span></p>
+
+<h2>五、5 大 Stakeholder（干系人）对照表 <span class="tag-must">[P46-P52]</span></h2>
+<h3 id="l03-8">5.1 作业 3 原题：Stakeholder 定义</h3>
+<p><span class="kp">核心定义</span>：<span class="exp"><em>"A stakeholder is anyone who has an interest in a software system."</em>（任何与软件系统有利益关系的人，既包括参与项目的内部角色，也包括受系统影响的外部相关方）。</span></p>
+
+<h3 id="l03-9">5.2 5 大核心干系人关注点对照表 [P47-P52]</h3>
+<table>
+  <thead><tr><th>Stakeholder</th><th>核心关注点（Concerns）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Architect（架构师）</strong></td><td>系统结构、质量属性达成、技术可行性与概念完整性</td></tr>
+    <tr><td><strong>2. Business Manager（商业管理者）</strong></td><td>投资回报（ROI）、预算控制、上市时间（Time-to-market）与长期产品线</td></tr>
+    <tr><td><strong>3. Customer（客户/买单方）</strong></td><td>采购成本、交付周期、系统是否解决业务痛点</td></tr>
+    <tr><td><strong>4. User（最终用户）</strong></td><td>易用性（Usability）、响应速度（Performance）、功能正确性与可靠性</td></tr>
+    <tr><td><strong>5. Implementer（开发人员）</strong></td><td>需求清晰度、模块边界明确、易于编码调试与可修改性</td></tr>
+  </tbody>
+</table>
+
+<h2>六、Architecture Influence Cycle（AIC）与 AI 辅助架构 <span class="tag-must">[P53-P64]</span></h2>
+<h3 id="l03-10">6.1 作业 3 原题：Architecture Influence Cycle（AIC，必背！）</h3>
+<p><span class="kp">英文原句（作业 3 失分重灾区）</span>：<span class="exp"><em>"The architecture is influenced by and feeds back to its context (<strong>technology, project, business, professional</strong>) — this mechanism is called the <strong>Architecture Influence Cycle (AIC)</strong>."</em></span></p>
+<p><span class="kp">双向影响机制</span>：<span class="exp">1) <strong>正向影响</strong>：四大语境与干系人需求共同塑造了软件架构；2) <strong>反向反馈</strong>：一旦架构建成，它又会反过来改变组织结构（团队分工）、积累新的技术资产、影响商业模式并提升架构师的专业经验。</span></p>
+<blockquote>教师批语避坑：作业 3 第 2 题只写“诉求→设计→反馈循环”只能拿一半分数！必须明确写出四大环境因素：<strong>technology, project, business, professional</strong>！</blockquote>
+
+<h3 id="l03-11">6.2 作业 3 原题：AI 如何辅助架构设计？ [P60-P62]</h3>
+<p><span class="kp">核心踩分点</span>：<span class="exp">AI 可以帮助架构师<strong>完善与梳理需求</strong>、<strong>搜寻解决特定问题的架构模式与战术</strong>、进行架构模拟推演以<strong>提前识别潜在风险</strong>，并辅助生成架构文档与同步变更。例如在 AI 辅助无创血压监测（NIBP）与体测案例中，AI 模型不仅作为核心业务组件嵌入系统，还能在设计期辅助分析数据流瓶颈与硬件算力约束。</span></p>
+
+<h3 id="l03-12">6.3 反向反馈：架构如何反过来影响四大 Context？ [P53-P56]</h3>
+<table>
+  <thead><tr><th>被影响的语境</th><th>架构产生的反向作用（Feedback）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Technical Context</strong></td><td>沉淀出新的通用框架、中间件与可复用技术资产</td></tr>
+    <tr><td><strong>Project Life-Cycle Context</strong></td><td>决定团队分工（康威定律）、构建流程与测试策略</td></tr>
+    <tr><td><strong>Business Context</strong></td><td>决定产品能否快速衍生出产品线，影响企业长期商业竞争力</td></tr>
+    <tr><td><strong>Professional Context</strong></td><td>丰富架构师的实战经验与模式库，提升团队整体工程能力</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l03-13">6.4 作业 3 全部 5 题踩分权重速查</h3>
+<p><span class="kp">第 1 题 Stakeholder</span>：<span class="exp">覆盖“与软件系统相关”+ 内外部范围 + 不同诉求。</span></p>
+<p><span class="kp">第 2 题 AIC</span>：<span class="exp">必须写出 <strong>technology, project, business, professional</strong> 四大环境因素。</span></p>
+<p><span class="kp">第 3 题 不同设计师</span>：<span class="exp">答“通常不同”（30%）+ 设计师环境/经验/模式/优先级差异（70%）。</span></p>
+
+<h3 id="l03-14">6.5 常见考场陷阱与排坑</h3>
+<p><span class="kp">陷阱 1</span>：<span class="exp">以为敏捷开发（Scrum/XP）不需要架构——错！敏捷只是不做过度前期设计，仍需“Just enough”的架构骨架。</span></p>
+
+<h3 id="l03-15">6.6 第 3 讲核心英文术语速记</h3>
+<p><span class="kp">必背词</span>：<span class="exp">Stakeholder（干系人）、Architecture Influence Cycle (AIC)、Conceptual Integrity（概念完整性）、Architecture Erosion（架构退化）、Business Case（商业论证）。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：AIC（架构影响环）包含哪四大环境因素？</summary><div class="cp-answer">Technology（技术）、Project（项目）、Business（商业）、Professional（专业性）。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：敏捷开发（Agile）是否需要软件架构？</summary><div class="cp-answer">需要！敏捷不做“过度前期大设计”，但需要“刚好够用”的架构骨架支撑快速迭代。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L02.html">← 第 2 讲：什么是软件架构</a>
+        <a class="btn btn-primary" href="quiz-ch1.html">📝 第 1–3 讲测验（15 题）</a>
+        <a class="btn" href="ch2-qa-avail-deploy.html">下一讲：第 2 章：质量属性与可用性 →</a>
+        <a class="btn" href="stage1-exam.html">⏱️ 阶段一模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L03']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L03']?.read);
+        QuizHub.markChapterRead('L03', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
