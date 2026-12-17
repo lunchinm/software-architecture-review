@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 7 讲：能效与可集成性（80 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段二：第 7–10 讲</span>
+      <span>/</span>
+      <strong>第 7 讲：能效与可集成性（80 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 7 讲：能效与可集成性（80 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 7 讲上篇 <strong>Energy Efficiency</strong> 记住三大类 6 个战术（第 3 类是 <strong>Resource adaptation</strong>）与 3 大能效模式的 Benefits/Tradeoffs；下篇 <strong>Integrability</strong> 死磕 <code>Integrability = f(dependency size, dependency distance)</code>、<strong>5 种距离</strong>与<strong>3 大类 10 个战术</strong>。
+</div>
+
+<h2>上篇：Energy Efficiency（能效） <span class="tag-freq">[P4-P42]</span></h2>
+
+<h3 id="l07-1">1.1 能耗背景：移动终端、AWS、微软海底数据中心与 AI [P4-P10]</h3>
+<p><span class="kp">为什么架构师不能再忽略能耗？</span>：<span class="exp">过去计算机能耗被视为免费且无限，但随着计算设备形态与规模剧变，能耗成为核心约束：1) <strong>移动终端与物联网</strong>：电池容量增长远慢于算力需求，续航直接决定用户体验；2) <strong>超大规模数据中心（如 AWS）</strong>：电力消耗与散热制冷占数据中心 TCO（总拥有成本）的巨大比例；3) <strong>微软 Project Natick 海底数据中心</strong>：将服务器沉入海底利用海水自然冷却，大幅降低散热能耗；4) <strong>AI 大模型</strong>：训练与推理集群的功耗以兆瓦计，能效直接决定算力经济性。</span></p>
+
+<h3 id="l07-2">1.2 作业 7 原题：Energy Efficiency 定义与一般/具体场景 [P11-P18]</h3>
+<p><span class="kp">Energy Efficiency 定义（作业 7 原题）</span>：<span class="exp">衡量系统在<strong>完成规定计算任务</strong>的同时，尽量<strong>降低能源消耗（或功耗）</strong>的能力。常用度量指标：<strong>电池寿命（Battery Life）</strong>、<strong>能耗/事务（Energy per transaction）</strong>、<strong>功耗（Watts）</strong>以及数据中心 <strong>PUE（Power Usage Effectiveness）</strong>。</span></p>
+<table>
+  <thead><tr><th>场景 6 要素</th><th>能效一般场景（General Scenario）</th><th>具体场景示例（智能手机低电量）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>刺激源</strong></td><td>内部定时器 / 用户操作 / 传感器事件</td><td>系统电量监控服务</td></tr>
+    <tr><td><strong>刺激</strong></td><td>系统执行计算任务或进入空闲态</td><td>检测到电池电量低于 20%</td></tr>
+    <tr><td><strong>制品</strong></td><td>计算设备 / 处理器 / 外设</td><td>移动终端 CPU 与后台刷新模块</td></tr>
+    <tr><td><strong>环境</strong></td><td>电池供电模式或高负载运行模式</td><td>电池供电正常运行状态</td></tr>
+    <tr><td><strong>响应</strong></td><td>调整电源状态或调度资源完成任务</td><td>降低 CPU 频率（DVFS）、暂停非关键后台同步</td></tr>
+    <tr><td><strong>响应度量</strong></td><td>单位任务功耗不超过阈值、续航达标</td><td>剩余续航延长至少 30%</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l07-3">1.3 作业 7 踩分重灾区：能效 3 大类 6 个战术逐条详析 [P19-P32]</h3>
+<table>
+  <thead><tr><th>战术大类（严防写错第三类！）</th><th>具体子战术（6 个）</th><th>核心机制与工程实例</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3"><strong>1. Monitor resources</strong><br>（监控资源）</td><td><strong>Metering</strong>（计量）</td><td>实时测量 CPU、GPU、屏幕、网络模块的功耗数据（Power Monitor）</td></tr>
+    <tr><td><strong>Static classification</strong>（静态分类）</td><td>在设计/编译期根据任务类型静态划分能耗等级</td></tr>
+    <tr><td><strong>Dynamic classification</strong>（动态分类）</td><td>在运行时根据实际资源占用动态识别高耗能热点任务</td></tr>
+    <tr><td rowspan="2"><strong>2. Resource allocation</strong><br>（资源分配）</td><td><strong>Reduce usage</strong>（减少使用）</td><td>合并网络请求、减少磁盘唤醒、关闭闲置外设（如不用时关 GPS）</td></tr>
+    <tr><td><strong>Discovery</strong>（发现）</td><td>发现并选用能效更高的计算节点或硬件核心（如 ARM big.LITTLE 小核）</td></tr>
+    <tr><td><strong>3. Resource adaptation</strong><br>（资源适配）</td><td><strong>Schedule resources</strong>（资源调度）</td><td>动态调频调压（DVFS）、降低采样率/刷新率、进入深度休眠态（Sleep）</td></tr>
+  </tbody>
+</table>
+<blockquote>教师批语避坑：作业 7 大量同学把第三类 <strong>Resource adaptation（资源适配）</strong> 误写成“减少资源 / Reduce resources”或“管理需求”——<strong>零分！</strong>必须背准：<strong>Monitor resources、Resource allocation、Resource adaptation</strong>。</blockquote>
+
+<h3 id="l07-4">1.4 三大能效架构模式：Benefits 与 Tradeoffs 对比 [P33-P42]</h3>
+<table>
+  <thead><tr><th>能效架构模式</th><th>核心机制</th><th>Benefits（优点）</th><th>Tradeoffs（权衡代价）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Sensor Fusion</strong>（传感器融合）</td><td>用低功耗传感器（如加速度计、陀螺仪）辅助或替代高功耗传感器（如 GPS）进行运动推断</td><td>大幅降低持续定位功耗，显著延长移动设备续航</td><td>定位精度略低于纯 GPS，融合算法增加一定 CPU 计算开销</td></tr>
+    <tr><td><strong>2. Kill Abnormal Tasks</strong>（杀死异常任务）</td><td>监控后台进程的 CPU/唤醒锁占用，发现失控高耗能任务时强制终止</td><td>立竿见影消除“偷跑”电量，保护电池与设备温度</td><td>存在误杀正常后台长任务的风险，需精细化白名单机制</td></tr>
+    <tr><td><strong>3. Power Monitor</strong>（功耗监控器）</td><td>独立监控组件持续采集系统各部件功耗并向调度器提供决策依据</td><td>提供全局能耗可见性，支撑精细化自适应电源管理</td><td>监控探针本身会消耗少量 CPU 与电量，增加系统复杂度</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：能效三大类战术的第三类英文原名是什么？</summary><div class="cp-answer">Resource adaptation（资源适配），不是 Reduce resources。</div></details></div>
+
+<h2>下篇：Integrability（可集成性） <span class="tag-must">[P43-P80]</span></h2>
+
+<h3 id="l07-5">2.1 形式化模型 {Ci} → S 与依赖解耦趋势 [P43-P50]</h3>
+<p><span class="kp">形式化定义</span>：<span class="exp">将一组独立开发的组件 <code>{C1, C2, ..., Cn}</code>（通常由不同团队或供应商开发）组合成一个协同工作的系统 <code>S</code> 的难易程度与成本风险。</span></p>
+<p><span class="kp">作业 7 原题必背公式</span>：<span class="exp"><code>Integrability = f(dependency size, dependency distance)</code>。<strong>依赖规模（dependency size）</strong>指组件间交互的数据量与接口复杂度；<strong>依赖距离（dependency distance）</strong>指跨团队、跨组织、跨进程或跨网络的物理与组织距离。现代架构的演进趋势是不断缩小依赖规模、缩短或隔离依赖距离。</span></p>
+
+<h3 id="l07-6">2.2 5 种距离（Distance）逐个单列详解 [P51-P58]</h3>
+<p><span class="kp">1. Syntactic distance（语法距离）</span>：<span class="exp">组件间数据格式、参数类型、编码方式（如 JSON vs XML、UTF-8 vs GBK）或调用协议不一致导致的集成障碍。</span></p>
+<p><span class="kp">2. Data semantic distance（数据语义距离）</span>：<span class="exp">即使语法格式相同，双方对同一字段的<strong>业务含义、单位或基准</strong>理解不同（经典教训：NASA 火星气候探测者号因一方用英制磅秒、一方用公制牛顿秒而坠毁）。</span></p>
+<p><span class="kp">3. Behavioral semantic distance（行为语义距离）</span>：<span class="exp">双方对异常处理、空值语义、幂等性、事务回滚或状态机流转的隐含假设不一致。</span></p>
+<p><span class="kp">4. Temporal distance（时间距离）</span>：<span class="exp">调用方期望同步立即返回，而被调用方采用异步回调；或双方对超时阈值、时钟同步、消息到达顺序的假设冲突。</span></p>
+<p><span class="kp">5. Resource distance（资源距离）</span>：<span class="exp">多个组件共享有限物理资源（CPU、内存、带宽、数据库连接池）时产生的竞争、阻塞与死锁风险。</span></p>
+
+<h3 id="l07-7">2.3 Integrability 一般场景与具体场景 [P59-P62]</h3>
+<p><span class="kp">一般场景</span>：<span class="exp">开发者/集成者（刺激源）在集成阶段或运行时（环境）尝试将新组件接入现有系统（制品），系统能够通过适配与协调完成集成（响应），且集成工作量与修改成本不超过预算阈值（响应度量）。</span></p>
+
+<h3 id="l07-8">2.4 可集成性 3 大类 10 个战术：Limit Dependencies [P63-P68]</h3>
+<ul>
+  <li><strong>1. Encapsulate（封装）</strong>：隐藏组件内部数据结构与实现细节，仅暴露稳定接口。</li>
+  <li><strong>2. Use an intermediary（使用中介）</strong>：引入适配器、代理或消息总线，打破组件间的直接硬依赖。</li>
+  <li><strong>3. Restrict communication paths（限制通信路径）</strong>：规定只有特定层或特定网关可以跨边界通信。</li>
+  <li><strong>4. Adhere to standards（遵循标准）</strong>：采用行业通用标准协议与数据格式（如 HTTP/REST、OpenAPI、SQL）。</li>
+  <li><strong>5. Abstract common services（抽象公共服务）</strong>：将多处重复的基础能力抽成独立公共服务。</li>
+</ul>
+
+<h3 id="l07-9">2.5 可集成性战术：Adapt（适配） [P69-P73]</h3>
+<ul>
+  <li><strong>6. Discover（服务发现）</strong>：在运行时动态查找所需服务的地址与契约（如 DNS、注册中心），消除硬编码。</li>
+  <li><strong>7. Tailor interface（裁剪接口）</strong>：为特定消费者裁剪、转换或包装已有接口（如 Wrapper/Adapter）。</li>
+  <li><strong>8. Configure behavior（配置行为）</strong>：通过外部配置文件或参数动态调整组件行为，无需改源码。</li>
+</ul>
+
+<h3 id="l07-10">2.6 可集成性战术：Coordinate（协调） [P74-P78]</h3>
+<ul>
+  <li><strong>9. Orchestrate（编排）</strong>：使用工作流引擎或中心协调器按既定顺序调度多个独立服务。</li>
+  <li><strong>10. Manage resources（管理资源）</strong>：对共享资源池（连接池、线程池）进行统一配额与仲裁，降低 Resource distance。</li>
+</ul>
+
+<h3 id="l07-11">2.7 作业 7 全部题目踩分点汇总 [P79-P80]</h3>
+<p><span class="kp">1. Energy Efficiency</span>：<span class="exp">完成规定计算任务的同时降低能耗/功耗。</span></p>
+<p><span class="kp">2. 能效三大类战术</span>：<span class="exp">Monitor resources、Resource allocation、Resource adaptation（绝非 Reduce resources）。</span></p>
+<p><span class="kp">3. Integrability</span>：<span class="exp">独立开发组件组合成协同系统的难易度，<code>f(dependency size, dependency distance)</code>。</span></p>
+
+<h3 id="l07-12">2.8 第 7 讲考场高频对比表</h3>
+<table>
+  <thead><tr><th>质量属性</th><th>核心公式/模型</th><th>三大战术类别</th></tr></thead>
+  <tbody>
+    <tr><td>Energy Efficiency</td><td>功耗 / 电池寿命 / PUE</td><td>Monitor resources / Resource allocation / Resource adaptation</td></tr>
+    <tr><td>Integrability</td><td><code>f(dependency size, dependency distance)</code></td><td>Limit Dependencies / Adapt / Coordinate</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l07-13">2.9 易错红框汇总</h3>
+<blockquote>教师批语避坑：1) 能效第三类是 <strong>Resource adaptation</strong>；2) 可集成性 5 种距离中，单位不一致（英制 vs 公制）属于 <strong>Data semantic distance</strong>。</blockquote>
+
+<h3 id="l07-14">2.10 第 7 讲考前 1 分钟速记</h3>
+<p><span class="kp">速记口诀</span>：<span class="exp">能效监控分配加适配，传感融合杀异常；集成规模与距离，五距十策限适协。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：Integrability 公式中的两个自变量是什么？</summary><div class="cp-answer">dependency size（依赖规模）和 dependency distance（依赖距离）。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：可集成性的 5 种距离分别是什么？</summary><div class="cp-answer">Syntactic、Data semantic、Behavioral semantic、Temporal、Resource distance。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 4：Sensor Fusion 模式是如何省电的？</summary><div class="cp-answer">用低功耗传感器（如加速度计）辅助或替代高功耗传感器（如 GPS）。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L06.html">← 第 6 讲：可部署性</a>
+        <a class="btn btn-primary" href="quiz-ch3.html">📝 第 7–8 讲测验（18 题）</a>
+        <a class="btn" href="L08.html">下一讲：第 8 讲：可修改性与性能 →</a>
+        <a class="btn" href="stage2-exam.html">⏱️ 阶段二模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L07']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L07']?.read);
+        QuizHub.markChapterRead('L07', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

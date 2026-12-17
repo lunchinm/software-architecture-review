@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 13 讲：设计模式与开闭原则（118 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 13 讲：设计模式与开闭原则（118 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 13 讲：设计模式与开闭原则（118 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 13 讲（118 页）分清<strong>设计模式（局部）vs 架构模式（总体）</strong>；掌握<strong>三种工厂对比</strong>、<strong>Composite 4 角色+安全/透明式</strong>、<strong>Adapter（类继承 vs 对象组合）</strong>、<strong>Command（Client→Receiver→Command→Invoker）</strong>，以及<strong>开闭原则（总纲全选，排除 Simple Factory 与 Singleton）</strong>。
+</div>
+
+<h2>一、设计模式起源、概念与三大分类 <span class="tag-must">[P4-P11]</span></h2>
+<h3 id="l13-1">1.1 起源、定义与 Design Pattern vs Architectural Pattern [P4-P7]</h3>
+<p><span class="kp">起源</span>：<span class="exp">源于建筑学家 Christopher Alexander，1987 年由 Kent Beck 与 Ward Cunningham 引入软件工程，后由 GoF《设计模式》系统化。</span></p>
+<p><span class="kp">作业 13 原题：设计模式 vs 架构模式</span>：<span class="exp">两者都是可复用的设计经验，区别在于<strong>作用的粒度</strong>：<strong>架构模式</strong>是高层设计，适用于软件的<strong>总体结构</strong>；<strong>设计模式</strong>适用于软件的<strong>局部实现</strong>。4 要素：名称、问题、解决方案、效果。</span></p>
+
+<h3 id="l13-2">1.2 开闭原则（OCP）与三大分类名词解释（作业 13 原题） [P8-P11]</h3>
+<p><span class="kp">Open-Closed Principle (OCP)</span>：<span class="exp">对扩展开放，对修改关闭。课件 1.6 总纲指出多数设计模式专为满足 OCP 而设计：小测 5 多选选 <strong>Factory、Command、Adaptor、Iterator</strong>，排除 <strong>Simple Factory</strong> 与 <strong>Singleton</strong>。</span></p>
+<table>
+  <thead><tr><th>模式大类</th><th>作业 13 名词解释核心（必背）</th><th>代表模式</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Creative（创建型）</strong></td><td>解决对象创建机制，<strong>将创建与使用分离</strong>，封装具体类、隐藏创建细节</td><td>Simple Factory、Factory、Abstract Factory、Singleton</td></tr>
+    <tr><td><strong>2. Structural（结构型）</strong></td><td>将不同类和对象组合形成更大结构，关注<strong>类之间的连接方式</strong></td><td><strong>Composite、Adapter、Facade</strong></td></tr>
+    <tr><td><strong>3. Behavioral（行为型）</strong></td><td>关心对象间责任分配与交互，<strong>将复杂控制流转化为对象之间的关系</strong></td><td><strong>Iterator、Command</strong>、Strategy、Observer、Visitor</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：小测 5 中，属于 Structural design pattern 的三个模式是什么？</summary><div class="cp-answer">Composite、Adaptor、Facade。</div></details></div>
+
+<h2>二、Creative 创建型模式详解 <span class="tag-must">[P13-P47]</span></h2>
+<h3 id="l13-3">2.1 从局部 new 到 CreateObject() 再到 Simple Factory [P13-P20]</h3>
+<p><span class="kp">演进</span>：<span class="exp">直接在客户端 <code>new ConcreteProduct()</code> 导致高度耦合；提取 <code>CreateObject()</code> 集中创建；进一步封装为独立类 <strong>Simple Factory</strong>（使用静态 <code>factory()</code> 方法）。</span></p>
+<p><span class="kp">Simple Factory 缺陷</span>：<span class="exp">新增产品必须修改静态工厂方法里的 <code>if/switch</code>，<strong>违背开闭原则（OCP）</strong>，且静态方法不能被继承重写。</span></p>
+
+<h3 id="l13-4">2.2 Factory Pattern（工厂方法模式） [P21-P28]</h3>
+<p><span class="kp">多态解耦</span>：<span class="exp">建立创造者类层次结构，不同具体创造者通过<strong>动态多态工厂方法</strong>创建不同产品，不含创建逻辑判断，<strong>满足开闭原则</strong>。</span></p>
+
+<h3 id="l13-5">2.3 Abstract Factory（抽象工厂）与 BuildingFactory 实例 [P29-P40]</h3>
+<p><span class="kp">多产品族（如 BuildingFactory 创建不同风格的门、窗、墙）</span>：<span class="exp">一组创造者类为一组产品族构造对象。<strong>增加新产品族</strong>（如新增一套现代风格建筑套件）只需加一个 <code>ConcreteFactory</code>，<strong>满足 OCP</strong>；但<strong>增加新产品等级</strong>（如新增“屋顶”产品）需修改所有工厂类，<strong>违背 OCP</strong>。</span></p>
+<table>
+  <thead><tr><th>工厂模式</th><th>实现方式</th><th>开闭原则（OCP）表现</th></tr></thead>
+  <tbody>
+    <tr><td>Simple Factory</td><td>单类静态 <code>factory()</code></td><td>❌ 不满足（加产品需改代码）</td></tr>
+    <tr><td>Factory Method</td><td>创造者层次 + 多态</td><td>✅ 满足（一创造者对一产品）</td></tr>
+    <tr><td>Abstract Factory</td><td>一组创造者对一组产品族</td><td>⚠️ 加产品族满足，加产品等级违背</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l13-6">2.4 Singleton（单例模式）与 President 示例 [P41-P47]</h3>
+<p><span class="kp">核心机制</span>：<span class="exp">将构造函数设为 <code>private</code>，通过静态私有实例与公开 <code>getInstance()</code> 确保全局只有一个实例（如一个国家只有一个 President）。⚠️ 小测 5 中 Singleton 不属于满足开闭原则的选项！</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：Abstract Factory 在什么情况下违背开闭原则？</summary><div class="cp-answer">当增加新的产品等级（Product Level）时，需要修改所有抽象和具体工厂类。</div></details></div>
+
+<h2>三、Structural 结构型模式详解 <span class="tag-must">[P48-P83]</span></h2>
+<h3 id="l13-7">3.1 Composite（组合模式）：电脑零件/五子棋与 4 角色 [P48-P58]</h3>
+<p><span class="kp">作业 13 原题</span>：<span class="exp">将对象组合成<strong>树形结构</strong>表示“部分-整体”层次，使客户端对单个对象（如电脑单个零件/五子棋棋子）和组合对象（如整机/棋盘）同等看待。</span></p>
+<ul>
+  <li><strong>4 个角色</strong>：<strong>Component</strong>（抽象构件）、<strong>Leaf</strong>（叶子）、<strong>Composite</strong>（容器）、<strong>Client</strong>（客户端）。</li>
+</ul>
+
+<h3 id="l13-8">3.2 Composite 安全式（Security）vs 透明式（Transparent） [P59-P65]</h3>
+<table>
+  <thead><tr><th>实现方式</th><th><code>add()/remove()</code> 声明位置</th><th>优缺点（作业 13 原题）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>安全式（Security）</strong></td><td>仅在 <strong>Composite</strong> 类中声明，Leaf 没有</td><td>安全，不会在 Leaf 上误调用；但 Leaf 与 Composite 接口不完全一致</td></tr>
+    <tr><td><strong>透明式（Transparent）</strong></td><td>在 <strong>Component</strong> 父类中声明，Leaf 也继承</td><td>客户端接口完全一致；但 Leaf 调用 <code>add/remove</code> 存在运行时风险</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l13-9">3.3 Adapter（适配器）：马尔代夫插头与 Class vs Object Adapter [P66-P83]</h3>
+<p><span class="kp">3 个角色</span>：<span class="exp"><strong>Target</strong>（目标接口）、<strong>Adaptee</strong>（被适配的旧接口）、<strong>Adapter</strong>（适配器，如马尔代夫旅游电源转换插头、<code>InfoValidation</code> 适配 SSN 校验）。</span></p>
+<p><span class="kp">Class Adapter vs Object Adapter</span>：<span class="exp"><strong>Class Adapter</strong> 通过多重继承实现；<strong>Object Adapter</strong> 通过对象组合（持有 Adaptee 实例）实现，更灵活且符合“组合优于继承”。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 3：组合模式的 4 个角色分别是什么？</summary><div class="cp-answer">Component、Leaf、Composite、Client。</div></details></div>
+
+<h2>四、Behavioral 行为型模式详解 <span class="tag-must">[P84-P118]</span></h2>
+<h3 id="l13-10">4.1 Iterator（迭代器）：客户链表遍历 3 步演进与整数矩阵 [P84-P96]</h3>
+<p><span class="kp">核心机制</span>：<span class="exp">从直接暴露内部数组/链表，演进到 <code>Aggregate</code> 提供 <code>createIterator()</code> 返回统一迭代器（如遍历整数矩阵），分离集合存储与遍历逻辑，满足 OCP。</span></p>
+
+<h3 id="l13-11">4.2 Command（命令模式）：服务员与厨师隐喻 [P97-P105]</h3>
+<p><span class="kp">解耦 Invoker 与 Receiver</span>：<span class="exp">顾客（Client）写订单（Command），交给服务员（Invoker），服务员转给厨师（Receiver）执行，实现请求发送者与接收者解耦，支持排队、日志与撤销（如室内温控 Fan &amp; Room Window 案例）。</span></p>
+
+<h3 id="l13-12">4.3 Command 对象创建顺序（小测 5 必考！） [P106-P115]</h3>
+<p><span class="kp">标准顺序</span>：<span class="exp"><strong><code>Client → Receiver → Command → Invoker</code></strong>（Client 先建 Receiver，再用 Receiver 建 Command，最后用 Command 建 Invoker）。Command 模式明确满足开闭原则（OCP）。</span></p>
+
+<h3 id="l13-13">4.4 作业 13 全部 7 题踩分点汇总</h3>
+<p><span class="kp">必背</span>：<span class="exp">1-4) Design/Creative/Structural/Behavioral pattern 定义；5) 与架构模式粒度差异；6) 三种工厂对比；7) 组合模式 4 角色与安全/透明式。</span></p>
+
+<h3 id="l13-14">4.5 开闭原则多选题排坑总表</h3>
+<table>
+  <thead><tr><th>模式</th><th>小测 5 开闭原则多选</th></tr></thead>
+  <tbody>
+    <tr><td>Factory / Command / Adaptor / Iterator</td><td>✅ 全选</td></tr>
+    <tr><td>Simple Factory / Singleton</td><td>❌ 排除</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l13-15">4.6 第 13 讲考前 1 分钟速记</h3>
+<p><span class="kp">速记</span>：<span class="exp">行为型转关系，Command 顺位 Client→Receiver→Command→Invoker；组合四角色，安全/透明分清；OCP 踢掉 Singleton。</span></p>
+
+<h3 id="l13-16">4.7 易错红框汇总</h3>
+<blockquote>教师批语避坑：小测 5 多选题问哪些模式满足开闭原则，千万别选 <strong>Singleton</strong>！</blockquote>
+
+<div class="checkpoint"><details><summary>Checkpoint 4：Command 模式中对象的正确创建顺序是什么？</summary><div class="cp-answer">Client -> Receiver -> Command -> Invoker。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 5：小测 5 开闭原则多选题中，哪两个常见模式要排除？</summary><div class="cp-answer">Simple Factory 和 Singleton。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L12.html">← 第 12 讲：架构模式</a>
+        <a class="btn btn-primary" href="quiz-ch6.html">📝 第 13 讲测验（15 题）</a>
+        <a class="btn" href="L14.html">下一讲：第 14 讲：ADD 属性驱动设计 →</a>
+        <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
+        
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L13']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L13']?.read);
+        QuizHub.markChapterRead('L13', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 10 讲：高可用案例研究 ATC ISSS（36 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段二：第 7–10 讲</span>
+      <span>/</span>
+      <strong>第 10 讲：高可用案例研究 ATC ISSS（36 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 10 讲：高可用案例研究 ATC ISSS（36 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 10 讲是 <strong>Availability 战术在真实工业界（FAA ATC ISSS 空中交通管制系统）的集大成案例</strong>：核心指标 <strong>99.999%（&lt; 5 分钟/年）</strong>，靠 <strong>双硬件+EDARC 备份（物理视图）</strong> + <strong>PAS/SAS/OU 主从地址空间（进程视图）</strong> + <strong>心跳与状态重同步（容错视图）</strong> 实现。
+</div>
+
+<h2>一、ATC 背景与 ISSS 系统定位 <span class="tag-freq">[P4-P17]</span></h2>
+<h3 id="l10-1">1.1 ATC 空中交通管制背景与飞行过程 [P4-P10]</h3>
+<p><span class="kp">核心挑战</span>：<span class="exp">空中交通管制（Air Traffic Control）涉及起飞、航路巡航、进近与降落全过程，任何雷达数据中断或指令延迟都可能导致灾难性航空事故。系统必须具备极高的实时性、准确性与不间断可用性。</span></p>
+
+<h3 id="l10-2">1.2 ISSS 定位、99.999% 可用性与 Openness [P11-P17]</h3>
+<p><span class="kp">ISSS（Initial Sector Suite System）规模</span>：<span class="exp">美国联邦航空局（FAA）用于改造升级的航路管制子系统，覆盖全美 <strong>22 个航路管制中心（En Route Centers）</strong>，每个中心配备多达 <strong>210 个管制员控制台（Consoles）</strong>。</span></p>
+<p><span class="kp">核心驱动力</span>：<span class="exp"><strong>99.999% 可用性</strong>（每年停机时间少于 <strong>5 分钟</strong>），同时要求具备 <strong>Openness（开放性）</strong> 以兼容未来新硬件与传感器升级。</span></p>
+
+<h2>二、ISSS 6 大架构视图逐一展开 <span class="tag-must">[P18-P32]</span></h2>
+<h3 id="l10-3">2.1 Physical View（物理视图）：EDARC 与双 LAN [P19-P21]</h3>
+<p><span class="kp">全硬件冗余</span>：<span class="exp">每个管制员工作站配备双处理器、<strong>双局域网（Dual LAN / 4 条独立总线）</strong>，并配有独立的 <strong>EDARC（Enhanced Direct Access Radar Channel）</strong> 作为极端情况下的硬件直连雷达备份通道，彻底消除单点物理故障。</span></p>
+
+<h3 id="l10-4">2.2 Module Decomposition View（模块分解视图）：CSCIs [P22]</h3>
+<p><span class="kp">CSCI（Computer Software Configuration Items）</span>：<span class="exp">系统按功能划分为多个独立配置项（如显示管理、雷达数据处理、通信网关、系统监控），便于多团队并行开发与独立配置管理。</span></p>
+
+<h3 id="l10-5">2.3 Process View（进程视图）：PAS / SAS / OU 与接管四步曲 [P23-P26]</h3>
+<p><span class="kp">核心概念（作业 10 必背）</span>：</p>
+<ul>
+  <li><strong>PAS（Primary Address Space，主地址空间）</strong>：当前正在执行业务逻辑并向客户端提供服务的主副本。</li>
+  <li><strong>SAS（Standby Address Space，备用地址空间）</strong>：处于热备状态、持续接收 PAS 状态同步的从副本。</li>
+  <li><strong>OU（Operational Unit，运行单元）</strong>：由 <strong>1 个 PAS + 若干个附属 SAS</strong> 以及 <strong>Functional Groups</strong> 组成的容错单元。</li>
+</ul>
+<p><span class="kp">SAS 接管 PAS 完整四步曲</span>：<span class="exp">1) 原 PAS 故障后，一个 <strong>SAS 晋升为新的 PAS</strong>；2) 新 PAS 向该 OU 的所有客户端发消息<strong>重建连接（reconstitutes）</strong>；3) 系统自动<strong>启动一个新的 SAS</strong> 替代旧 SAS；4) 新 SAS 向新 PAS <strong>宣告就绪（announces itself）</strong> 并开始接收状态同步。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：一个 Operational Unit (OU) 由什么组成？</summary><div class="cp-answer">1 个 PAS（主地址空间）+ 若干个 SAS（备用地址空间）。</div></details></div>
+
+<h3 id="l10-6">2.4 Client/Server View（客户/服务器视图） [P27]</h3>
+<p><span class="kp">解耦交互</span>：<span class="exp">客户端（管制员显示终端）只与当前 OU 的 PAS 通信；当发生主备切换时，新 PAS 主动通知客户端重连，屏蔽底层故障细节。</span></p>
+
+<h3 id="l10-7">2.5 Fault Tolerance View（容错视图） [P28-P29]</h3>
+<p><span class="kp">分层故障探测与恢复</span>：<span class="exp">采用分层容错机制（硬件级 → OS 级 → 应用级）：通过 <strong>Heartbeat（心跳）</strong> 与 <strong>Ping/Echo</strong> 探测节点存活，通过 <strong>State Resynchronization（状态重同步）</strong> 保持主备一致。</span></p>
+
+<h3 id="l10-8">2.6 Code Templates（代码模板）：PAS/SAS 同源主循环 [P30-P32]</h3>
+<p><span class="kp">同源设计</span>：<span class="exp">PAS 与 SAS 运行<strong>完全相同的源代码模板</strong>。主循环中通过判断自身当前角色（Primary vs Standby）：若为 PAS 则处理请求并定期向 SAS 发送状态更新；若为 SAS 则持续接收状态更新并随时准备晋升。</span></p>
+
+<h2>三、Goal / How Achieved / Tactics 总结与作业 10 <span class="tag-must">[P33-P36]</span></h2>
+<h3 id="l10-9">3.1 Goal | How Achieved | Tactics used 总结表 [P33]</h3>
+<table>
+  <thead><tr><th>Goal（目标）</th><th>How Achieved（如何实现）</th><th>Tactics Used（使用的战术）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>High Availability (99.999%)</strong></td><td>硬件双冗余 + 软件主备地址空间（PAS/SAS）</td><td>Active redundancy、State resynchronization、Shadowing、Ping/Echo、Heartbeat、Removal from service、Spare</td></tr>
+    <tr><td><strong>Modifiability / Openness</strong></td><td>PAS/SAS 同源模板 + 模块化 CSCI</td><td>Encapsulate、Abstract common services、Use an intermediary</td></tr>
+    <tr><td><strong>Performance（实时性）</strong></td><td>专用双 LAN 隔离通信</td><td>Increase resources、Prioritize events</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l10-10">3.2 作业 10 原题：如果不支持可用性，ATC 架构会是什么样？</h3>
+<p><span class="kp">三大简化（必背）</span>：<span class="exp">系统将变得非常简单：① <strong>不再存在大量冗余战术</strong>；② 进程视图<strong>不再有 PAS 与 SAS 的区分</strong>；③ <strong>不再有大量并行网络</strong>，客户端与服务器直接单链连接。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：ISSS 系统的可用性指标是多少？对应每年最多停机多久？</summary><div class="cp-answer">99.999%，每年停机少于 5 分钟。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：如果不支持可用性，ATC 架构会发生哪三大简化？</summary><div class="cp-answer">1) 无大量冗余战术；2) 无 PAS/SAS 区分；3) 无大量并行网络。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L09.html">← 第 9 讲：易用性与扩展 QA</a>
+        <a class="btn btn-primary" href="quiz-ch4.html">📝 第 9–10 讲测验（15 题）</a>
+        <a class="btn" href="L11.html">下一讲：第 11 讲：虚拟化与云 →</a>
+        <a class="btn" href="stage2-exam.html">⏱️ 阶段二模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L10']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L10']?.read);
+        QuizHub.markChapterRead('L10', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

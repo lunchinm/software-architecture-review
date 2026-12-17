@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 5 讲：可用性 Availability（65 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段一：第 1–6 讲</span>
+      <span>/</span>
+      <strong>第 5 讲：可用性 Availability（65 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 5 讲：可用性 Availability（65 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 5 讲 Availability 死磕 <strong>MTBF/(MTBF+MTTR)</strong>、<strong>Class 3–6 年停机表</strong>、<strong>三大类 17 个战术（尤其探测 9 个全背）</strong>，以及<strong>心跳伪代码 <code>Interval = now - last_time &gt; Threshold</code></strong>。
+</div>
+
+<h2>一、Availability 基础概念与 SLA 等级 <span class="tag-must">[P4-P14]</span></h2>
+<h3 id="l05-1">1.1 作业 5 原题：Availability vs Reliability &amp; Fault vs Failure [P4-P8]</h3>
+<p><span class="kp">Availability 定义（作业 5 原题）</span>：<span class="exp">系统在<strong>需要时能够正常提供服务</strong>的能力，强调<strong>掩盖或修复故障（mask or repair faults）</strong>，使累计中断时长受限。</span></p>
+<p><span class="kp">Availability vs Reliability</span>：<span class="exp"><strong>Reliability（可靠性）</strong>关注系统在规定时间内无故障连续运行的能力（用 MTBF 衡量）；<strong>Availability（可用性）</strong>不仅看故障率，还看故障后<strong>恢复的速度（MTTR）</strong>。</span></p>
+<p><span class="kp">Fault vs Failure</span>：<span class="exp"><strong>Fault（缺陷/故障源）</strong>是系统内部的异常（如空指针、磁盘坏道）；当 Fault 传播到外部边界导致系统偏离预期服务时，就变成了 <strong>Failure（失效）</strong>。</span></p>
+
+<h3 id="l05-2">1.2 可用性公式、Amazon EC2 SLA 与 Class 3–6 等级表 [P9-P14]</h3>
+<p><span class="kp">核心公式</span>：<span class="exp"><code>Availability = MTBF / (MTBF + MTTR)</code>（平均无故障时间 / 总时间）。</span></p>
+<table>
+  <thead><tr><th>可用性等级</th><th>可用性百分比</th><th>每年最大停机时间（PPT P13-P14）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Class 3</strong></td><td>99.9%（3 个 9）</td><td>~ 8.76 小时 / 年</td></tr>
+    <tr><td><strong>Class 4</strong></td><td>99.99%（4 个 9）</td><td>~ 52.6 分钟 / 年</td></tr>
+    <tr><td><strong>Class 5</strong></td><td>99.999%（5 个 9）</td><td><strong>~ 5.26 分钟 / 年</strong>（ATC ISSS 目标）</td></tr>
+    <tr><td><strong>Class 6</strong></td><td>99.9999%（6 个 9）</td><td>~ 31.5 秒 / 年</td></tr>
+  </tbody>
+</table>
+
+<h2>二、Planning for Failure 三大分析方法 <span class="tag-freq">[P15-P21]</span></h2>
+<h3 id="l05-3">2.1 Hazard Analysis / FTA / FMEA-FMECA [P15-P21]</h3>
+<table>
+  <thead><tr><th>分析方法</th><th>背景与核心思想（PPT P15-P21）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Hazard Analysis（危害分析）</strong></td><td>源于航空标准 <strong>DO-178</strong>，识别可能导致灾难性后果的危害状态并制定缓解措施</td></tr>
+    <tr><td><strong>2. Fault Tree Analysis (FTA，故障树)</strong></td><td>源于 <strong>NASA</strong>，自顶向下（Top-down）用逻辑门（AND/OR）分析导致顶层失效的底层故障组合</td></tr>
+    <tr><td><strong>3. FMEA / FMECA</strong></td><td>失效模式与影响分析（Failure Modes and Effects Analysis），自底向上评估每个组件失效对系统的影响</td></tr>
+  </tbody>
+</table>
+
+<h2>三、Availability 一般场景与 4 大 Stimuli <span class="tag-must">[P22-P25]</span></h2>
+<h3 id="l05-4">3.1 作业 5 原题：Omission 与 4 大故障刺激 [P22-P24]</h3>
+<ul>
+  <li><strong>Omission（遗漏，作业 5 原题）</strong>：组件<strong>无法对输入做出响应</strong>（fails to respond to an input）。</li>
+  <li><strong>Crash（崩溃）</strong>：组件反复发生遗漏直至彻底停止工作。</li>
+  <li><strong>Incorrect timing（时序错误）</strong>：响应太早或太晚（超时）。</li>
+  <li><strong>Incorrect response（响应错误）</strong>：返回了错误的计算结果（又称 Commission）。</li>
+</ul>
+
+<h3 id="l05-5">3.2 作业 5 原题：Word 崩溃重启场景（刺激源陷阱！） [P25]</h3>
+<p><span class="kp">标准答案</span>：<span class="exp"><strong>刺激源：用户（User）</strong>（⚠️ 绝不能填“Word 内部缺陷”！）；刺激：绘图时程序崩溃；制品：Word 程序；环境：正常操作环境；响应：收集错误原因、重启程序；响应度量：1 分钟内重启完成。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：Class 5（99.999%）可用性对应每年最多停机多久？</summary><div class="cp-answer">约 5.26 分钟/年（不到 5 分钟）。</div></details></div>
+
+<h2>四、Availability 三大类 17 个战术全解 <span class="tag-must">[P26-P52]</span></h2>
+<h3 id="l05-6">4.1 战术总览：三大标准命名（作业 5 原题） [P26-P28]</h3>
+<p><span class="kp">三大类标准命名</span>：<span class="exp">1) <strong>Detect Faults（故障探测）</strong>；2) <strong>Recover from Faults（故障恢复）</strong>；3) <strong>Prevent Faults（故障预防）</strong>。</span></p>
+
+<h3 id="l05-7">4.2 故障探测（Detect Faults）9 个战术全背（作业 5 失分点！） [P29-P38]</h3>
+<table>
+  <thead><tr><th>战术名称</th><th>核心机制（PPT P29-P38）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Ping / Echo</strong></td><td>监控端发 Ping，被监控端回 Echo，检测存活与网络延迟</td></tr>
+    <tr><td><strong>2. Monitor</strong></td><td>专门的监控组件持续监测处理器、进程、队列等健康状态</td></tr>
+    <tr><td><strong>3. Heartbeat（心跳）</strong></td><td>被监控端定期向监控端发送心跳消息，超时未收到即判故障</td></tr>
+    <tr><td><strong>4. Time Stamp（时间戳）</strong></td><td>检测事件到达顺序与时序错误</td></tr>
+    <tr><td><strong>5. Sanity Checking（合理性检查）</strong></td><td>检查操作结果或参数是否在合理物理/业务范围内（如高度不能为负）</td></tr>
+    <tr><td><strong>6. Condition Monitor（状态监控）</strong></td><td>监控系统关键运行条件（如温度、电压、磁盘空间）</td></tr>
+    <tr><td><strong>7. Voting（投票，占 20% 分！）</strong></td><td>三模冗余（TMR）/多副本表决（如<strong>飞行高度计算</strong>多传感器投票）</td></tr>
+    <tr><td><strong>8. Exception Detection（异常检测）</strong></td><td>捕获运行时异常（如除零、空指针）</td></tr>
+    <tr><td><strong>9. Self-test（自检）</strong></td><td>组件定期运行自检程序验证自身硬件/软件功能</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l05-8">4.3 作业 5 原题：心跳（Heartbeat）伪代码标准答案 [P33]</h3>
+<pre style="background:#f5ecd7;padding:10px;border-radius:6px;overflow-x:auto;font-size:13px;">bool Detect_Heartbeat() {
+  Interval = Get duration between now and last heartbeat time;
+  if (Interval &gt; Timeout_Threshold) {
+    return time out;
+  } else {
+    return normal;
+  }
+}</pre>
+<blockquote>教师批语避坑：心跳伪代码必须写出 <strong><code>Interval = now - last heartbeat time</code></strong> 并与阈值比较，不能用固定 sleep 代替！</blockquote>
+
+<h3 id="l05-9">4.4 故障恢复（Recover from Faults）战术全表 [P39-P46]</h3>
+<table>
+  <thead><tr><th>恢复战术</th><th>核心机制</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Active redundancy（主动冗余/热备）</strong></td><td>所有副本同时运行并接收相同输入，主备毫秒级切换</td></tr>
+    <tr><td><strong>Passive redundancy（被动冗余/温备）</strong></td><td>主副本运行并定期同步状态给备副本，故障时由备副本接管</td></tr>
+    <tr><td><strong>Spare（备件/冷备）</strong></td><td>故障发生后再启动备用硬件/实例并加载状态</td></tr>
+    <tr><td><strong>Checkpoint / Rollback</strong></td><td>定期保存一致状态检查点，出错时回滚到最近检查点</td></tr>
+    <tr><td><strong>Exception Handling / State Resynchronization / Software Upgrade</strong></td><td>异常恢复、主备状态重同步、在线无感升级</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l05-10">4.5 故障预防（Prevent Faults）战术全表 [P47-P52]</h3>
+<ul>
+  <li><strong>Removal from service（移出服务）</strong>：在节点彻底崩溃前主动将其下线重启（如防内存泄漏）。</li>
+  <li><strong>Transactions（事务 ACID）</strong>：保证原子性、一致性、隔离性、持久性，防止部分失败破坏数据。</li>
+  <li><strong>Predictive Model（预测模型）</strong>：通过监控指标预测即将发生的故障并提前干预。</li>
+  <li><strong>Exception prevention（异常预防）</strong>：使用智能指针、抽象接口等从源头避免异常。</li>
+</ul>
+
+<h2>五、A Design for Availability 七大设计决策检查表 <span class="tag-freq">[P53-P65]</span></h2>
+<h3 id="l05-11">5.1 7 大设计决策检查清单 [P53-P61]</h3>
+<p><span class="kp">检查表</span>：<span class="exp">1) 责任分配（谁负责探测与恢复）；2) 协调模型（超时、重试、幂等）；3) 数据模型（副本一致性）；4) 资源管理（线程池隔离）；5) 元素映射（多机多可用区部署）；6) 绑定时间（动态故障转移）；7) 技术选择（成熟高可用中间件）。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：错误探测（Detect Faults）的 9 个战术分别是什么？</summary><div class="cp-answer">Ping/Echo、Monitor、Heartbeat、Time stamp、Sanity checking、Condition monitor、Voting、Exception detection、Self-test。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：Word 崩溃重启场景中，刺激源（Source）应该填什么？</summary><div class="cp-answer">用户（User），不要填“Word 内部缺陷”。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 4：可用性计算公式是什么？</summary><div class="cp-answer">Availability = MTBF / (MTBF + MTTR)。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L04.html">← 第 4 讲：质量属性</a>
+        <a class="btn btn-primary" href="quiz-ch2.html">📝 第 4–6 讲测验（18 题）</a>
+        <a class="btn" href="L06.html">下一讲：第 6 讲：可部署性 →</a>
+        <a class="btn" href="stage1-exam.html">⏱️ 阶段一模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L05']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L05']?.read);
+        QuizHub.markChapterRead('L05', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

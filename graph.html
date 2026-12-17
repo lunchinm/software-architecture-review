@@ -6,33 +6,35 @@
   <title>全 15 讲知识图谱 · 软件设计与体系结构</title>
   <link rel="stylesheet" href="assets/style.css">
   <style>
-    .g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0;}
-    .g-node{display:block;padding:12px 14px;background:var(--card-bg);border:1px solid var(--divider);border-radius:8px;text-decoration:none;color:inherit;}
+    .g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0;}
+    .g-node{display:block;padding:10px 12px;background:var(--card-bg);border:1px solid var(--divider);border-radius:8px;text-decoration:none;color:inherit;}
     .g-node:hover{border-color:#b45309;}
     .g-node strong{display:block;margin-bottom:4px;}
   </style>
 </head>
 <body>
   <header class="sa-topbar no-print">
-    <div class="sa-breadcrumb">
-      <a href="index.html">← 返回目录</a>
-      <span>/</span>
-      <span>考场工具</span>
-      <span>/</span>
-      <strong>全 15 讲知识图谱</strong>
-    </div>
+    <div class="sa-breadcrumb"><a href="index.html">← 返回目录</a><span>/</span><strong>全 15 讲知识图谱</strong></div>
   </header>
   <main>
-    <h1>全 15 讲知识图谱（点击节点直跳对应讲义）</h1>
+    <h1>全 15 讲知识图谱（点击直跳对应讲义）</h1>
     <div class="g-grid">
-      <a class="g-node" href="ch1-foundations.html#sec-1"><strong>第 1 章：架构基础（L1–L3）</strong><span class="exp">三大结构 · 视图 · AIC 影响环</span></a>
-      <a class="g-node" href="ch2-qa-avail-deploy.html#sec-4"><strong>第 2 章：质量属性与可用性（L4–L6）</strong><span class="exp">6 要素场景 · Availability · Deployability</span></a>
-      <a class="g-node" href="ch3-energy-mod-perf.html#sec-7"><strong>第 3 章：能效、可修改与性能（L7–L8）</strong><span class="exp">能效 3 类 · 成本公式 · 性能 12 战术</span></a>
-      <a class="g-node" href="ch4-usability-atc.html#sec-9"><strong>第 4 章：易用性与 ATC 案例（L9–L10）</strong><span class="exp">Usability 权衡 · Security · ISSS PAS/SAS</span></a>
-      <a class="g-node" href="ch5-cloud-patterns.html#sec-11"><strong>第 5 章：云与架构模式（L11–L12）</strong><span class="exp">CRE 容器 · 4 要素 · Broker · MapReduce</span></a>
-      <a class="g-node" href="ch6-design-patterns.html#sec-13"><strong>第 6 章：设计模式（L13）</strong><span class="exp">三种工厂 · Composite · Command · OCP</span></a>
-      <a class="g-node" href="ch7-add-atam-cbam.html#sec-14"><strong>第 7 章：ADD 与评估（L14–L15）</strong><span class="exp">ADD 5 步 · ATAM 效用树 · CBAM VFC</span></a>
-      <a class="g-node" href="final-mock.html"><strong>终极全真模拟（35 题）</strong><span class="exp">27 客观 + 8 主观 · 45 分钟模考</span></a>
+      <a class="g-node" href="L01.html"><strong>L01 导论</strong><span class="exp">737 Max · 算法演进 · SOA</span></a>
+      <a class="g-node" href="L02.html"><strong>L02 什么是架构</strong><span class="exp">6 解读 · 10 子结构 · 建议</span></a>
+      <a class="g-node" href="L03.html"><strong>L03 多重语境</strong><span class="exp">4 Contexts · 5 干系人 · AIC</span></a>
+      <a class="g-node" href="L04.html"><strong>L04 质量属性</strong><span class="exp">McCall · 6 要素 · 7 大决策</span></a>
+      <a class="g-node" href="L05.html"><strong>L05 可用性</strong><span class="exp">MTBF/MTTR · 17 战术 · 心跳</span></a>
+      <a class="g-node" href="L06.html"><strong>L06 可部署性</strong><span class="exp">4 环境 · 6 战术 · 蓝绿/A-B</span></a>
+      <a class="g-node" href="L07.html"><strong>L07 能效与集成</strong><span class="exp">3 类能效 · 5 距离 · 10 战术</span></a>
+      <a class="g-node" href="L08.html"><strong>L08 可修改与性能</strong><span class="exp">成本公式 · 12 战术 · 调度</span></a>
+      <a class="g-node" href="L09.html"><strong>L09 易用与扩展</strong><span class="exp">7 战术 · ISO 25010 · X-ability</span></a>
+      <a class="g-node" href="L10.html"><strong>L10 ATC 案例</strong><span class="exp">99.999% · PAS/SAS/OU</span></a>
+      <a class="g-node" href="L11.html"><strong>L11 虚拟化与云</strong><span class="exp">CRE 图 · Region · 长尾延迟</span></a>
+      <a class="g-node" href="L12.html"><strong>L12 架构模式</strong><span class="exp">4 要素 · Broker · MapReduce</span></a>
+      <a class="g-node" href="L13.html"><strong>L13 设计模式</strong><span class="exp">3 工厂 · 组合 · Command · OCP</span></a>
+      <a class="g-node" href="L14.html"><strong>L14 ADD 设计</strong><span class="exp">ASR 驱动 · 5 步宽口径 · 车库门</span></a>
+      <a class="g-node" href="L15.html"><strong>L15 架构评估</strong><span class="exp">ATAM 9 步 · 效用树 · CBAM VFC</span></a>
+      <a class="g-node" href="final-mock.html"><strong>🏆 终极全真模拟</strong><span class="exp">35 题 · 45 分钟模考</span></a>
     </div>
   </main>
 </body>

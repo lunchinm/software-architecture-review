@@ -3,116 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>软件设计与体系结构 · 复习目录</title>
+  <title>软件设计与体系结构 · 15 讲全量复习站</title>
   <link rel="stylesheet" href="assets/style.css">
-  <style>
-    .cd { font-size: 0.92rem; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
-    .prog-bar { background: var(--paper-dark); border: 1px solid var(--divider); border-radius: 6px; padding: 8px 12px; margin-bottom: 16px; font-size: 0.9rem; }
-    .stage-title { font-size: 1.02rem; font-weight: 700; margin: 16px 0 8px; padding-left: 8px; border-left: 4px solid var(--accent); }
-    .row-list { display: flex; flex-direction: column; gap: 8px; }
-    .row-item {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 10px 14px; background: var(--card-bg); border: 1px solid var(--divider); border-radius: 6px;
-    }
-    .row-links { display: flex; flex-wrap: wrap; gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
-    .card-link {
-      display: block; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--divider);
-      border-radius: 6px; color: inherit; text-decoration: none;
-    }
-    .card-link:hover { background: var(--paper-dark); border-color: var(--accent); text-decoration: none; }
-  </style>
 </head>
 <body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb"><strong>📚 软件设计与体系结构 · 15 讲全量复习站</strong></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+      <a class="btn" href="cheatsheet.html">⚡ 233词速查</a>
+      <a class="btn" href="essays.html">📜 主观大题库</a>
+    </div>
+  </header>
+
   <main>
-    <h1>软件设计与体系结构</h1>
-    <div class="cd" id="cd">距 2026-12-21 开卷考试：计算中...</div>
-    <div class="prog-bar" id="prog">学习进度加载中...</div>
+    <h1>软件设计与体系结构 · 复习路线图</h1>
+    <div class="tldr" id="countdown-box">距离 2026-12-21 考试还有 <strong id="days-left">--</strong> 天 · 已完成讲义 <strong id="read-count">0</strong>/15 讲 · 错题本待消 <strong id="wrong-count">0</strong> 题</div>
 
-    <div class="stage-title">阶段一 · 架构基础与可用/可部署（L1–L6）</div>
-    <div class="row-list">
-      <div class="row-item">
-        <div><span class="kp">第 1–4 讲：架构基础 / 三大结构 / McCall / 六要素场景</span> <span class="tag-must">必考</span></div>
-        <div class="row-links"><a class="btn" href="L01.html" class="btn">L01 导论</a> <a href="L02.html" class="btn">L02 架构与结构</a> <a href="L03.html" class="btn">L03 多重语境</a> <a href="ch1-foundations.html">📖 讲义</a><a class="btn" href="quiz-ch1.html">📝 测验</a></div>
-      </div>
-      <div class="row-item">
-        <div><span class="kp">第 5–6 讲：可用性分级与战术 / 可部署性流水线</span> <span class="tag-must">必考</span></div>
-        <div class="row-links"><a class="btn" href="ch2-qa-avail-deploy.html">📖 讲义</a><a class="btn" href="quiz-ch2.html">📝 测验</a></div>
-      </div>
-      <div class="row-item">
-        <div><span class="kp">阶段一综合模考（L1–L6 计时检验）</span> <span class="tag-key">模考</span></div>
-        <div class="row-links"><a class="btn btn-primary" href="stage1-exam.html">⏱️ 开始模考</a></div>
-      </div>
+    <h2>阶段一：架构基础与核心质量属性（L01–L06）</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <a class="btn" href="L01.html">L01 导论</a>
+      <a class="btn" href="L02.html">L02 架构与结构</a>
+      <a class="btn" href="L03.html">L03 多重语境</a>
+      <a class="btn btn-primary" href="quiz-ch1.html">📝 L01–03 测验</a>
+      <a class="btn" href="L04.html">L04 质量属性</a>
+      <a class="btn" href="L05.html">L05 可用性</a>
+      <a class="btn" href="L06.html">L06 可部署性</a>
+      <a class="btn btn-primary" href="quiz-ch2.html">📝 L04–06 测验</a>
+      <a class="btn" href="stage1-exam.html">⏱️ 阶段一模考</a>
     </div>
 
-    <div class="stage-title">阶段二 · 性能、可修改性与可用性案例（L7–L10）</div>
-    <div class="row-list">
-      <div class="row-item">
-        <div><span class="kp">第 7–8 讲：可修改性 / 可变性成本 / 性能控需求与管资源</span> <span class="tag-must">必考</span></div>
-        <div class="row-links"><a class="btn" href="ch3-energy-mod-perf.html">📖 讲义</a><a class="btn" href="quiz-ch3.html">📝 测验</a></div>
-      </div>
-      <div class="row-item">
-        <div><span class="kp">第 9–10 讲：安全性 / 可测试性 / 易用性 / ATC 案例</span> <span class="tag-freq">高频</span></div>
-        <div class="row-links"><a class="btn" href="ch4-usability-atc.html">📖 讲义</a><a class="btn" href="quiz-ch4.html">📝 测验</a></div>
-      </div>
-      <div class="row-item">
-        <div><span class="kp">阶段二综合模考（L7–L10 计时检验）</span> <span class="tag-key">模考</span></div>
-        <div class="row-links"><a class="btn btn-primary" href="stage2-exam.html">⏱️ 开始模考</a></div>
-      </div>
+    <h2>阶段二：能效、性能、易用性与 ATC 案例（L07–L10）</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <a class="btn" href="L07.html">L07 能效与集成</a>
+      <a class="btn" href="L08.html">L08 可修改与性能</a>
+      <a class="btn btn-primary" href="quiz-ch3.html">📝 L07–08 测验</a>
+      <a class="btn" href="L09.html">L09 易用与扩展QA</a>
+      <a class="btn" href="L10.html">L10 ATC 案例</a>
+      <a class="btn btn-primary" href="quiz-ch4.html">📝 L09–10 测验</a>
+      <a class="btn" href="stage2-exam.html">⏱️ 阶段二模考</a>
     </div>
 
-    <div class="stage-title">阶段三 · 云虚拟化、架构模式与评估（L11–L15）</div>
-    <div class="row-list">
-      <div class="row-item">
-        <div><span class="kp">第 11–12 讲：虚拟化硬件 / 三大类模式 / Broker 4 弱点</span> <span class="tag-must">必考</span></div>
-        <div class="row-links"><a class="btn" href="ch5-cloud-patterns.html">📖 讲义</a><a class="btn" href="quiz-ch5.html">📝 测验</a></div>
-      </div>
-      <div class="row-item">
-        <div><span class="kp">第 13 讲：设计模式与开闭原则（排除 Singleton）</span> <span class="tag-must">必考</span></div>
-        <div class="row-links"><a class="btn" href="ch6-design-patterns.html">📖 讲义</a><a class="btn" href="quiz-ch6.html">📝 测验</a></div>
-      </div>
-      <div class="row-item">
-        <div><span class="kp">第 14–15 讲：ADD 五步宽口径 / ATAM 敏感点权衡点 / CBAM</span> <span class="tag-must">必考</span></div>
-        <div class="row-links"><a class="btn" href="ch7-add-atam-cbam.html">📖 讲义</a><a class="btn" href="quiz-ch7.html">📝 测验</a></div>
-      </div>
-      <div class="row-item">
-        <div><span class="kp">阶段三综合模考（L11–L15 计时检验）</span> <span class="tag-key">模考</span></div>
-        <div class="row-links"><a class="btn btn-primary" href="stage3-exam.html">⏱️ 开始模考</a></div>
-      </div>
+    <h2>阶段三：云、架构/设计模式与评估（L11–L15）</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <a class="btn" href="L11.html">L11 虚拟化与云</a>
+      <a class="btn" href="L12.html">L12 架构模式</a>
+      <a class="btn btn-primary" href="quiz-ch5.html">📝 L11–12 测验</a>
+      <a class="btn" href="L13.html">L13 设计模式</a>
+      <a class="btn btn-primary" href="quiz-ch6.html">📝 L13 测验</a>
+      <a class="btn" href="L14.html">L14 ADD 设计</a>
+      <a class="btn" href="L15.html">L15 ATAM/CBAM</a>
+      <a class="btn btn-primary" href="quiz-ch7.html">📝 L14–15 测验</a>
+      <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
     </div>
 
-    <div class="stage-title">终极冲刺与考场工具</div>
-    <div class="grid-2">
-      <a class="card-link" href="final-mock.html"><span class="kp">🏆 全真模拟考</span><div class="exp">覆盖 L1–L15 完整仿真</div></a>
-      <a class="card-link" href="wrongbook.html"><span class="kp">📌 动态错题本</span><div class="exp" id="wb-hint">自动收集错题与未掌握主观题</div></a>
-      <a class="card-link" href="essays.html"><span class="kp">✍️ 主观大题模板</span><div class="exp">13 次作业与场景/ATAM 踩分点</div></a>
-      <a class="card-link" href="cheatsheet.html"><span class="kp">📄 考场极速翻查宝典</span><div class="exp">106 词 A-Z 字典 · 一键 A4 打印</div></a>
-      <a class="card-link" href="graph.html"><span class="kp">🗺️ 知识图谱</span><div class="exp">1–15 讲交互树状总览</div></a>
+    <h2>终极关与考场工具</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <a class="btn btn-primary" href="final-mock.html">🏆 考前全真模拟（35 题）</a>
+      <a class="btn" href="wrongbook.html">📕 动态错题本</a>
+      <a class="btn" href="essays.html">📜 13 次作业主观大题库</a>
+      <a class="btn" href="cheatsheet.html">⚡ 233 词 A–Z 速查表</a>
+      <a class="btn" href="graph.html">🕸️ 全 15 讲知识图谱</a>
     </div>
   </main>
 
   <script src="assets/quiz-hub.js"></script>
   <script>
     (function () {
-      const target = new Date('2026-12-21T08:00:00+08:00').getTime();
-      const cd = document.getElementById('cd');
-      function tick() {
-        const diff = target - Date.now();
-        if (diff <= 0) { cd.textContent = '2026-12-21 开卷考试进行中'; return; }
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        cd.textContent = '距 2026-12-21 开卷考试：' + d + ' 天 ' + h + ' 小时 ' + m + ' 分';
+      const target = new Date('2026-12-21T09:00:00+08:00').getTime();
+      const diff = Math.max(0, Math.ceil((target - Date.now()) / 86400000));
+      document.getElementById('days-left').textContent = diff;
+      const reads = QuizHub.getReadChapters();
+      let cnt = 0;
+      for (let i = 1; i <= 15; i++) {
+        const k = 'L' + String(i).padStart(2, '0');
+        if (reads[k]?.read) cnt++;
       }
-      tick();
-      setInterval(tick, 30000);
-
-      const readCount = Object.keys(QuizHub.getReadChapters()).length;
-      const quizCount = Object.keys(QuizHub.getQuizScores()).length;
-      const wrongCount = Object.keys(QuizHub.getWrongBook()).length;
-      document.getElementById('prog').textContent =
-        '已读讲义：' + readCount + ' / 7 章 ｜ 已完成测验：' + quizCount + ' 份 ｜ 当前错题本：' + wrongCount + ' 题';
-      document.getElementById('wb-hint').textContent = '当前待消错：' + wrongCount + ' 题';
+      document.getElementById('read-count').textContent = cnt;
+      if (QuizHub.getWrongBook) {
+        document.getElementById('wrong-count').textContent = QuizHub.getWrongBook().length;
+      }
     })();
   </script>
 </body>

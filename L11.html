@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 11 讲：虚拟化与云计算（105 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 11 讲：虚拟化与云计算（105 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 11 讲：虚拟化与云计算（105 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 11 讲（105 页）分上下两篇：上篇 <strong>Virtualization</strong> 吃透<strong>4 共享资源（排坑 USB/OS）</strong>、<strong>Hypervisor（虚拟机的 OS）</strong>、<strong>容器 CRE 机制图</strong>与 <strong>VM vs 容器 4 点差异</strong>；下篇 <strong>Cloud</strong> 死磕 <strong>Cloud Region（组织化数据中心）</strong>、<strong>超时与长尾延迟</strong>、<strong>Load Balancer 健康检查</strong>与 <strong>Autoscaling（Draining）</strong>。
+</div>
+
+<h2>上篇：Virtualization（虚拟化） <span class="tag-must">[P3-P52]</span></h2>
+
+<h3 id="l11-1">1.1 作业 11 原题：虚拟化目标与 4 大共享硬件资源 [P3-P10]</h3>
+<p><span class="kp">虚拟化双目标（作业 11 原题）</span>：<span class="exp">1) <strong>隔离应用（Isolate applications）</strong>：让每个用户/应用感觉自己独占整台机器；2) <strong>共享资源（Share resources）</strong>：让多个应用同时安全地共享底层物理硬件。</span></p>
+<p><span class="kp">4 大可虚拟化硬件资源（小测 3 错题）</span>：<span class="exp"><strong>CPU、Memory（内存）、Hardware disk（硬盘）、Network（网络）</strong>。排坑：USB 外设或纯软件概念（如 OS License）不选！</span></p>
+
+<h3 id="l11-2">1.2 作业 11 原题：Hypervisor 定义与 Type 1 vs Type 2 [P11-P18]</h3>
+<p><span class="kp">Hypervisor 定义</span>：<span class="exp"><strong>Hypervisor 是虚拟机的操作系统（The operating system of VMs）</strong>。</span></p>
+<table>
+  <thead><tr><th>类型</th><th>架构位置</th><th>典型代表</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Type 1（裸金属型）</strong></td><td>直接运行在物理硬件之上，Guest OS 运行在 Hypervisor 之上</td><td>VMware ESXi、Xen、KVM</td></tr>
+    <tr><td><strong>Type 2（宿主型）</strong></td><td>作为应用运行在宿主机 OS 之上</td><td>VirtualBox、VMware Workstation</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l11-3">1.3 Hypervisor vs Emulator &amp; Hypervisor 两大核心功能 [P19-P24]</h3>
+<p><span class="kp">Hypervisor vs Emulator（模拟器）</span>：<span class="exp"><strong>Hypervisor 要求 Guest 与 Host 具有相同的指令集（ISA，如 x86 上跑 x86）</strong>，因此性能接近原生；<strong>Emulator</strong> 通过软件翻译指令集（如在 x86 上模拟 ARM），性能损耗极大。</span></p>
+<p><span class="kp">Hypervisor 两大核心功能</span>：<span class="exp">1) <strong>资源复用与调度（Multiplexing）</strong>；2) <strong>强隔离（Isolation）</strong>。</span></p>
+
+<h3 id="l11-4">1.4 VM 镜像 3 种创建法与慢传输痛点 [P25-P29]</h3>
+<p><span class="kp">3 种创建法</span>：<span class="exp">1) 从 ISO 从头安装；2) 克隆已有 VM；3) 使用预构建镜像模板。痛点：VM 镜像包含完整 Guest OS，体积动辄数 GB，导致<strong>网络传输慢、启动慢（分钟级）</strong>。</span></p>
+
+<h3 id="l11-5">1.5 作业 11 原题：Containers 与 CRE 机制（必画 SVG 图！） [P30-P38]</h3>
+<p><span class="kp">容器机制</span>：<span class="exp">容器打包为可执行镜像，缩短传输与启动时间。<strong>CRE（Container Runtime Engine）充当虚拟化的操作系统</strong>，同主机所有容器通过 CRE <strong>共享同一操作系统内核</strong>。</span></p>
+<div style="margin:12px 0;padding:10px;background:#fffdf7;border:1px solid #d6c8a8;border-radius:8px;overflow-x:auto;">
+  <svg viewBox="0 0 640 220" width="100%" style="max-width:640px;display:block;margin:0 auto;font-family:sans-serif;font-size:13px;">
+    <rect x="20" y="10" width="180" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="110" y="32" text-anchor="middle" font-weight="bold" fill="#78350f">Container 1 (App A)</text>
+    <rect x="230" y="10" width="180" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="320" y="32" text-anchor="middle" font-weight="bold" fill="#78350f">Container 2 (App B)</text>
+    <rect x="440" y="10" width="180" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="530" y="32" text-anchor="middle" font-weight="bold" fill="#78350f">Container 3 (App C)</text>
+    <rect x="20" y="75" width="600" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="320" y="98" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Container Runtime Engine (CRE) —— 虚拟化的操作系统</text>
+    <rect x="20" y="125" width="600" height="36" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="320" y="148" text-anchor="middle" font-weight="bold" fill="#14532d">Host OS Kernel（所有容器共享同一个 OS 内核）</text>
+    <rect x="20" y="175" width="600" height="34" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+    <text x="320" y="197" text-anchor="middle" font-weight="bold" fill="#1f2937">Hypervisor / Physical Host</text>
+  </svg>
+</div>
+
+<h3 id="l11-6">1.6 镜像分层（LAMP）、Docker/containerd 与 Kubernetes Pods [P39-P44]</h3>
+<p><span class="kp">镜像分层</span>：<span class="exp">如 LAMP 镜像由 Linux 基础层 + Apache + MySQL + PHP 只读层叠加，多个容器共享只读底层，极大节省磁盘与传输。</span></p>
+<p><span class="kp">Kubernetes Pods</span>：<span class="exp">Pod 将紧密协作的容器调度到同一宿主机并共享网络命名空间，通过本地回环通信<strong>降低跨网络通信开销</strong>。</span></p>
+
+<h3 id="l11-7">1.7 作业 11 原题：VMs vs Containers 相同点与 4 点差异 [P45-P49]</h3>
+<table>
+  <thead><tr><th>对比维度</th><th>虚拟机（VM）</th><th>容器（Container）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>相同点</strong></td><td colspan="2">都是虚拟化方法，实现应用隔离与资源共享</td></tr>
+    <tr><td><strong>1. 可运行系统</strong></td><td>可运行与宿主机不同的 OS</td><td>必须与宿主机共享同一 OS 内核</td></tr>
+    <tr><td><strong>2. 服务启停</strong></td><td>需引导完整 Guest OS（分钟级）</td><td>直接启动进程（秒级）</td></tr>
+    <tr><td><strong>3. 生命周期</strong></td><td>长生命周期、持久化维护</td><td>短生命周期、随时销毁重建</td></tr>
+    <tr><td><strong>4. 端口限制</strong></td><td>独立 IP，各 VM 可自由用同端口</td><td>共享主机网络时需端口映射防冲突</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l11-8">1.8 Serverless 与 Stateless 无状态约束 [P50-P52]</h3>
+<p><span class="kp">Serverless（FaaS）</span>：<span class="exp">开发者只写函数，云平台按请求自动拉起容器执行，要求函数必须是<strong>Stateless（无状态）</strong>的，状态外置到数据库或对象存储。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：Hypervisor 与 Emulator 的核心区别是什么？</summary><div class="cp-answer">Hypervisor 要求 Guest 与 Host 指令集相同；Emulator 通过软件翻译不同指令集。</div></details></div>
+
+<h2>下篇：Cloud Computing（云计算） <span class="tag-must">[P53-P105]</span></h2>
+
+<h3 id="l11-9">2.1 分布式计算、云分类与 Server Farm 限制 [P53-P60]</h3>
+<p><span class="kp">Server Farm（服务器农场）物理限制</span>：<span class="exp">数据中心规模扩张受限于两大物理瓶颈：<strong>电力供应（Power）</strong>与<strong>散热冷却（Cooling）</strong>。</span></p>
+
+<h3 id="l11-10">2.2 作业 11 原题：Cloud Region（30%/30%/40%）与 AZ [P61-P66]</h3>
+<p><span class="kp">Cloud Region 英文原句（必背）</span>：<span class="exp"><em>"A cloud region is <strong>both a logical and physical</strong> (30%) <strong>organized data center</strong> (30%). It can help you be sure that the service is <strong>physically close to its users</strong> (40%)."</em></span></p>
+<p><span class="kp">Availability Zones (AZ)</span>：<span class="exp">同一 Region 内划分多个独立供电与网络的可用区，使两区同时故障概率极低。</span></p>
+
+<h3 id="l11-11">2.3 Cloud Gateway 与 Management Gateway [P67-P70]</h3>
+<p><span class="kp">双网关分工</span>：<span class="exp"><strong>Cloud Gateway</strong> 负责外部用户业务流量接入与路由；<strong>Management Gateway</strong> 负责运维管理、监控与控制面指令。</span></p>
+
+<h3 id="l11-12">2.4 作业 11 原题：Failure in Cloud（超时与长尾延迟） [P71-P78]</h3>
+<p><span class="kp">Timeouts（超时）</span>：<span class="exp">云中通过超时检测故障，但<strong>超时无法精确定位故障发生的具体位置</strong>（可能是网络拥塞、对方慢或已宕机）。</span></p>
+<p><span class="kp">Long-tail Latency（长尾延迟）</span>：<span class="exp">少数请求耗时远高于平均水平。两大应对技术：1) <strong>Hedging Requests（对冲请求）</strong>；2) <strong>剔除慢节点 / 熔断降级</strong>。</span></p>
+
+<h3 id="l11-13">2.5 Vertical vs Horizontal Scaling [P79-P82]</h3>
+<p><span class="kp">垂直扩展 vs 水平扩展</span>：<span class="exp"><strong>Vertical（Scale Up）</strong>升级单机 CPU/内存（有物理上限）；<strong>Horizontal（Scale Out）</strong>增加机器数量（云原生首选）。</span></p>
+
+<h3 id="l11-14">2.6 Load Balancer 原理、观察要点与 Health Checks [P83-P90]</h3>
+<p><span class="kp">Health Checks（健康检查）</span>：<span class="exp">负载均衡器定期探测后端实例存活，自动摘除不健康实例，待恢复后再重新加入流量池。</span></p>
+
+<h3 id="l11-15">2.7 State Management：Stateful vs Stateless [P91-P94]</h3>
+<p><span class="kp">无状态设计</span>：<span class="exp">云应用应尽量设计为 <strong>Stateless</strong>，将用户 Session 与状态外置到 Redis/数据库，以便任意实例随时扩缩容或替换。</span></p>
+
+<h3 id="l11-16">2.8 Time &amp; Data Coordination 实践原则 [P95-P98]</h3>
+<p><span class="kp">分布式协调</span>：<span class="exp">分布式系统中不存在绝对同步的全局物理时钟，需借助逻辑时钟、租约（Lease）与分布式锁协调数据一致性。</span></p>
+
+<h3 id="l11-17">2.9 Autoscaling：阈值规则、Draining 排空与容器两级伸缩 [P99-P104]</h3>
+<p><span class="kp">Draining（优雅排空）</span>：<span class="exp">缩容下线实例前，先停止向其转发新请求，等待其处理完正在进行的请求后再销毁，防止用户请求报错。</span></p>
+
+<h3 id="l11-18">2.10 作业 11 全部题目踩分点汇总 [P105]</h3>
+<p><span class="kp">必背清单</span>：<span class="exp">1) Hypervisor = 虚拟机 OS；2) Cloud Region 必写“组织化的数据中心”；3) 容器必画 CRE 分层图；4) VM vs 容器 4 点差异；5) 云故障靠超时检测与长尾延迟。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：Cloud Region 定义中占 30% 的核心短语是什么？</summary><div class="cp-answer">组织化的数据中心（organized data center）。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：缩容时“Draining（排空）”的作用是什么？</summary><div class="cp-answer">停止转发新请求，等待存量请求处理完毕后再销毁实例，避免请求中断。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 4：哪些硬件资源可以被虚拟化？</summary><div class="cp-answer">CPU、Memory、Hardware disk、Network。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 5：缓解长尾延迟（Long-tail latency）的常见技术是什么？</summary><div class="cp-answer">Hedging Requests（对冲请求）与剔除慢节点。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L10.html">← 第 10 讲：ATC 高可用案例</a>
+        <a class="btn btn-primary" href="quiz-ch5.html">📝 第 11–12 讲测验（18 题）</a>
+        <a class="btn" href="L12.html">下一讲：第 12 讲：架构模式 →</a>
+        <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L11']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L11']?.read);
+        QuizHub.markChapterRead('L11', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 15 讲：架构评估 ATAM & CBAM（81 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 15 讲：架构评估 ATAM & CBAM（81 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 15 讲：架构评估 ATAM & CBAM（81 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 15 讲（81 页）掌握 <strong>评估 3 种形式</strong>、<strong>ATAM（3–5 人团队、4 阶段 9 步骤、Utility Tree 根=utility 关注 HH/HM/MH、Sensitivity vs Tradeoff Point）</strong>，以及 <strong>CBAM 经济模型（VFC = benefit / cost、URC best=100 / worst=0）</strong>。
+</div>
+
+<h2>一、架构评估基础与 3 种评估形式 <span class="tag-freq">[P5-P16]</span></h2>
+<h3 id="l15-1">1.1 评估的 3 种形式与上下文因素 [P5-P16]</h3>
+<table>
+  <thead><tr><th>评估形式（15 讲自测 1-2）</th><th>核心特点</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Evaluation by the Designer</strong>（设计者自评）</td><td>即 generate-and-test 中的 <strong>test</strong> 环节，成本最低但易有盲区</td></tr>
+    <tr><td><strong>2. Peer Review</strong>（同行评审）</td><td>由同级架构师评审，通常持续<strong>几小时到一天</strong></td></tr>
+    <tr><td><strong>3. Analysis by Outsiders</strong>（外部评估）</td><td>由项目外/事业部外/公司外团队评估，客观性最高（如 ATAM）</td></tr>
+  </tbody>
+</table>
+<p><span class="kp">分析深度原则</span>：<span class="exp">追求 <strong>good enough</strong> 而非 perfect；看决策重要性与备选方案数量。</span></p>
+
+<h2>二、ATAM（架构权衡分析方法）全解 <span class="tag-must">[P17-P56]</span></h2>
+<h3 id="l15-2">2.1 3 类参与人群与评估团队 5 角色 [P17-P24]</h3>
+<p><span class="kp">3 类人群</span>：<span class="exp"><strong>Evaluation Team（3–5 人，项目外部）</strong>、<strong>Project Decision Makers</strong>、<strong>Architecture Stakeholders</strong>。</span></p>
+<p><span class="kp">评估团队 5 角色</span>：<span class="exp">Team Leader、Evaluation Leader、Scenario Scribe、Proceedings Scribe、Questioner。</span></p>
+
+<h3 id="l15-3">2.2 ATAM 全部产出物：Sensitivity / Tradeoff / Risk / Non-risk [P25-P28]</h3>
+<table>
+  <thead><tr><th>概念</th><th>精准定义（15 讲自测题 5）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Sensitivity Point</strong>（敏感点）</td><td>对<strong>某一个</strong>质量属性有显著影响的架构决策</td></tr>
+    <tr><td><strong>Tradeoff Point</strong>（权衡点）</td><td>对<strong>超过一个（MORE THAN ONE）</strong>质量属性有显著影响的架构决策</td></tr>
+    <tr><td><strong>Risk / Non-risk</strong></td><td>可能导致负面后果的未解决决策（Risk） vs 经分析确认合理的决策（Non-risk）</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l15-4">2.3 ATAM 4 个阶段（Phases） [P29-P32]</h3>
+<p><span class="kp">4 个阶段</span>：<span class="exp">Phase 0: Partnership &amp; Preparation → Phase 1: Evaluation 1 → Phase 2: Evaluation 2 → Phase 3: Follow-up。</span></p>
+
+<h3 id="l15-5">2.4 ATAM 9 个步骤逐条展开（Phase 1） [P33-P45]</h3>
+<p><span class="kp">Phase 1（1–6 步）</span>：<span class="exp">1. Present the ATAM → 2. Present Business Drivers → 3. Present Architecture → 4. Identify Architectural Approaches → 5. <strong>Generate Quality Attribute Utility Tree</strong> → 6. Analyze Architectural Approaches。</span></p>
+
+<h3 id="l15-6">2.5 Utility Tree（效用树）与 Nightingale 案例 [P42-P46]</h3>
+<p><span class="kp">树形结构</span>：<span class="exp">根节点 = <strong>utility</strong>；中层 = 质量属性；叶子 = 具体场景。按 <strong>(业务重要性, 技术难度)</strong> 打 H/M/L，只重点关注 <strong>(H,H)、(H,M)、(M,H)</strong>。</span></p>
+
+<h3 id="l15-7">2.6 ATAM 9 个步骤（Phase 2 &amp; 3） [P47-P54]</h3>
+<p><span class="kp">Phase 2（7–9 步）</span>：<span class="exp">7. Brainstorm and Prioritize Scenarios → 8. Analyze Architectural Approaches → 9. Present Results；随后进入 Phase 3 Follow-up。</span></p>
+
+<h3 id="l15-8">2.7 Lightweight Architecture Evaluation (LAE) [P55-P56]</h3>
+<p><span class="kp">轻量级评估</span>：<span class="exp">标准 ATAM 需 <strong>20–30 人天</strong>；LAE 针对小型项目或敏捷团队，压缩在半天到一天内完成核心场景与权衡分析。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：ATAM 评估团队通常几人？分为几个阶段？</summary><div class="cp-answer">3–5 人；4 个阶段（9 个步骤）。</div></details></div>
+
+<h2>三、CBAM（成本收益分析方法）经济模型 <span class="tag-must">[P58-P81]</span></h2>
+<h3 id="l15-9">3.1 经济权衡背景（Jobs &amp; Sculley）与 ATAM 衔接 [P58-P64]</h3>
+<p><span class="kp">ATAM vs CBAM</span>：<span class="exp">ATAM 关心<strong>技术权衡（产品本身）</strong>；CBAM 在 ATAM 基础上引入<strong>经济性（成本、收益、风险、进度）</strong>。</span></p>
+
+<h3 id="l15-10">3.2 Utility-Response Curves (URC) 与 4 个特殊点 [P65-P70]</h3>
+<p><span class="kp">URC 4 个特殊点</span>：<span class="exp"><code>best-case = 100</code>、<code>worst-case = 0</code>、<code>current = x%</code>、<code>desired = y%</code>。</span></p>
+
+<h3 id="l15-11">3.3 VFC = Benefit / Cost 计算公式与策略排序 [P71-P75]</h3>
+<p><span class="kp">核心公式（15 讲自测题 6）</span>：<span class="exp"><code>VFC (Value for Cost) = benefit / cost</code>。在预算约束下，优先选择 <strong>VFC 更高</strong>的架构策略。</span></p>
+<table>
+  <thead><tr><th>候选策略</th><th>总收益 Benefit</th><th>成本 Cost</th><th>VFC = Benefit / Cost</th><th>优先级排序</th></tr></thead>
+  <tbody>
+    <tr><td>策略 A</td><td>120</td><td>40 万</td><td><strong>3.0</strong></td><td>🥇 第 1 优先</td></tr>
+    <tr><td>策略 B</td><td>100</td><td>50 万</td><td><strong>2.0</strong></td><td>🥈 第 2 优先</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l15-12">3.4 CBAM 9 个步骤（取前 1/3 场景 + 再砍到 1/6 + 插值） [P76-P78]</h3>
+<p><span class="kp">9 步脉络</span>：<span class="exp">1) Collate 场景（留 1/3）→ 2) Refine（定 4 特殊点）→ 3) Prioritize（再砍一半到 1/6）→ 4) Assign utility → 5) Develop strategies → 6) 插值求期望效用 → 7) 算总收益 Bi → 8) 按 VFC 在成本约束下选策略 → 9) 用直觉确认。</span></p>
+
+<h3 id="l15-13">3.5 第 15 讲自测核心避坑汇总</h3>
+<p><span class="kp">必背</span>：<span class="exp">评估 3 形式；designer 评估 = test；ATAM 3-5 人、4 阶段；Tradeoff = 影响超过一个属性；CBAM VFC = benefit / cost；Utility Tree 根 = utility。</span></p>
+
+<h3 id="l15-14">3.6 第 15 讲考前 1 分钟速记</h3>
+<p><span class="kp">速记</span>：<span class="exp">ATAM 管技术，CBAM 算经济；效用树根 utility，VFC 是 benefit 除 cost。</span></p>
+
+<h3 id="l15-15">3.7 全课程 15 讲完结寄语</h3>
+<p><span class="kp">恭喜完结</span>：<span class="exp">至此 L01–L15 全部独立精读讲义已打通，立刻前往阶段三模考与终极全真模拟检验战果！</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：对“超过一个”质量属性有显著影响的决策叫什么？</summary><div class="cp-answer">Tradeoff point（权衡点）。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：CBAM 中 VFC 的计算公式是什么？</summary><div class="cp-answer">VFC = benefit / cost。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 4：效用树（Utility Tree）的根节点是什么？</summary><div class="cp-answer">utility。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L14.html">← 第 14 讲：ADD 属性驱动设计</a>
+        <a class="btn btn-primary" href="quiz-ch7.html">📝 第 14–15 讲测验（20 题）</a>
+        
+        <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
+        <a class="btn" href="final-mock.html">🏆 终极模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L15']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L15']?.read);
+        QuizHub.markChapterRead('L15', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

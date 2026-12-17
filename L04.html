@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 讲：理解质量属性与战术（78 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段一：第 1–6 讲</span>
+      <span>/</span>
+      <strong>第 4 讲：理解质量属性与战术（78 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 4 讲：理解质量属性与战术（78 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 4 讲是全书质量属性总纲：<strong>质量超越功能（系统常因质量问题被替换）</strong>；用 <strong>6 要素场景</strong>精确描述需求；用 <strong>Tactics（设计决策）</strong> 达成质量属性；牢记<strong>战术的 7 大设计决策分类</strong>（作业 4 踩分重灾区）。
+</div>
+
+<h2>一、质量属性（QA）定义与 McCall 模型 <span class="tag-must">[P5-P12]</span></h2>
+<h3 id="l04-1">1.1 QA 优先于功能 &amp; 作业 4 原题定义 [P5-P8]</h3>
+<p><span class="kp">Quality Attribute 定义（作业 4 原题）</span>：<span class="exp"><em>"A quality attribute is a <strong>measurable or testable property</strong> of a system that is used to indicate how well the system satisfies the needs of its stakeholders."</em>（系统可测量或可测试的特性，用于指示系统满足利益相关者需求的程度）。</span></p>
+<p><span class="kp">为什么 QA 优先于功能？</span>：<span class="exp"><strong>系统极少因为缺少某个功能而被彻底替换，但经常因为性能太慢、不可用、难维护等质量问题而被废弃重写</strong>（Quality trumps functionality）。</span></p>
+
+<h3 id="l04-2">1.2 McCall 质量模型三子域与成本极值 [P9-P12]</h3>
+<table>
+  <thead><tr><th>McCall 三大子域</th><th>关注视角</th><th>包含的质量属性</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Product Operation（产品运行）</strong></td><td>系统运行时的表现</td><td>Correctness（正确性）、Reliability（可靠性）、Efficiency（效率）、Integrity（完整性）、Usability（易用性）</td></tr>
+    <tr><td><strong>2. Product Revision（产品修正）</strong></td><td>修改与维护的难易度</td><td>Maintainability（可维护性）、Flexibility（灵活性）、Testability（可测试性）</td></tr>
+    <tr><td><strong>3. Product Transition（产品转移）</strong></td><td>跨平台迁移与集成</td><td>Portability（可移植性）、Reusability（可复用性）、Interoperability（互操作性）</td></tr>
+  </tbody>
+</table>
+<p><span class="kp">成本极值（小测必考）</span>：<span class="exp">提升用户满意度<strong>最贵</strong>的质量属性 = <strong>Availability（可用性）</strong>；<strong>最便宜</strong>的方法 = <strong>Usability（易用性）</strong>。</span></p>
+
+<h2>二、三类需求与 Functionality Does Not Determine Architecture <span class="tag-freq">[P13-P22]</span></h2>
+<h3 id="l04-3">2.1 系统三类需求与零自由度约束 [P13-P17]</h3>
+<ul>
+  <li><strong>1. Functional Requirements（功能需求）</strong>：系统必须做什么（What the system must do）。</li>
+  <li><strong>2. Quality Attribute Requirements（质量属性需求）</strong>：系统做得多好（How well it does it）。</li>
+  <li><strong>3. Constraints（约束）</strong>：<strong>零自由度（Zero degrees of freedom）</strong>的设计决策（如必须用某款数据库、必须兼容某旧协议）。</li>
+</ul>
+
+<h3 id="l04-4">2.2 作业 4 原题：功能与质量的关系 &amp; Functionality Does Not Determine Architecture [P18-P22]</h3>
+<p><span class="kp">核心定理</span>：<span class="exp"><strong>Functionality does not determine architecture</strong>（功能并不决定架构）。同样的功能需求，如果质量属性（如单机 vs 高并发）不同，架构会截然不同。</span></p>
+<p><span class="kp">作业 4 简答三段式标准答法</span>：<span class="exp">1) <strong>各自定义</strong>：功能是系统做什么，质量是可测量的满足程度；2) <strong>相互关系</strong>：功能是质量的基础，质量超越功能（系统常因质量问题被替换）；3) <strong>自然关联实例</strong>：如“用户名/口令登录功能”支撑“Security 安全性”。</span></p>
+
+<h2>三、QA 两大类别与权衡本质 <span class="tag-info">[P23-P28]</span></h2>
+<h3 id="l04-5">3.1 运行时 QA vs 非运行时 QA [P23-P25]</h3>
+<p><span class="kp">分类</span>：<span class="exp"><strong>运行时（Runtime）QA</strong>：Performance、Availability、Security、Usability（运行期可观测）；<strong>非运行时（Non-runtime / Development-time）QA</strong>：Modifiability、Testability、Portability、Deployability。</span></p>
+
+<h3 id="l04-6">3.2 QA 互相权衡，不可孤立达成 [P26-P28]</h3>
+<p><span class="kp">权衡（Tradeoff）</span>：<span class="exp">质量属性之间往往此消彼长（如加密增强 Security 但降低 Performance；冗余增强 Availability 但增加成本）。架构师不能孤立地追求单一属性。</span></p>
+
+<h2>四、质量属性场景（QA Scenario）6 要素详解 <span class="tag-must">[P29-P41]</span></h2>
+<h3 id="l04-7">4.1 作业 4 原题：场景 6 要素完整定义 [P29-P35]</h3>
+<table>
+  <thead><tr><th>要素</th><th>英文原名</th><th>含义与考场填法</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. 刺激源</strong></td><td>Source of stimulus</td><td>触发刺激的实体（人、外部系统、内部定时器），<strong>不要填“程序内部缺陷”</strong></td></tr>
+    <tr><td><strong>2. 刺激</strong></td><td>Stimulus</td><td>到达系统时需要响应的事件或条件</td></tr>
+    <tr><td><strong>3. 制品</strong></td><td>Artifact</td><td>受刺激影响的特定对象（如存储的软件、数据库），<strong>不要填整个系统</strong></td></tr>
+    <tr><td><strong>4. 环境</strong></td><td>Environment</td><td>刺激发生时系统所处的状态（正常、过载、降级）</td></tr>
+    <tr><td><strong>5. 响应</strong></td><td>Response</td><td>刺激到达后系统采取的动作</td></tr>
+    <tr><td><strong>6. 响应度量</strong></td><td>Response measure</td><td>可测量的量化指标（如 2 秒内、99.999%）</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l04-8">4.2 General Scenario vs Specific Scenario [P36-P41]</h3>
+<p><span class="kp">区别</span>：<span class="exp"><strong>General Scenario（一般场景）</strong>是与具体系统无关的通用模板；<strong>Specific Scenario（具体场景）</strong>是将一般场景实例化到具体系统（如“用户在正常运行时点击导出，系统在 2 秒内生成 PDF”）。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：为什么说“功能并不决定架构”？</summary><div class="cp-answer">因为相同的功能在不同质量属性（如高并发 vs 单机）和约束下，需要完全不同的架构设计。</div></details></div>
+
+<h2>五、Tactics（战术）与 Pattern 辨析 <span class="tag-must">[P42-P51]</span></h2>
+<h3 id="l04-9">5.1 作业 4 原题：Tactic 定义、Tactic vs Pattern [P42-P45]</h3>
+<p><span class="kp">Tactic 英文原句（作业 4 原题）</span>：<span class="exp"><em>"A <strong>tactic</strong> is a <strong>design decision</strong> that influences the achievement of a quality attribute response."</em>（影响质量属性响应达成的设计决策）。</span></p>
+<p><span class="kp">Tactic vs Pattern</span>：<span class="exp"><strong>Tactic</strong> 是单一的、原子级的设计决策（building block）；<strong>Pattern</strong> 是多种战术的组合，用于解决一类反复出现的系统级结构问题。</span></p>
+
+<h3 id="l04-10">5.2 Refining Tactics 与 Super Tactics [P46-P47]</h3>
+<p><span class="kp">细化与组合</span>：<span class="exp">多个基础战术可以组合成更强大的 <strong>Super Tactics</strong>，而一个抽象战术也可以向下细化（Refining）为具体的实现机制。</span></p>
+
+<h3 id="l04-11">5.3 Tactics-Based Questionnaires 4 步用法 [P48-P51]</h3>
+<p><span class="kp">基于战术的问卷</span>：<span class="exp">用于快速审计架构：1) 确定目标 QA；2) 列出该 QA 的战术清单；3) 逐项询问架构师“是否使用了该战术、如何实现”；4) 记录风险与缺失项。</span></p>
+
+<h2>六、Guiding Quality Design Decisions：7 大类设计决策 <span class="tag-must">[P52-P78]</span></h2>
+<h3 id="l04-12">6.1 作业 4 失分重灾区：战术的 7 大设计决策分类 [P52-P72]</h3>
+<table>
+  <thead><tr><th>7 大设计决策类别</th><th>核心内容（PPT P52-P72）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Allocation of Responsibilities</strong>（责任分配）</td><td>确定系统职责并分配给模块，决定模块边界与内聚性</td></tr>
+    <tr><td><strong>2. Coordination Model</strong>（协调模型）</td><td>组件间如何通信与同步（同步/异步、<strong>Stateful vs Stateless 有状态 vs 无状态</strong>）</td></tr>
+    <tr><td><strong>3. Data Model</strong>（数据模型）</td><td>数据的抽象表示、持久化格式与一致性策略</td></tr>
+    <tr><td><strong>4. Management of Resources</strong>（资源管理）</td><td>CPU、内存、线程、连接池等有限资源的调度与仲裁</td></tr>
+    <tr><td><strong>5. Mapping among Elements</strong>（架构元素间的映射）</td><td>模块到进程、进程到处理器、代码到文件系统的映射</td></tr>
+    <tr><td><strong>6. Binding Time Decisions</strong>（绑定时间决策）</td><td>决定决策在编译时、部署时还是运行时绑定（如配置文件、插件）</td></tr>
+    <tr><td><strong>7. Choice of Technology</strong>（技术选择）</td><td>选择具体的框架、中间件、编程语言与云服务</td></tr>
+  </tbody>
+</table>
+<blockquote>教师批语避坑：作业 4 第 5 题问“战术包含哪些类别（按设计决策维度）”，很多同学答成“性能、可用性、可修改性……”直接拿 4/20！必须背准这 <strong>7 类设计决策</strong>！</blockquote>
+
+<h3 id="l04-13">6.2 第 4 讲核心考点速记</h3>
+<p><span class="kp">三句必背</span>：<span class="exp">1) Quality trumps functionality；2) A tactic is a design decision；3) 设计决策共 7 类。</span></p>
+<div class="checkpoint"><details><summary>Checkpoint 2：按设计决策维度，战术分为哪 7 类？</summary><div class="cp-answer">责任分配、协调模型、数据模型、资源管理、架构元素间的映射、绑定时间决策、技术选择。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 3：McCall 质量模型的三个子域是什么？</summary><div class="cp-answer">Product Operation（产品运行）、Product Revision（产品修正）、Product Transition（产品转移）。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 4：Tactic 和 Pattern 的核心区别是什么？</summary><div class="cp-answer">Tactic 是单一设计决策（积木），Pattern 是多种战术的组合。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L03.html">← 第 3 讲：多重语境</a>
+        <a class="btn btn-primary" href="quiz-ch2.html">📝 第 4–6 讲测验（18 题）</a>
+        <a class="btn" href="L05.html">下一讲：第 5 讲：可用性 →</a>
+        <a class="btn" href="stage1-exam.html">⏱️ 阶段一模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L04']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L04']?.read);
+        QuizHub.markChapterRead('L04', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

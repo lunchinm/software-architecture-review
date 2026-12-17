@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 12 讲：架构模式（96 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a>
+      <span>/</span>
+      <span>阶段三：第 11–15 讲</span>
+      <span>/</span>
+      <strong>第 12 讲：架构模式（96 页 PPT 全解）</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+
+  <main>
+    <h1>第 12 讲：架构模式（96 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 12 讲（96 页）是小测 4 错题重灾区！死磕 <strong>Pattern 4 要素（不含 Application/Merits）</strong>、<strong>三大分类（Map-Reduce = Allocation）</strong>、<strong>Request/Reply（C/S &amp; P2P）</strong>、<strong>Broker 4 弱点与双向权衡</strong>、<strong>Layer Bridge</strong> 与 <strong>MapReduce 三部分</strong>。
+</div>
+
+<h2>一、Architectural Pattern 基础与三大分类 <span class="tag-must">[P5-P16]</span></h2>
+
+<h3 id="l12-1">1.1 作业 12 原题：Pattern 定义、4 要素与三大分类 [P5-P12]</h3>
+<p><span class="kp">Architectural Pattern 定义（作业 12 原题）</span>：<span class="exp">1) 实践中<strong>反复出现的设计决策</strong>（40%）；2) 具有<strong>可复用的已知性质</strong>（30%）；3) 用于<strong>描述一类架构</strong>（30%）。</span></p>
+<p><span class="kp">4 个组成部分（小测 4 多选错题！）</span>：<span class="exp"><strong>Name（名称）、Context（上下文）、Problem（问题）、Solution（解决方案：元素/关系/拓扑/限制）</strong>。⚠️ 干扰项：Application、Merits 不选！</span></p>
+
+<h3 id="l12-2">1.2 三大分类与一个系统包含多少个模式 [P13-P16]</h3>
+<p><span class="kp">三大分类</span>：<span class="exp">1) <strong>Module Patterns</strong>（Layered）；2) <strong>C&amp;C Patterns</strong>（C/S、P2P、Broker、Pipe-and-Filter、Publish-Subscribe、Shared-Data、SOA）；3) <strong>Allocation Patterns</strong>（Multi-tier、<strong>Map-Reduce</strong>）。</span></p>
+<p><span class="kp">一个系统能包含多少个模式？</span>：<span class="exp"><strong>Uncertain（不确定）</strong>（小测 4 单选 2）。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：Map-Reduce 属于三大类中的哪一类？</summary><div class="cp-answer">Allocation pattern（分配模式），不是 C&amp;C。</div></details></div>
+
+<h2>二、Layered Pattern（分层模式 · Module 类） <span class="tag-freq">[P17-P31]</span></h2>
+<h3 id="l12-3">2.1 元素关系 Allowed-to-use 与 QA [P17-P22]</h3>
+<p><span class="kp">核心关系</span>：<span class="exp">分层模式中元素之间的关系是 <strong>Allow to use（允许使用）</strong>（小测 4 单选 3）。支持可修改性与可移植性，但层数过多会增加延迟。</span></p>
+
+<h3 id="l12-4">2.2 作业 12 原题：Layer Bridge（层桥）与图示误区 [P23-P31]</h3>
+<p><span class="kp">Layer Bridge 定义</span>：<span class="exp">高层软件直接使用<strong>非紧邻低层</strong>提供的服务，称为层桥。层桥过多会破坏分层隔离，降低可移植性与可修改性。</span></p>
+<p><span class="kp">Segments（分段）</span>：<span class="exp">同一层内部可进一步划分为多个 Segments，层桥通常只允许跨层不建议跨段乱连。</span></p>
+
+<h2>三、Broker Pattern（中间人模式 · C&amp;C 类） <span class="tag-must">[P33-P45]</span></h2>
+<h3 id="l12-5">3.1 Broker 结构：Elements / Relations / Constraints [P33-P36]</h3>
+<p><span class="kp">核心角色</span>：<span class="exp">Client、Server 与中间的 <strong>Broker（中间人）</strong>。Broker 负责转发请求、定位服务并隐藏后端服务器位置。</span></p>
+
+<h3 id="l12-6">3.2 Broker 4 大弱点（小测 4 多选 2 错题，全背！） [P37-P40]</h3>
+<ol>
+  <li><strong>Adds up-front complexity</strong>（增加前期复杂度）</li>
+  <li><strong>A broker may be a target for security attacks</strong>（可能成为安全攻击目标）</li>
+  <li><strong>A broker may be difficult to test</strong>（难以测试）</li>
+  <li><strong>The broker can be a single point of failure</strong>（可能成为单点故障）</li>
+</ol>
+<p><span class="kp">干扰项排除</span>：<span class="exp">“Not be worth it for simple user interfaces”不选！</span></p>
+
+<h3 id="l12-7">3.3 作业 12 原题：Broker 为何既支持又阻碍可用性与性能？ [P41-P45]</h3>
+<p><span class="kp">核心总纲（必写！）</span>：<span class="exp"><strong>这是从不同角度观察同一问题得到的结果！</strong></span></p>
+<table>
+  <thead><tr><th>观察角度</th><th>对可用性（Availability）的影响</th><th>对性能（Performance）的影响</th></tr></thead>
+  <tbody>
+    <tr><td><strong>从中间人（Broker）角度</strong></td><td>❌ 阻碍：中间人本身容易成为<strong>单点故障</strong></td><td>❌ 阻碍：中间人成为<strong>通信与性能瓶颈</strong></td></tr>
+    <tr><td><strong>从后端服务器角度</strong></td><td>✅ 支持：可连接多个相同服务器形成<strong>冗余</strong>，坏了易替换</td><td>✅ 支持：多个服务器<strong>并发处理与负载均衡</strong>，提高整体性能</td></tr>
+  </tbody>
+</table>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：Broker 模式的 4 个弱点是什么？</summary><div class="cp-answer">Adds up-front complexity、Target for security attacks、Difficult to test、Single point of failure。</div></details></div>
+
+<h2>四、Pipe-and-Filter（管道-过滤器 · C&amp;C 类） <span class="tag-info">[P47-P61]</span></h2>
+<h3 id="l12-8">4.1 Filter / Pipe 特性与 Ports 约束 [P47-P55]</h3>
+<p><span class="kp">核心机制</span>：<span class="exp">Filter（过滤器）独立处理数据流，Pipe（管道）单向传输数据。Filter 通过输入/输出 Ports 连接，彼此无需知道上下游是谁。</span></p>
+
+<h3 id="l12-9">4.2 适用场景与局限性（不适合交互系统） [P56-P61]</h3>
+<p><span class="kp">爱奇艺视频转码案例</span>：<span class="exp">非常适合音视频流处理、编译器、批处理管道；<strong>不适合需要高频实时交互的系统</strong>。</span></p>
+
+<h2>五、Peer-to-Peer（对等模式 · C&amp;C 类） <span class="tag-must">[P63-P75]</span></h2>
+<h3 id="l12-10">5.1 作业 12 原题：Peer 定义与 Request/Reply 归属 [P63-P68]</h3>
+<p><span class="kp">Peer 定义（作业 12 原题）</span>：<span class="exp">1) 所有交互组件<strong>地位平等</strong>（40%）；2) <strong>既是客户又是服务器</strong>（30%）；3) 提供和使用类似服务并采用<strong>相同协议</strong>（30%）。</span></p>
+<p><span class="kp">Request/Reply 连接件归属（小测 4 多选 3 错题！）</span>：<span class="exp">具有 Request/Reply 关系的架构模式是：<strong>C/S 和 P2P</strong>（不含 Broker、Pipe-and-Filter、Map-Reduce）。</span></p>
+
+<h3 id="l12-11">5.2 P2P 约束、优缺点与 Skype 案例 [P69-P75]</h3>
+<p><span class="kp">5 项约束（小测 4 多选 4 全选）</span>：<span class="exp">服务消费者连提供者（可用中介）、允许连接数、搜索跳数（hops）、peer 相互知晓范围、peer 可动态增删且无显著影响。</span></p>
+
+<h2>六、Map-Reduce（Allocation 类！） <span class="tag-must">[P77-P96]</span></h2>
+<h3 id="l12-12">6.1 PB 级 Context 与三部分结构 [P77-P84]</h3>
+<p><span class="kp">作业 12 原题：MapReduce 解决什么问题、怎么解决</span>：<span class="exp">解决<strong>超大数据集（PB 级）的分布式并行排序与分析</strong>。由三部分构成：<strong>基础设施（Infrastructure，负责分配实例）</strong>、<strong>map（过滤排序并多实例并行）</strong>、<strong>reduce（执行分析归并并输出）</strong>。</span></p>
+
+<h3 id="l12-13">6.2 作业 12 原题：Reduce Function 定义与适用场景 [P85-P92]</h3>
+<p><span class="kp">Reduce Function 定义</span>：<span class="exp">执行特定程序分析功能并给出结果，其<strong>输出集远小于输入集</strong>，因此得名 reduce。</span></p>
+
+<h3 id="l12-14">6.3 全模式对比总表 [P93-P96]</h3>
+<table>
+  <thead><tr><th>模式</th><th>所属大类</th><th>核心关系/连接件</th><th>典型案例</th></tr></thead>
+  <tbody>
+    <tr><td>Layered</td><td>Module</td><td>Allow to use</td><td>OS 内核、网络协议栈</td></tr>
+    <tr><td>Broker</td><td>C&amp;C</td><td>中介转发</td><td>携程、RPC 框架</td></tr>
+    <tr><td>Pipe-and-Filter</td><td>C&amp;C</td><td>单向数据流 Pipe</td><td>爱奇艺转码、编译器</td></tr>
+    <tr><td>C/S &amp; P2P</td><td>C&amp;C</td><td><strong>Request/Reply</strong></td><td>Web、Skype</td></tr>
+    <tr><td>SOA</td><td>C&amp;C</td><td>动态服务发现</td><td>企业服务总线</td></tr>
+    <tr><td><strong>Map-Reduce</strong></td><td><strong>Allocation</strong></td><td>分布式并行 Map/Reduce</td><td>Hadoop 大数据分析</td></tr>
+  </tbody>
+</table>
+
+<h3 id="l12-15">6.4 作业 12 全部题目踩分点汇总</h3>
+<p><span class="kp">必背</span>：<span class="exp">1) Architectural pattern 3 要素；2) Layer bridge；3) Peer 3 要素；4) Reduce function；5) 构成 4 要素与 3 分类；6) Broker 双向权衡“角度不同”总纲；7) MapReduce 5 个得分点。</span></p>
+
+<h3 id="l12-16">6.5 第 12 讲考前 1 分钟速记</h3>
+<p><span class="kp">速记</span>：<span class="exp">MapReduce 属 Allocation，Request/Reply 选 C/S+P2P，Broker 4 弱点，模式 4 要素不含 Application/Merits。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 3：具有 Request/Reply 关系的架构模式是哪两个？</summary><div class="cp-answer">C/S architectural pattern 和 P2P architectural pattern。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 4：为什么说 Broker 既支持又阻碍可用性与性能？</summary><div class="cp-answer">从不同角度观察：中间人角度是单点故障与瓶颈；服务器角度是多机冗余与并发处理。</div></details></div>
+<div class="checkpoint"><details><summary>Checkpoint 5：Reduce function 为什么叫 reduce？</summary><div class="cp-answer">因为它的输出集远小于输入集。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div>
+        <strong>🎯 学完本讲？立刻闯关检验！</strong>
+        <div class="exp">先做章节测验巩固踩分点，再进入下一讲或阶段模考。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L11.html">← 第 11 讲：虚拟化与云</a>
+        <a class="btn btn-primary" href="quiz-ch5.html">📝 第 11–12 讲测验（18 题）</a>
+        <a class="btn" href="L13.html">下一讲：第 13 讲：设计模式 →</a>
+        <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L12']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L12']?.read);
+        QuizHub.markChapterRead('L12', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
