@@ -38,7 +38,7 @@
       const btns = document.querySelectorAll('[data-exam]');
       function load(key) {
         const ex = EXAMS[key];
-        QuizHub.renderQuiz(root, { quizId: ex.id, title: ex.title, mode: 'practice', questions: ex.questions });
+        QuizHub.mountQuiz({ containerId: 'quiz-root', quizId: ex.id, questions: ex.questions, mode: 'practice', durationMinutes: 45 });
       }
       btns.forEach(b => b.addEventListener('click', () => {
         btns.forEach(x => x.className = 'btn');

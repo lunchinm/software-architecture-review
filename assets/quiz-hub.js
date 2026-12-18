@@ -293,7 +293,7 @@
           card.classList.add('partial');
           resultsById[q.id] = { correct: false };
           const rubricHtml = Array.isArray(q.rubric)
-            ? `<ul>${q.rubric.map((r) => `<li>${r}</li>`).join('')}</ul>`
+            ? `<ul>${q.rubric.map((r) => `<li>${typeof r === 'string' ? r : `${r.point || ''}（${r.weight || ''}）`}</li>`).join('')}</ul>`
             : '';
           resBox.innerHTML = `<div class="rubric-box"><strong>标准答案与踩分权重：</strong><div>${q.answer || ''}</div>${rubricHtml}</div>`;
           const bar = document.createElement('div');
@@ -364,6 +364,11 @@
     return { doSubmit };
   }
 
+  function renderQuiz(rootOrId, opts = {}) {
+    const containerId = typeof rootOrId === 'string' ? rootOrId : (rootOrId && rootOrId.id) || 'quiz-root';
+    return mountQuiz({ ...opts, containerId });
+  }
+
   return {
     PREFIX,
     markChapterRead,
@@ -377,5 +382,6 @@
     getQuizScores,
     computeWeaknessByLecture,
     mountQuiz,
+    renderQuiz,
   };
 });

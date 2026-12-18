@@ -44,7 +44,7 @@
       }
 
       function render() {
-        const list = QuizHub.getWrongBook().filter(q => fLec.value === 'ALL' || q.lecture === fLec.value);
+        const list = Object.values(QuizHub.getWrongBook() || {}).filter(q => fLec.value === 'ALL' || q.lecture === fLec.value);
         if (!list.length) {
           root.innerHTML = '<div class="tldr">当前错题本为空！可点击右上角【📥 一键导入 14 道历史真错题】开始刷题。</div>';
           return;
@@ -86,7 +86,7 @@
           card.querySelector('.wb-ans').style.display = 'block';
         }));
         root.querySelectorAll('.btn-remove').forEach(b => b.addEventListener('click', () => {
-          QuizHub.removeWrong(b.closest('.wb-card').dataset.id);
+          QuizHub.removeWrongById(b.closest('.wb-card').dataset.id);
           render();
         }));
         root.querySelectorAll('.btn-check').forEach(b => b.addEventListener('click', () => {
@@ -117,7 +117,7 @@
         render();
       });
       document.getElementById('btn-import-14').addEventListener('click', () => {
-        HIST_14.forEach(q => QuizHub.addWrong(q));
+        HIST_14.forEach(q => QuizHub.addWrongSnapshot(q));
         render();
       });
       document.getElementById('btn-clear').addEventListener('click', () => {
