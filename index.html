@@ -11,7 +11,7 @@
     <div class="sa-breadcrumb"><strong>📚 软件设计与体系结构 · 15 讲全量复习站</strong></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="wrongbook.html">📕 错题本</a>
-      <a class="btn" href="cheatsheet.html">⚡ 233词速查</a>
+      <a class="btn" href="cheatsheet.html">⚡ 365词速查</a>
       <a class="btn" href="essays.html">📜 主观大题库</a>
     </div>
   </header>
@@ -60,10 +60,10 @@
     <h2>终极关与考场工具</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
       <a class="btn btn-primary" href="final-mock.html">🏆 考前全真模拟（45 题）</a>
-      <a class="btn" href="past-exams.html">📝 6 套历次真题原卷（56 题）</a>
+      <a class="btn" href="past-exams.html">📝 6 套历次真题原卷（70 题）</a>
       <a class="btn" href="wrongbook.html">📕 交互式错题重做室</a>
       <a class="btn" href="essays.html">📜 13 次作业与思考题大题库（93 题）</a>
-      <a class="btn" href="cheatsheet.html">⚡ 233 词 A–Z 速查表</a>
+      <a class="btn" href="cheatsheet.html">⚡ 365 词 A–Z 速查表</a>
       <a class="btn" href="graph.html">🕸️ 全 15 讲知识图谱</a>
     </div>
   </main>
@@ -74,15 +74,34 @@
       const target = new Date('2026-12-21T09:00:00+08:00').getTime();
       const diff = Math.max(0, Math.ceil((target - Date.now()) / 86400000));
       document.getElementById('days-left').textContent = diff;
-      const reads = QuizHub.getReadChapters();
+      const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
       let cnt = 0;
       for (let i = 1; i <= 15; i++) {
         const k = 'L' + String(i).padStart(2, '0');
-        if (reads[k]?.read) cnt++;
+        if (reads[k]?.read) {
+          cnt++;
+          const a = document.querySelector('a[href="' + k + '.html"]');
+          if (a && !a.textContent.includes('✅')) a.textContent += ' ✅';
+        }
       }
       document.getElementById('read-count').textContent = cnt;
       if (QuizHub.getWrongBook) {
-        document.getElementById('wrong-count').textContent = QuizHub.getWrongBook().length;
+        document.getElementById('wrong-count').textContent = Object.keys(QuizHub.getWrongBook() || {}).length;
+      }
+      if (QuizHub.getQuizScores) {
+        const scores = QuizHub.getQuizScores() || {};
+        const map = {
+          'quiz-ch1.html': 'quiz_ch1', 'quiz-ch2.html': 'quiz_ch2', 'quiz-ch3.html': 'quiz_ch3',
+          'quiz-ch4.html': 'quiz_ch4', 'quiz-ch5.html': 'quiz_ch5', 'quiz-ch6.html': 'quiz_ch6',
+          'quiz-ch7.html': 'quiz_ch7', 'stage1-exam.html': 'stage1_exam', 'stage2-exam.html': 'stage2_exam',
+          'stage3-exam.html': 'stage3_exam', 'final-mock.html': 'final_mock'
+        };
+        for (const [href, qid] of Object.entries(map)) {
+          if (scores[qid]?.bestPct != null) {
+            const a = document.querySelector('a[href="' + href + '"]');
+            if (a) a.textContent += ' (' + scores[qid].bestPct + '%)';
+          }
+        }
       }
     })();
   </script>
