@@ -6,91 +6,718 @@
   <title>主观大题与 13 次作业标准答案总库 · 软件设计与体系结构</title>
   <link rel="stylesheet" href="assets/style.css">
   <style>
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center;}
     .tab-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
     .tab-panel{display:none;}
     .tab-panel.active{display:block;}
-    .essay-card{background:var(--card-bg);border:1px solid var(--divider);border-radius:8px;padding:12px 14px;margin-bottom:10px;}
+    .essay-card{background:var(--card-bg);border:1px solid var(--divider);border-radius:8px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid;}
     .essay-card h4{margin:0 0 6px 0;font-size:15px;}
+    @media print { .tab-panel{display:block !important;} body{background:#fff !important;} }
   </style>
 </head>
 <body>
   <header class="sa-topbar no-print">
     <div class="sa-breadcrumb">
-      <a href="index.html">← 返回目录</a>
-      <span>/</span>
-      <span>考场工具</span>
-      <span>/</span>
-      <strong>主观大题与 13 次作业标准答案总库</strong>
+      <a href="index.html">← 返回目录</a><span>/</span><span>考场工具</span><span>/</span><strong>全量主观大题宝库（93 题）</strong>
     </div>
     <button class="btn no-print" onclick="window.print()">🖨️ 打印本页</button>
   </header>
   <main>
-    <h1>主观大题与 13 次作业标准答案总库</h1>
-    <div class="no-print" style="margin:10px 0;">
-      <input id="search-box" type="search" placeholder="输入关键词实时过滤（如：Broker / CRE / 制品 / ATAM / 组合模式）..." style="width:100%;padding:8px 12px;border:1px solid var(--divider);border-radius:6px;background:#fffdf7;">
+    <h1>全量主观大题与 13 次作业标准答案总库</h1>
+    <div class="tldr"><strong>全量覆盖：</strong>Tab ① 30 道英文名词解释 + Tab ② 38 道简答/场景/画图题 + Tab ③ 25 道思考题与课堂讨论 = 共 <strong>93</strong> 道主观题。</div>
+
+    <div class="filter-bar no-print">
+      <input id="search-box" type="search" placeholder="跨 Tab 实时搜索（如：Broker / CRE / 制品 / ATAM / 组合模式）..." style="flex:1;min-width:220px;padding:8px 12px;border:1px solid var(--divider);border-radius:6px;background:#fffdf7;">
+      <select id="lec-filter" style="padding:8px 10px;border:1px solid var(--divider);border-radius:6px;background:#fffdf7;">
+        <option value="ALL">全部讲次（L01–L15）</option>
+        <option value="L01">L01</option><option value="L02">L02</option><option value="L03">L03</option><option value="L04">L04</option><option value="L05">L05</option><option value="L06">L06</option><option value="L07">L07</option><option value="L08">L08</option><option value="L09">L09</option><option value="L10">L10</option><option value="L11">L11</option><option value="L12">L12</option><option value="L13">L13</option><option value="L14">L14</option><option value="L15">L15</option>
+      </select>
     </div>
+
     <div class="tab-bar no-print">
-      <button class="btn btn-primary" data-tab="t1">① 13次作业名词解释踩分词典</button>
-      <button class="btn" data-tab="t2">② 13次作业简答/画图/场景全集</button>
-      <button class="btn" data-tab="t3">③ 15次思考题与课堂讨论骨架</button>
+      <button class="btn btn-primary" data-tab="t1" id="btn-t1">① 名词解释全集 (30)</button>
+      <button class="btn" data-tab="t2" id="btn-t2">② 简答/场景/画图全集 (38)</button>
+      <button class="btn" data-tab="t3" id="btn-t3">③ 思考题与课堂讨论 (25)</button>
+      <button class="btn" data-tab="ALL" id="btn-all">🔍 显示全部匹配</button>
     </div>
 
     <section id="t1" class="tab-panel active">
-      <h2>① 全 15 讲英文名词解释踩分词典（13 次作业原题）</h2>
-      <div class="essay-card"><h4>1. Software Architecture（软件架构 · 作业1）</h4><p>一组软件设计决策的总和，包括系统组件、组件间的外部可见属性及相互关系。</p></div>
-      <div class="essay-card"><h4>2. Architectural Structure vs View（结构与视图 · 作业2）</h4><p>Structure 是系统中实际存在的元素与关系；View 是架构师对一个或多个结构的文档化表达。</p></div>
-      <div class="essay-card"><h4>3. Architecture Influence Cycle（AIC · 作业3）</h4><p>架构受利益相关者、开发组织、技术环境与架构师经验影响，同时架构反过来影响这些因素，形成双向循环。</p></div>
-      <div class="essay-card"><h4>4. Quality Attribute Scenario（质量属性场景 · 作业4）</h4><p>由 6 要素构成：Source、Stimulus、Artifact、Environment、Response、Response Measure。</p></div>
-      <div class="essay-card"><h4>5. Availability（可用性 · 作业5）</h4><p>系统在需要时能够正常提供服务的概率：<code>Availability = MTBF / (MTBF + MTTR)</code>。</p></div>
-      <div class="essay-card"><h4>6. Deployability（可部署性 · 作业6）</h4><p>衡量软件从代码提交到生产环境安全、快速、可回滚发布的能力（含 Blue-Green、Canary、A/B）。</p></div>
-      <div class="essay-card"><h4>7. Energy Efficiency（能效 · 作业7）</h4><p>在完成规定计算任务的同时尽量降低能源消耗；三大类战术：Monitor resources、Resource allocation、Resource adaptation。</p></div>
-      <div class="essay-card"><h4>8. Integrability（可集成性 · 作业7）</h4><p>独立开发的组件组合成协同系统的难易程度：<code>Integrability = f(dependency size, dependency distance)</code>。</p></div>
-      <div class="essay-card"><h4>9. Throughput（吞吐量 · 作业8）</h4><p>单位时间内系统能够处理的事务或请求数量（如 TPS、QPS）。</p></div>
-      <div class="essay-card"><h4>10. Usability（易用性 · 作业9）</h4><p>衡量用户完成目标任务的容易程度（60%）以及系统为用户提供的支持类型（40%），是提升系统质量最便宜的方法。</p></div>
-      <div class="essay-card"><h4>11. Elasticity（弹性 · 作业9）</h4><p>系统根据实际工作负载变化，自动增加或减少计算/存储资源的能力。</p></div>
-      <div class="essay-card"><h4>12. Hypervisor（虚拟机监控器 · 作业11）</h4><p>虚拟机的操作系统（The operating system of VMs），负责物理资源调度与 VM 隔离。</p></div>
-      <div class="essay-card"><h4>13. Cloud Region（云区域 · 作业11）</h4><p>既是逻辑也是物理概念（30%），是组织化的数据中心（30%），确保服务物理上靠近用户以降低延迟（40%）。</p></div>
-      <div class="essay-card"><h4>14. Architectural Pattern（架构模式 · 作业12）</h4><p>实践中反复出现的设计决策（40%）、具有可复用的已知性质（30%）、描述一类架构（30%）。</p></div>
-      <div class="essay-card"><h4>15. Layer Bridge（层桥 · 作业12）</h4><p>分层架构中，高层软件直接使用非紧邻低层提供的服务。</p></div>
-      <div class="essay-card"><h4>16. Peer（对等体 · 作业12）</h4><p>所有交互组件地位平等（40%）、既是客户又是服务器（30%）、采用相同协议提供/使用类似服务（30%）。</p></div>
-      <div class="essay-card"><h4>17. Reduce Function（归约函数 · 作业12）</h4><p>执行特定程序分析功能并给出结果，输出集远小于输入集。</p></div>
-      <div class="essay-card"><h4>18. Design Pattern（设计模式 · 作业13）</h4><p>软件局部设计经验的总结，核心思想是软件复用；4 要素：名称、问题、解决方案、效果。</p></div>
+      <h2>① 13 次作业英文名词解释全集（30 条）</h2>
+      
+<div class="essay-card" data-tab="t1" data-lec="L02">
+  <h4>1. software architecture（软件架构） <span class="tag-must">作业2</span> <a href="L02.html" class="tag-info" style="text-decoration:none;">L02 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">reason about the system (50%) · elements, relations, properties (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>The software architecture of a system is the set of structures needed to reason about the system, which comprise software elements, relations among them, and properties of both.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">系统的软件架构是用来推理/理解该系统所需的一组结构，这些结构由软件元素、元素之间的关系以及两者的属性组成。</span></p>
+  <blockquote>教师批语避坑：必须紧扣参考答案关键词 “reason about the system”，缺了这句核心动词短语必扣分！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L02">
+  <h4>2. structure（结构） <span class="tag-must">作业2</span> <a href="L02.html" class="tag-info" style="text-decoration:none;">L02 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">elements itself (40%) · relations (40%) · exist in software or hardware (20%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A structure is a set of elements itself and its relations, as they exist in software or hardware.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">结构是存在于软件或硬件中的一组元素本身及其相互关系。</span></p>
+  <blockquote>教师批语避坑：不要把 Structure 和 View 混为一谈：Structure 是客观存在，View 是架构师对结构的文档化表达。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L03">
+  <h4>3. Stakeholder（干系人 / 利益相关者） <span class="tag-must">作业3</span> <a href="L03.html" class="tag-info" style="text-decoration:none;">L03 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">与软件系统相关 (40%) · 内外部角色范围 (30%) · 不同诉求 (30%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A stakeholder is anyone who has an interest in a software system (both internal project roles and external affected parties).</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">任何与软件系统有利益关系的人或组织，既包括参与项目的内部角色（架构师、开发、管理者），也包括受系统影响的外部相关方（客户、最终用户）。</span></p>
+  <blockquote>教师批语避坑：只写“用户和开发者”不完整，必须点明内外部范围以及不同干系人有不同诉求。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L03">
+  <h4>4. Architecture Influence Cycle（AIC，架构影响环） <span class="tag-must">作业3</span> <a href="L03.html" class="tag-info" style="text-decoration:none;">L03 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">双向影响与反馈 (40%) · 四大语境 technology, project, business, professional (60%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>The architecture is influenced by and feeds back to its context (technology, project, business, professional) — this mechanism is called the Architecture Influence Cycle (AIC).</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">架构受技术、项目、商业、从业者专业性四大语境影响，建成后又反过来影响这四大语境，形成双向循环机制。</span></p>
+  <blockquote>教师批语避坑：只写“诉求→设计→反馈循环”会丢掉 60% 分数！必须明确写出四大环境因素：technology, project, business, professional。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L04">
+  <h4>5. quality attribute（质量属性） <span class="tag-must">作业4</span> <a href="L04.html" class="tag-info" style="text-decoration:none;">L04 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">measurable or testable property (50%) · indicate how well satisfies stakeholders (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A quality attribute is a measurable or testable property of a system that is used to indicate how well the system satisfies the needs of its stakeholders.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">质量属性是系统可测量或可测试的特性，用于指示系统满足利益相关者需求的程度。</span></p>
+  <blockquote>教师批语避坑：必须强调“可测量或可测试（measurable or testable）”，不能只说“系统好坏的指标”。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L04">
+  <h4>6. Tactic（架构战术） <span class="tag-must">作业4</span> <a href="L04.html" class="tag-info" style="text-decoration:none;">L04 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">a design decision (50%) · influences quality attribute response (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A tactic is a design decision that influences the achievement of a quality attribute response.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">战术是一种设计决策，用于影响特定质量属性响应的达成。</span></p>
+  <blockquote>教师批语避坑：Tactic 是单一的原子级设计决策，不要与包含多种战术组合的 Architectural Pattern 混淆。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L05">
+  <h4>7. Availability（可用性） <span class="tag-must">作业5</span> <a href="L05.html" class="tag-info" style="text-decoration:none;">L05 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">掩盖或修复故障 (50%) · 累计中断时长受限 / MTBF/(MTBF+MTTR) (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Availability refers to the property of software that it is there and ready to carry out its task when you need it to be, by masking or repairing faults so cumulative outage time is limited.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">系统在需要时能够正常提供服务的能力，通过及时检测、掩盖或修复故障使累计不可用时间受限，公式为 Availability = MTBF / (MTBF + MTTR)。</span></p>
+  <blockquote>教师批语避坑：注意区分 Availability（看故障率+恢复速度）与 Reliability（仅看无故障连续运行时间）。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L05">
+  <h4>8. Omission（遗漏故障） <span class="tag-must">作业5</span> <a href="L05.html" class="tag-info" style="text-decoration:none;">L05 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">组件无法对输入做出响应 (100%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>An omission failure occurs when a component fails to respond to an input.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">当组件无法对输入做出响应时发生的故障（与返回错误结果的 Commission / Incorrect response 相对）。</span></p>
+  <blockquote>教师批语避坑：Omission 是“完全不响应”，Crash 是“反复遗漏直到彻底停止”。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L06">
+  <h4>9. Deployability（可部署性） <span class="tag-must">作业6</span> <a href="L06.html" class="tag-info" style="text-decoration:none;">L06 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">within a predictable and acceptable amount of time and effort (100%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Deployability refers to a property of software that it may be deployed within a predictable and acceptable amount of time and effort.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">软件能够在可预测、可接受的时间和工作量投入内完成部署的属性。</span></p>
+  <blockquote>教师批语避坑：缺少“within a predictable and acceptable amount of time and effort”限定词必扣分！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L06">
+  <h4>10. Continuous deployment（持续部署） <span class="tag-must">作业6</span> <a href="L06.html" class="tag-info" style="text-decoration:none;">L06 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">从编码开始到真实用户使用结束 (50%) · 过程完全自动化 (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Continuous deployment is a completely automated process that starts from code commit and ends with real users using the software in production.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">从代码提交开始、到真实用户在生产环境使用结束的全自动化部署过程（区别于需人工审批上线的持续交付 Continuous Delivery）。</span></p>
+  <blockquote>教师批语避坑：不要把持续交付（需人工点击发布）和持续部署（全自动直达生产）混为一谈。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L07">
+  <h4>11. Energy efficiency（能效） <span class="tag-must">作业7</span> <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">完成规定计算任务 (50%) · 尽量降低能源消耗/功耗 (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Energy efficiency measures a system’s ability to minimize energy consumption while accomplishing its required computational tasks.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">衡量系统在完成规定计算任务的同时尽量降低能源消耗或功耗的能力（指标：电池寿命、能耗/事务、PUE）。</span></p>
+  <blockquote>教师批语避坑：能效不是“省电到不干活”，前提是“完成规定计算任务”。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L07">
+  <h4>12. Integrability（可集成性） <span class="tag-must">作业7</span> <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">独立开发的组件 (40%) · 组合成协同工作系统的难易度 (60%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Integrability measures how easy it is to combine independently developed components into a working, coordinated system: Integrability = f(dependency size, dependency distance).</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">衡量将独立开发的组件或子系统组合成一个协同工作系统的难易程度与成本风险，核心公式为 f(dependency size, dependency distance)。</span></p>
+  <blockquote>教师批语避坑：简答或名词解释中顺手写出 f(dependency size, dependency distance) 可稳拿高分。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L07">
+  <h4>13. Dependency size（依赖规模） <span class="tag-must">作业7</span> <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">交互的数据量与接口复杂度 (100%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Dependency size refers to the amount of data and complexity of interfaces exchanged between two integrated components.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">两个集成组件之间交互的数据量大小与接口复杂度。依赖规模越大，集成风险越高。</span></p>
+  <blockquote>教师批语避坑：注意与 Dependency distance（物理/组织/时间距离）区分。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L07">
+  <h4>14. Dependency distance（依赖距离） <span class="tag-must">作业7</span> <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">跨团队/跨组织/跨进程/跨网络的物理与语义距离 (100%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Dependency distance covers syntactic, data semantic, behavioral semantic, temporal, and resource distances across teams or networks.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">组件间跨越团队、组织或网络的五种距离（语法、数据语义、行为语义、时间、资源距离）。</span></p>
+  <blockquote>教师批语避坑：单位不一致（如英制 vs 公制）属于 Data semantic distance。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L08">
+  <h4>15. Modifiability（可修改性） <span class="tag-must">作业8</span> <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">关于变更 change (40%) · 核心是变更的成本 cost 与风险 risk (60%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Modifiability is about change, and it centers on the cost and risk of making changes to a software system.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">可修改性关注系统变更，核心在于评估并控制实施变更的成本（Cost）与风险（Risk）。</span></p>
+  <blockquote>教师批语避坑：必须回答 5 个关键问题：What can change / Likelihood / When & Who / Cost / How。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L08">
+  <h4>16. Throughput（吞吐量） <span class="tag-must">作业8</span> <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">单位时间内 (50%) · 处理的事务或请求数量 (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Throughput is the number of transactions or requests that a system can process per unit of time (e.g., TPS, QPS).</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">单位时间内系统能够处理的事务或请求数量（如 TPS、QPS、Mbps）。</span></p>
+  <blockquote>教师批语避坑：与 Latency（单次请求延迟时间）区分开。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L09">
+  <h4>17. Usability（易用性） <span class="tag-must">作业9</span> <a href="L09.html" class="tag-info" style="text-decoration:none;">L09 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">用户完成目标任务的容易程度 (60%) · 系统提供的支持类型 (40%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Usability is concerned with how easy it is for the user to accomplish a desired task (60%) and the kind of user support the system provides (40%).</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">衡量用户完成目标任务的容易程度以及系统为用户提供的支持类型，是提升系统质量最便宜的方法。</span></p>
+  <blockquote>教师批语避坑：两个权重维度（容易程度 60% + 系统支持 40%）缺一不可。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L09">
+  <h4>18. Elasticity（弹性） <span class="tag-must">作业9</span> <a href="L09.html" class="tag-info" style="text-decoration:none;">L09 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">根据工作负载变化 (40%) · 自动增加或减少资源 (60%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Elasticity is the ability of a system to automatically increase or decrease computing/storage resources in response to workload changes.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">系统根据实际工作负载的变化，自动地增加或减少计算与存储资源的能力。</span></p>
+  <blockquote>教师批语避坑：必须强调“自动（automatically）”和“双向（增加或减少）”，区别于单纯的 Scalability。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L11">
+  <h4>19. Hypervisor（虚拟机监控器） <span class="tag-must">作业11</span> <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">虚拟机的操作系统 (100%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A hypervisor is the operating system of virtual machines (VMs), responsible for hardware multiplexing and isolation.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">Hypervisor 是虚拟机的操作系统，负责在物理硬件与多个虚拟机之间进行资源调度与强隔离。</span></p>
+  <blockquote>教师批语避坑：直接答出“Hypervisor 是虚拟机的操作系统”即可拿满核心分，Type 1/Type 2 属拓展。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L11">
+  <h4>20. cloud region（云区域） <span class="tag-must">作业11</span> <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">既是逻辑也是物理概念 (30%) · 组织化的数据中心 (30%) · 物理上靠近用户 (40%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A cloud region is both a logical and physical organized data center. It can help you be sure that the service is physically close to its users.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">云区域既是逻辑概念也是物理概念，它是组织化的数据中心，帮助确保服务在物理上靠近用户以降低访问延迟。</span></p>
+  <blockquote>教师批语避坑：定义句必须落在“组织化的数据中心（organized data center）”上，可用区（AZ）放最后当拓展。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L12">
+  <h4>21. architectural pattern（架构模式） <span class="tag-must">作业12</span> <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">实践中反复出现的设计决策 (40%) · 可复用的已知性质 (30%) · 描述一类架构 (30%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>An architectural pattern is a package of design decisions that is found repeatedly in practice, has known properties that permit reuse, and describes a class of architectures.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">实践中反复出现的设计决策集合，具有可复用的已知性质，并用于描述一类架构。</span></p>
+  <blockquote>教师批语避坑：4 个组成部分为 Name、Context、Problem、Solution（不含 Application 和 Merits）。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L12">
+  <h4>22. Layer bridge（层桥） <span class="tag-must">作业12</span> <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">高层软件使用非紧邻低层提供的服务 (100%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A layer bridge occurs in a layered architecture when a higher layer uses services provided by a non-adjacent lower layer.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">在分层架构中，高层软件直接使用非紧邻低层提供的服务（跨越中间层），称为层桥。</span></p>
+  <blockquote>教师批语避坑：层桥过多会破坏分层隔离，降低可移植性与可修改性。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L12">
+  <h4>23. Peer（对等体） <span class="tag-must">作业12</span> <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">所有交互组件平等 (40%) · 既是客户又是服务器 (30%) · 提供/使用类似服务且同协议 (30%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Peers are equal interacting components that act as both clients and servers, providing and consuming similar services using the same protocol.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">所有交互组件地位平等，每个节点既是客户又是服务器，提供和使用类似服务并采用相同协议。</span></p>
+  <blockquote>教师批语避坑：三个得分点（平等、双重角色、同协议）缺一不可。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L12">
+  <h4>24. Reduce function（归约函数） <span class="tag-must">作业12</span> <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">执行特定程序分析功能并给出结果 (50%) · 输出集远小于输入集 (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A reduce function executes a specific program analysis function and produces results whose output set is much smaller than its input set.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">执行特定程序分析功能并给出结果的函数，因其输出集远小于输入集而得名 reduce。</span></p>
+  <blockquote>教师批语避坑：必须点出“输出集远小于输入集”这一得名原因。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L13">
+  <h4>25. design pattern（设计模式） <span class="tag-must">作业13</span> <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">局部设计经验总结 (40%) · 核心思想是软件复用 (30%) · 4 要素 (30%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A design pattern is a proven solution to a recurring design problem in local software design, centered on software reuse (Name, Problem, Solution, Consequences).</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">软件设计经验的总结，是对反复出现的局部设计问题的成功解法，核心思想是软件复用，包含名称、问题、解决方案、效果 4 要素。</span></p>
+  <blockquote>教师批语避坑：强调“局部设计（local design）”，与管总体结构的架构模式区分。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L13">
+  <h4>26. Creative design pattern（创建型设计模式） <span class="tag-must">作业13</span> <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">解决对象创建机制 (40%) · 创建与使用分离 (30%) · 封装具体类/隐藏细节 (30%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Creational design patterns abstract the instantiation process, separating object creation from use and hiding concrete classes.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">解决对象创建机制的设计模式，目的是提高创建灵活性，方法是把创建与使用分离，封装具体类并隐藏创建细节（如工厂、单例）。</span></p>
+  <blockquote>教师批语避坑：核心关键词：创建与使用分离。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L13">
+  <h4>27. Structural design pattern（结构型设计模式） <span class="tag-must">作业13</span> <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">组合类和对象形成更大结构 (50%) · 关注类之间的连接方式 (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Structural design patterns compose classes and objects into larger structures, focusing on how classes are connected.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">将不同的类和对象组合在一起形成更大或更复杂结构的设计模式，主要关注类之间的连接方式（如组合、适配器、外观）。</span></p>
+  <blockquote>教师批语避坑：结构型包括 Composite、Adaptor、Facade，不包含 Factory 和 Visitor。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L13">
+  <h4>28. Behavioral design pattern（行为型设计模式） <span class="tag-must">作业13</span> <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">对象间责任分配与交互 (50%) · 将复杂控制流转化为对象间关系 (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>Behavioral design patterns portray complex control flows that are difficult to track at runtime and transfer them to relationships among objects.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">关心对象之间的责任分配与交互，把运行时难以跟踪的复杂控制流转化为对象之间的关系（如命令、迭代器、访问者）。</span></p>
+  <blockquote>教师批语避坑：小测 5 单选原题：核心是“Transfer complex control flows to relationship among objects”。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L15">
+  <h4>29. Sensitivity point vs Tradeoff point（敏感点与权衡点） <span class="tag-must">自测15</span> <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">敏感点影响单一 QA (50%) · 权衡点影响超过一个 QA (50%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>A sensitivity point is a property of components critical for achieving a particular QA; a tradeoff point has a marked effect on MORE THAN ONE QA.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">敏感点是对某一个质量属性有显著影响的架构决策；权衡点是对超过一个质量属性有显著影响的架构决策。</span></p>
+  <blockquote>教师批语避坑：15 讲自测原题：看到“MORE THAN ONE”必选 Tradeoff point。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t1" data-lec="L15">
+  <h4>30. VFC（Value for Cost in CBAM） <span class="tag-must">自测15</span> <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">VFC = benefit / cost (100%)</span></p>
+  <p><span class="kp">英文原句：</span><span class="exp"><em>In CBAM, Value for Cost (VFC) of an architectural strategy is calculated as benefit / cost.</em></span></p>
+  <p><span class="kp">中文标准答案：</span><span class="exp">CBAM 经济模型中衡量架构策略性价比的指标，计算公式为 VFC = benefit / cost。</span></p>
+  <blockquote>教师批语避坑：不要写成 cost / benefit！</blockquote>
+</div>
     </section>
 
     <section id="t2" class="tab-panel">
-      <h2>② 13 次作业简答 / 战术展开 / 场景 / 画图标准答案全集</h2>
-      <div class="essay-card"><h4>【作业 8】可修改性三层战术与“下载 50M 软件”场景制品</h4><p>可修改性三层：Reduce size of a module、Increase cohesion、Reduce coupling（含 Abstract common services）、Defer binding。场景制品（Artifact）填“存储的软件”，绝不填“手机应用商店系统”。</p><blockquote>教师批语避坑：场景题的 Artifact 填被处理对象，不要填整个系统名！</blockquote></div>
-      <div class="essay-card"><h4>【作业 9】Usability 与 Performance 权衡</h4><p>两者往往相互排斥：飞行控制/实时系统优先 Performance；通用消费级 App 优先 Usability。</p></div>
-      <div class="essay-card"><h4>【作业 10】ATC（ISSS）高可用与“无可用性”简化</h4><p>99.999%（&lt;5 分钟/年）；双硬件+PAS/SAS/OU+心跳+状态重同步。若不支持可用性：无大量冗余战术、无 PAS/SAS 区分、无大量并行网络。</p></div>
-      <div class="essay-card"><h4>【作业 11】容器 CRE 机制与 VM vs 容器 4 点差异</h4><p>容器打包为可执行镜像，CRE 充当虚拟化 OS，同主机容器通过 CRE 共享同一 OS 内核（必画分层图）。4 点差异：可运行系统、服务启停方式、生命周期、端口限制。</p></div>
-      <div class="essay-card"><h4>【作业 12】Broker 为何既支持又阻碍可用性与性能？</h4><p>核心总纲：从不同角度观察同一问题。中间人角度：单点故障+性能瓶颈；服务器角度：多机冗余提高可用性+并发处理提高性能。</p></div>
-      <div class="essay-card"><h4>【作业 12】MapReduce 原理</h4><p>解决超大数据集分布式并行排序与分析；由基础设施（分配实例）、map（过滤排序并行）、reduce（分析归并输出）三部分构成。</p></div>
-      <div class="essay-card"><h4>【作业 13】简单工厂 vs 工厂 vs 抽象工厂 &amp; 组合模式</h4><p>简单工厂静态方法不满足 OCP；工厂模式多态满足 OCP；抽象工厂加产品族易、加产品等级难。组合模式 4 角色：Component、Leaf、Composite、Client；安全式 vs 透明式。</p></div>
+      <h2>② 13 次作业简答 / 战术 / 6 要素场景 / 画图标准答案全集（38 条）</h2>
+      
+<div class="essay-card" data-tab="t2" data-lec="L01">
+  <h4>1. 【作业1】软件设计与体系结构小论文核心要点 <a href="L01.html" class="tag-info" style="text-decoration:none;">L01 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">权威定义引用 (30%) · 质量属性案例 (30%) · 权衡/演化/AI 结合 (40%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">1) 引用 Bass 等人与 IEEE 1471 对软件架构的定义；2) 结合波音 737 Max 或算法/天气服务演进说明架构对质量属性（安全、可修改性）的决定性影响；3) 阐述架构设计的权衡本质、随业务演化的特性以及 AI 辅助架构设计的前景。</span></p>
+  <blockquote>教师批语避坑：要求字数超过 500 字，观点明确、有实例支撑。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L02">
+  <h4>2. 【作业2】架构设计应遵循哪些建议（Process & Product 13 条） <a href="L02.html" class="tag-info" style="text-decoration:none;">L02 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">Process 过程建议 5 条 (50%) · Product 产品建议 8 条 (50%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">过程建议（5 条）：单一架构师或小领导团队；明确并排序质量属性需求；各方懂的标记法记录；评估交付 QA 能力；支持增量骨架系统。产品建议（8 条）：信息隐藏与关注点分离；用成熟模式与战术；不依赖特定商业产品版本；分离数据生产者与消费者；模块与组件不要求一一对应；进程到处理器分配可运行时更改；组件交互少而统一；明确资源争用解决方案。</span></p>
+  <blockquote>教师批语避坑：表述先给结论再分点，按 Process（5 条）与 Product（8 条）两大块作答。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L02">
+  <h4>3. 【作业2】为什么用图来表示架构？ <a href="L02.html" class="tag-info" style="text-decoration:none;">L02 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">简洁抽象不含细节 (40%) · 便于不同人员理解沟通 (40%) · 仍需配合文字说明 (20%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">图形简洁、抽象（不包含过多代码细节），便于不同背景的人群（管理者、客户、开发）理解与沟通；但架构虽以图表达，仍需配合文字说明以便准确理解。</span></p>
+  <blockquote>教师批语避坑：用图说明时不必堆砌细节，图示应当简化、便于沟通！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L03">
+  <h4>4. 【作业3】相同需求下不同设计师结果是否相同？ <a href="L03.html" class="tag-info" style="text-decoration:none;">L03 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">通常不同 (30%) · 设计师背景与环境差异 (70%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">通常不同（30%）。因为不同设计师所处的专业环境不同（70%）：过往经验、熟悉的架构模式、对质量属性优先级的判断以及捕捉到的干系人隐性诉求均存在差异。</span></p>
+  <blockquote>教师批语避坑：必须先明确给出“通常不同”的结论，再展开环境与经验差异。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L03">
+  <h4>5. 【作业3】列举并简介前沿 IT 技术 <a href="L03.html" class="tag-info" style="text-decoration:none;">L03 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">按课件清单列举至少 3 项并简介 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">课件列举：Web 技术、面向对象（OO）、移动感知（Mobile）、云计算（Cloud）、物联网（IoT）、AI / AR / VR / MR、量子计算（Quantum Computing）。</span></p>
+  <blockquote>教师批语避坑：列举时不要漏掉课件明确点名的 AI、AR、VR、MR 这类技术。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L03">
+  <h4>6. 【作业3】AI 如何辅助架构设计？ <a href="L03.html" class="tag-info" style="text-decoration:none;">L03 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">完善需求 (30%) · 搜寻模式与战术 (40%) · 模拟推演识别风险与生成文档 (30%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">AI 可以帮助架构师完善与梳理需求，搜寻解决特定问题的架构模式和战术，进行架构模拟推演以提前识别风险，并辅助生成架构文档与同步变更。</span></p>
+  <blockquote>教师批语避坑：开放性简答，紧扣“搜寻模式与战术”这一核心得分点。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L04">
+  <h4>7. 【作业4】功能与质量的关系 <a href="L04.html" class="tag-info" style="text-decoration:none;">L04 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">各自定义 (60%) · 质量超越功能的关系 + 自然关联实例 (40%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">1) 功能是系统做什么，质量是可测量的满足程度；2) 功能是质量的基础，但质量超越功能（系统极少因缺功能被替换，常因质量问题被替换）；3) 实例：用户名/口令登录功能支撑 Security 安全性。</span></p>
+  <blockquote>教师批语避坑：必须写完整三段：各自定义 + 相互关系（质量超越功能）+ 具体实例。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L04">
+  <h4>8. 【作业4】质量属性场景的 6 个组成部分 <a href="L04.html" class="tag-info" style="text-decoration:none;">L04 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">6 要素齐全并逐一解释 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">1) Source（刺激源）；2) Stimulus（刺激）；3) Artifact（制品，被处理的对象）；4) Environment（环境）；5) Response（响应）；6) Response Measure（响应度量）。</span></p>
+  <blockquote>教师批语避坑：Artifact 填被修改或处理的对象，不要填整个系统。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L04">
+  <h4>9. 【作业4】战术包含哪些类别（按设计决策维度）？ <a href="L04.html" class="tag-info" style="text-decoration:none;">L04 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">7 类设计决策全部答出 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">按设计决策维度分为 7 类：责任分配（Allocation of Responsibilities）、协调模型（Coordination Model）、数据模型（Data Model）、资源管理（Management of Resources）、架构元素之间的映射（Mapping among Elements）、绑定时间决策（Binding Time Decisions）、技术选择（Choice of Technology）。</span></p>
+  <blockquote>教师批语避坑：看清题目问的是“设计决策维度（7 类）”还是“质量属性维度（性能/可用性等）”，答错体系直接丢分！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L05">
+  <h4>10. 【作业5】可用性战术如何分类？ <a href="L05.html" class="tag-info" style="text-decoration:none;">L05 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">标准命名：故障探测、故障恢复、故障预防 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">可用性战术分为三类：1) 故障探测（Detect Faults）；2) 故障恢复（Recover from Faults）；3) 故障预防（Prevent Faults）。</span></p>
+  <blockquote>教师批语避坑：必须使用标准命名（故障探测/恢复/预防），不要自创名称。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L05">
+  <h4>11. 【作业5】有哪些错误探测（Detect Faults）战术？ <a href="L05.html" class="tag-info" style="text-decoration:none;">L05 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">9 种战术全背，其中 Voting 占 20%，其余各占 10%</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">共 9 种：Ping/Echo、Monitor、Heartbeat、Time stamp、Sanity checking、Condition monitor、Voting（占 20%）、Exception detection、Self-test。</span></p>
+  <blockquote>教师批语避坑：最容易漏掉 Monitor、Sanity Checking、Condition Monitor 和 Voting！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L05">
+  <h4>12. 【作业5】编写心跳（Heartbeat）策略伪代码 <a href="L05.html" class="tag-info" style="text-decoration:none;">L05 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">计算 Interval = now - last heartbeat time (50%) · 与阈值比较判超时 (50%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">bool Detect_Heartbeat() { Interval = Get duration between now and last heartbeat time; if (Interval > Timeout_Threshold) { return time out; } else { return normal; } }</span></p>
+  <blockquote>教师批语避坑：必须体现“计算两次心跳时间间隔 Interval = now - last”再与阈值比较，不能用固定 sleep 代替！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L05">
+  <h4>13. 【作业5】可用性场景（Word 崩溃重启） <a href="L05.html" class="tag-info" style="text-decoration:none;">L05 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">刺激源=用户 (20%) · 其余 5 要素 (80%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">刺激源：用户；刺激：绘图时程序崩溃；制品：Word 程序；环境：正常操作环境；响应：收集错误原因、重启程序；响应度量：1 分钟内重启完成。</span></p>
+  <blockquote>教师批语避坑：刺激源必须填“用户（谁触发了事件）”，不能写成“Word 程序内部缺陷”！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L06">
+  <h4>14. 【作业6】部署流水线包含哪些环境？ <a href="L06.html" class="tag-info" style="text-decoration:none;">L06 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">4 个环境顺序完整，第 3 个必须是 Staging (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">Development environment（开发） → Integration environment（集成） → Staging environment（预发布） → Production environment（生产）。</span></p>
+  <blockquote>教师批语避坑：第三个环境必须写 Staging（预发布），写成 Test 直接扣分！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L06">
+  <h4>15. 【作业6】支持可部署性的战术（2 大类 6 个） <a href="L06.html" class="tag-info" style="text-decoration:none;">L06 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">两类框架 (40%) · 6 个具体战术 (60%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">1) 管理部署流水线（Manage Deployment Pipeline）：Scale Rollouts、Script deployment commands、Rollback；2) 管理已部署系统（Manage Deployed System）：Manage service interactions、Package dependencies、Toggle features。</span></p>
+  <blockquote>教师批语避坑：只有两类、六个具体战术，严禁自创第三类！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L06">
+  <h4>16. 【作业6】A/B 测试的目的与做法 <a href="L06.html" class="tag-info" style="text-decoration:none;">L06 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">市场营销测试目的 (50%) · 小部分真实用户对比做法 (50%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">目的：A/B 测试是一种市场营销测试，由营销人员对真实用户做实验，确定多个方案中哪一个带来最好的业务结果。做法：让一小部分但有意义数量的用户接受与其余用户不同的处理，再比较业务结果。</span></p>
+  <blockquote>教师批语避坑：必须点明“市场营销测试（营销人员对真实用户做实验）”，不要写成通用的技术灰度发布！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L07">
+  <h4>17. 【作业7】为什么能效（Energy Efficiency）变得重要？ <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">移动电池限制 (33%) · 数据中心电费与散热 (33%) · AI/计算规模剧增 (34%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">计算主体与规模剧变：1) 移动终端与物联网受限于电池续航；2) 超大规模数据中心（如 AWS、海底数据中心）电费与散热成本高昂；3) AI 等高算力任务能耗巨大。</span></p>
+  <blockquote>教师批语避坑：结合移动终端与数据中心两方面作答。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L07">
+  <h4>18. 【作业7】支持能效的战术分类（严防写错第三类） <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">Monitor resources (33%) · Resource allocation (33%) · Resource adaptation (34%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">三大类 6 战术：1) Monitor resources（Metering, Static/Dynamic classification）；2) Resource allocation（Reduce usage, Discovery）；3) Resource adaptation（Schedule resources / DVFS）。</span></p>
+  <blockquote>教师批语避坑：第三类是 Resource adaptation（资源适配），写成“减少资源 / Reduce resources”零分！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L07">
+  <h4>19. 【作业7】可集成性的 5 种依赖距离（Distance） <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">5 种距离完整列出并简述 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">1) Syntactic（语法距离）；2) Data semantic（数据语义距离，如单位不同）；3) Behavioral semantic（行为语义距离）；4) Temporal（时间距离）；5) Resource（资源距离）。</span></p>
+  <blockquote>教师批语避坑：单位不一致属于 Data semantic distance。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L08">
+  <h4>20. 【作业8】可修改性三层战术展开 <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">大类→子战术分层作答 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">1) Increase Cohesion（Split module, Increase semantic coherence）；2) Reduce Coupling（Encapsulate, Use intermediary, Restrict dependencies, Refactor, Abstract Common Services）；3) Defer Binding（Runtime registration, Config files, Polymorphism 等）。</span></p>
+  <blockquote>教师批语避坑：Abstract common services 属于 Reduce coupling，不要误归到 Increase cohesion！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L08">
+  <h4>21. 【作业8】可修改性场景：手机更改背景图片 <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">6 要素完整且制品准确 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">刺激源：最终用户；刺激：请求更换背景图片；制品：手机界面配置/主题文件；环境：运行时；响应：切换为新背景；响应度量：2 秒内完成。</span></p>
+  <blockquote>教师批语避坑：制品填“手机界面配置”，不要填“整个手机系统”。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L08">
+  <h4>22. 【作业8】性能两类 12 子战术分类 <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">Control Resource Demand 6 项 (50%) · Manage Resources 6 项 (50%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">控需求（6）：Manage sampling rate、Limit event response、Prioritize events、Reduce overhead、Bound execution times、Increase resource efficiency。管资源（6）：Increase resources、Introduce concurrency、Multiple copies of computations、Multiple copies of data、Bound queue sizes、Schedule resources。</span></p>
+  <blockquote>教师批语避坑：Increase resources 属于 Manage Resources，不要选进控需求！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L08">
+  <h4>23. 【作业8】性能场景：应用商店下载 50M 软件（制品避坑！） <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">制品=存储的软件 (40%) · 其余 5 要素 (60%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">刺激源：外部用户；刺激：下载软件随机事件；制品：存储的软件（应用安装包数据）；环境：正常状态；响应：完成下载；响应度量：1 分钟内下载 50M 数据。</span></p>
+  <blockquote>教师批语避坑：制品必须填“存储的软件”，绝不能写“手机应用商店系统”！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L09">
+  <h4>24. 【作业9】Usability 与 Performance 权衡实例 <a href="L09.html" class="tag-info" style="text-decoration:none;">L09 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">解释相互排斥原因 (40%) · 飞行控制 vs 通用 App 实例 (60%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">提升易用性需丰富交互与后台模型，增加 CPU 与延迟开销。因此：航空飞行控制系统优先保 Performance（实时安全）；通用消费级 App 在可接受延迟内优先保 Usability。</span></p>
+  <blockquote>教师批语避坑：必须给出具体场景对比（飞行控制 vs 通用 App）。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L09">
+  <h4>25. 【作业9】智能型（系统主动）Usability 战术 <a href="L09.html" class="tag-info" style="text-decoration:none;">L09 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">Maintain Task / User / System Model 三模型 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">Support System Initiative 包含三大模型：Maintain Task Model（任务模型）、Maintain User Model（用户模型）、Maintain System Model（系统模型）。</span></p>
+  <blockquote>教师批语避坑：与用户主动（Cancel/Undo/Pause-Resume/Aggregate）区分。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L09">
+  <h4>26. 【作业9】易用性 6 要素场景 <a href="L09.html" class="tag-info" style="text-decoration:none;">L09 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">6 要素完整 (100%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">刺激源：最终用户；刺激：请求取消正在进行的长任务；制品：系统界面与任务控制器；环境：运行时；响应：中止任务并释放资源；响应度量：1 秒内响应取消。</span></p>
+  <blockquote>教师批语避坑：响应度量需量化时间。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L10">
+  <h4>27. 【作业10】ATC（ISSS）高可用冗余架构 SVG 示意图与 PAS/SAS 接管 <a href="L10.html" class="tag-info" style="text-decoration:none;">L10 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">双硬件+PAS/SAS/OU (50%) · 接管 4 步曲 (50%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">物理视图：双处理器+双 LAN+EDARC。进程视图：1 个 PAS + 若干 SAS 组成 OU。接管 4 步：1) SAS 晋升为新 PAS；2) 与客户端重建连接；3) 启动新 SAS 替代；4) 新 SAS 向新 PAS 宣告就绪。<div style="margin:8px 0;padding:8px;background:#fffdf7;border:1px solid #d6c8a8;border-radius:6px;"><svg viewBox="0 0 560 110" width="100%" style="max-width:560px;display:block;margin:0 auto;font-family:sans-serif;font-size:12px;"><rect x="10" y="10" width="150" height="40" rx="5" fill="#fef3c7" stroke="#b45309"/><text x="85" y="34" text-anchor="middle" font-weight="bold">Clients (210 Consoles)</text><rect x="210" y="10" width="150" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><text x="285" y="34" text-anchor="middle" font-weight="bold">PAS (Primary)</text><rect x="400" y="10" width="150" height="40" rx="5" fill="#dcfce7" stroke="#15803d"/><text x="475" y="34" text-anchor="middle" font-weight="bold">SAS (Standby)</text><line x1="160" y1="30" x2="210" y2="30" stroke="#333" stroke-width="1.5"/><line x1="360" y1="30" x2="400" y2="30" stroke="#333" stroke-width="1.5" stroke-dasharray="4"/><rect x="10" y="65" width="540" height="32" rx="5" fill="#f3f4f6" stroke="#4b5563"/><text x="280" y="85" text-anchor="middle">Dual-Processor + Dual-LAN + EDARC (99.999% Availability)</text></svg></div></span></p>
+  <blockquote>教师批语避坑：必须记住 OU = 1 PAS + 若干 SAS，两者运行相同源代码。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L10">
+  <h4>28. 【作业10】如果不支持可用性，ATC 架构会是什么样？ <a href="L10.html" class="tag-info" style="text-decoration:none;">L10 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">无冗余战术 (33%) · 无 PAS/SAS 区分 (34%) · 无大量并行网络 (33%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">系统将变得简单：① 不再存在大量冗余战术；② 进程视图不再有主地址空间（PAS）与从地址空间（SAS）的区分；③ 不再有大量并行网络，客户端与服务器直接单链连接。</span></p>
+  <blockquote>教师批语避坑：三条简化缺一不可。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L11">
+  <h4>29. 【作业11】What is the goal of virtualization?（虚拟化的目标） <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">隔离应用 (50%) · 共享资源 (50%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">1) 隔离应用（Isolate applications），让每个用户/应用感觉独占整台机器；2) 共享资源（Share resources），让多个应用同时安全共享底层物理硬件（CPU、Memory、Disk、Network）。</span></p>
+  <blockquote>教师批语避坑：四个得分点（隔离+独占感、共享+多应用并发）全覆盖。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L11">
+  <h4>30. 【作业11】Describe the container mechanism（容器机制 + 必画 SVG 图） <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">打包镜像缩短传输启动 (50%) · CRE 作为虚拟化 OS 共享内核含图 (50%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">容器打包为可执行镜像，缩短传输与启动时间；CRE 充当虚拟化操作系统，同主机所有容器通过 CRE 共享同一 OS 内核。<div style="margin:8px 0;padding:8px;background:#fffdf7;border:1px solid #d6c8a8;border-radius:6px;"><svg viewBox="0 0 560 130" width="100%" style="max-width:560px;display:block;margin:0 auto;font-family:sans-serif;font-size:11px;"><rect x="10" y="8" width="170" height="28" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="95" y="26" text-anchor="middle">Container 1</text><rect x="195" y="8" width="170" height="28" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="280" y="26" text-anchor="middle">Container 2</text><rect x="380" y="8" width="170" height="28" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="465" y="26" text-anchor="middle">Container 3</text><rect x="10" y="44" width="540" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="280" y="60" text-anchor="middle" font-weight="bold">Container Runtime Engine (CRE)</text><rect x="10" y="74" width="540" height="22" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="280" y="89" text-anchor="middle">Host OS Kernel</text><rect x="10" y="102" width="540" height="22" rx="4" fill="#f3f4f6" stroke="#4b5563"/><text x="280" y="117" text-anchor="middle">Hypervisor / Physical Host</text></svg></div></span></p>
+  <blockquote>教师批语避坑：只写文字不画图直接扣分！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L11">
+  <h4>31. 【作业11】VM 与容器的相同点与 4 点差异 <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">相同点 (20%) · 4 点差异（系统/启停/生命周期/端口）各 20%</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">相同点：都是虚拟化方法。不同点：1) 可运行系统（VM 可不同 OS，容器共享内核）；2) 服务启停（VM 需引导 OS，容器直接启进程）；3) 生命周期（VM 长，容器短）；4) 端口限制（VM 独立 IP，容器共享主机端口需映射）。</span></p>
+  <blockquote>教师批语避坑：4 条不同点按标准答案逐条列出。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L11">
+  <h4>32. 【作业11】Talk about the failure in cloud（云中的故障） <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">故障与超时/长尾对应 (40%) · 超时检测故障 (30%) · 长尾延迟定义 (30%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">云中节点众多故障常态；分布式系统通过超时（Timeout）检测故障（但无法定位位置）；部分请求因慢节点或重试导致耗时特别长，形成长尾延迟（Long-tail latency）。</span></p>
+  <blockquote>教师批语避坑：超时与长尾延迟两个核心词必写。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L12">
+  <h4>33. 【作业12】架构模式的构成与分类 <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">4 部分 (30%) · Solution 4 子项 (30%) · 3 类分类 (40%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">包含 4 部分：名称（Name）、上下文（Context）、问题（Problem）、解决方案（Solution，由元素、关系、拓扑结构、限制条件构成）。分为三类：模块类型（Module）、组件-连接器类型（C&C）、分配类型（Allocation）。</span></p>
+  <blockquote>教师批语避坑：作答注意收尾完整，不要截断。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L12">
+  <h4>34. 【作业12】Broker 为何既支持又阻碍可用性与性能？ <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">“不同角度观察”总纲 (20%) · 中间人角度 (40%) · 服务器角度 (40%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">这是从不同角度观察同一问题的结果。从中间人角度看，它是单点故障（阻碍可用性）且是性能瓶颈（阻碍性能）；从服务器角度看，多台服务器形成冗余（支持可用性）且并发处理提高整体性能（支持性能）。</span></p>
+  <blockquote>教师批语避坑：不写“从不同角度观察同一问题”直接扣分！</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L12">
+  <h4>35. 【作业12】MapReduce 解决什么问题、怎么解决？ <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">超大数据集并行排序分析 (20%) · 三部分 (20%) · 各自职责 (60%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">解决超大数据集的分布式并行排序与分析。由基础设施、map、reduce 三部分构成：基础设施负责分配实例；map 过滤排序并多实例并行；reduce 执行分析并输出结果。</span></p>
+  <blockquote>教师批语避坑：Map-Reduce 属于 Allocation pattern。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L13">
+  <h4>36. 【作业13】设计模式与构架模式的关系 <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">相同点 (40%) · 作用粒度不同 (60%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">两者都是可复用的软件设计经验；区别在于作用粒度不同：架构模式是高层设计，适用于软件总体结构；设计模式适用于软件局部实现。</span></p>
+  <blockquote>教师批语避坑：抓住“粒度”二字。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L13">
+  <h4>37. 【作业13】简单工厂、工厂、抽象工厂的差异 <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">简单工厂 (33%) · 工厂模式 (33%) · 抽象工厂 (34%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">简单工厂：单类静态 factory()，加产品改代码，不满足 OCP；工厂模式：创造者层次+多态，一创造者对一产品，满足 OCP；抽象工厂：一组创造者对应一组产品族，加产品族满足 OCP，加产品等级违背 OCP。</span></p>
+  <blockquote>教师批语避坑：抽象工厂加产品等级需改所有工厂类。</blockquote>
+</div>
+
+<div class="essay-card" data-tab="t2" data-lec="L13">
+  <h4>38. 【作业13】组合模式（Composite）的原理 <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">踩分权重：</span><span class="exp">树形整体部分 (30%) · 4 角色 (40%) · 安全式 vs 透明式 (30%)</span></p>
+  <p><span class="kp">标准答案要点：</span><span class="exp">将对象组合成树形结构，统一整体与部分接口。4 角色：Component、Leaf、Composite、Client。安全式只在 Composite 中定义 add/remove；透明式在 Component 中定义，接口一致但 Leaf 有风险。</span></p>
+  <blockquote>教师批语避坑：4 角色与两种实现方式缺一不可。</blockquote>
+</div>
     </section>
 
     <section id="t3" class="tab-panel">
-      <h2>③ 15 次课程思考题与课堂讨论高频论述骨架</h2>
-      <div class="essay-card"><h4>【L14 思考题】ADD 5 步与宽口径</h4><p>ASR 驱动、Breadth first 策略。5 步：选元素 → 识别 ASR → 生成并测试设计方案 → 记录剩余需求 → 重复（宽口径多选含 Test 与 Iterator）。</p></div>
-      <div class="essay-card"><h4>【L15 思考题】ATAM 效用树与四概念</h4><p>效用树：根=utility，中层=质量属性，叶子=场景，只关注 (H,H)(H,M)(M,H)。Sensitivity Point（影响单一属性）vs Tradeoff Point（影响超过一个属性）。</p></div>
-      <div class="essay-card"><h4>【L15 思考题】CBAM 经济模型</h4><p>ATAM 管技术权衡，CBAM 管经济性（成本/收益）。<code>VFC = benefit / cost</code>，URC 四特殊点：best=100, worst=0, current, desired。</p></div>
+      <h2>③ 15 次课程思考题 + 10 次课堂讨论全集（25 条）</h2>
+      
+<div class="essay-card" data-tab="t3" data-lec="L01">
+  <h4>1. 【第1讲思考题】结合波音 737 Max 与算法演进，谈谈软件架构为何重要 <a href="L01.html" class="tag-info" style="text-decoration:none;">L01 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">软件直接决定物理安全；良好架构通过接口抽象（Strategy）与 SOA 解耦变化点，降低后续修改成本。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L02">
+  <h4>2. 【第2讲思考题】为什么软件架构需要多种结构（Module/C&C/Allocation）？ <a href="L02.html" class="tag-info" style="text-decoration:none;">L02 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">单一结构无法完整表达静态代码、运行时交互与硬件/团队映射，类比人体需骨骼/血管/神经多图。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L03">
+  <h4>3. 【第3讲思考题】敏捷开发（Scrum/XP）是否需要软件架构？ <a href="L03.html" class="tag-info" style="text-decoration:none;">L03 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">需要！敏捷不做过度前期大设计，但需要“Just enough”的架构骨架支撑快速迭代。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L04">
+  <h4>4. 【第4讲思考题】为什么说 Functionality does not determine architecture？ <a href="L04.html" class="tag-info" style="text-decoration:none;">L04 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">相同功能在不同质量属性（如高并发 vs 单机）与零自由度约束下，会产生截然不同的架构。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L04">
+  <h4>5. 【第1次课堂讨论】如何用 6 要素场景精确描述一个质量属性需求？ <a href="L04.html" class="tag-info" style="text-decoration:none;">L04 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">必须包含 Source、Stimulus、Artifact（被处理对象）、Environment、Response、Response Measure（量化）。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L05">
+  <h4>6. 【第5讲思考题】Availability 与 Reliability 的区别是什么？ <a href="L05.html" class="tag-info" style="text-decoration:none;">L05 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">Reliability 仅关注无故障连续运行时间（MTBF）；Availability 同时关注故障后恢复速度（MTTR），即 MTBF/(MTBF+MTTR)。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L06">
+  <h4>7. 【第6讲思考题】Continuous Delivery 与 Continuous Deployment 的本质区别？ <a href="L06.html" class="tag-info" style="text-decoration:none;">L06 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">Delivery 到预发布后需人工审批上线；Deployment 全自动直达生产环境。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L06">
+  <h4>8. 【第2次课堂讨论】Rolling Upgrade 升级期间新旧版本并存会带来哪两大问题？ <a href="L06.html" class="tag-info" style="text-decoration:none;">L06 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">1) 数据库 Schema 前后兼容问题；2) 新旧实例跨版本通信协议兼容问题。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L07">
+  <h4>9. 【第7讲思考题】Sensor Fusion 模式如何在节能与精度间做权衡？ <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">用低功耗传感器（加速度计）辅助/替代高功耗传感器（GPS），大幅省电但精度略降。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L07">
+  <h4>10. 【第3次课堂讨论】举例说明 Integrability 中的 Data semantic distance <a href="L07.html" class="tag-info" style="text-decoration:none;">L07 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">如 NASA 火星探测器因英制与公制单位语义不一致导致集成失败。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L08">
+  <h4>11. 【第8讲思考题】如何用可变性成本公式 N*cost1 vs cost2+N*cost3 决策？ <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">代入预期变更次数 N，比较直接硬改与先重构通用架构的总成本，选较小者。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L08">
+  <h4>12. 【第4次课堂讨论】引入并发（Introduce concurrency）时如何防范 Race Condition？ <a href="L08.html" class="tag-info" style="text-decoration:none;">L08 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">使用互斥锁（Mutex）或无锁原子操作（Atomic），并注意限制队列长度与调度策略。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L09">
+  <h4>13. 【第9讲思考题】面对全新未知质量属性（X-ability）如何系统化设计？ <a href="L09.html" class="tag-info" style="text-decoration:none;">L09 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">三步法：Capture Scenarios → Model the New QA → Assemble Design Approaches。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L09">
+  <h4>14. 【第5次课堂讨论】ISO/IEC 25010 中 Security 的 5 个子特性是什么？ <a href="L09.html" class="tag-info" style="text-decoration:none;">L09 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">Confidentiality、Integrity、Nonrepudiation、Accountability、Authenticity。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L10">
+  <h4>15. 【第10讲思考题】ATC ISSS 如何通过 PAS/SAS 实现 99.999% 可用性？ <a href="L10.html" class="tag-info" style="text-decoration:none;">L10 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">1 个 PAS + 若干 SAS 组成 OU，靠心跳探测与状态重同步；PAS 故障后 SAS 晋升、重连客户端并拉起新 SAS。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L11">
+  <h4>16. 【第11讲思考题】Hypervisor 与 Emulator 的核心区别是什么？ <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">Hypervisor 要求 Guest 与 Host 指令集相同（接近原生性能）；Emulator 通过软件翻译不同指令集。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L11">
+  <h4>17. 【第6次课堂讨论】Cloud 中为什么需要 Graceful Draining（优雅排空）？ <a href="L11.html" class="tag-info" style="text-decoration:none;">L11 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">缩容下线前停止转发新请求，等待存量请求处理完毕再销毁，防止用户请求报错。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L12">
+  <h4>18. 【第12讲思考题】为什么 Pipe-and-Filter 不适合高频交互系统？ <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">数据需逐级流过多个 Filter 与 Pipe，端到端延迟高且缺乏随机状态交互能力。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L12">
+  <h4>19. 【第7次课堂讨论】Request/Reply 连接关系属于哪些架构模式？ <a href="L12.html" class="tag-info" style="text-decoration:none;">L12 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">属于 C/S 和 P2P（不含 Broker、Pipe-and-Filter、Map-Reduce）。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L13">
+  <h4>20. 【第13讲思考题】Command 模式中对象的创建顺序与开闭原则表现？ <a href="L13.html" class="tag-info" style="text-decoration:none;">L13 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">创建顺序：Client → Receiver → Command → Invoker；新增命令只需加类，满足开闭原则。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L14">
+  <h4>21. 【第14讲思考题】ADD 方法的驱动力、迭代策略与宽口径 5 步？ <a href="L14.html" class="tag-info" style="text-decoration:none;">L14 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">ASR 驱动、Breadth first 策略；宽口径 5 步含 Choose element、Identify ASRs、Generate & Test、Inventory、Iterator。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L14">
+  <h4>22. 【第9次课堂讨论】Garage Door Opener 车库门案例如何保证 0.1 秒急停？ <a href="L14.html" class="tag-info" style="text-decoration:none;">L14 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">采用 Virtual Machine 模式隔离硬件，Concurrency View 中为障碍传感器分配独立高优先级线程。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L15">
+  <h4>23. 【第15讲思考题】ATAM 效用树（Utility Tree）如何筛选高优先级场景？ <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">根=utility，中层=QA，叶子=场景；按(重要性, 难度)打 H/M/L，只关注 (H,H)、(H,M)、(M,H)。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L15">
+  <h4>24. 【第10次课堂讨论】ATAM 与 CBAM 的衔接关系与 VFC 计算？ <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">ATAM 解决技术权衡，CBAM 在此基础上引入经济性，用 URC 算期望效用并按 VFC = benefit / cost 选型。</span></p>
+</div>
+
+<div class="essay-card" data-tab="t3" data-lec="L15">
+  <h4>25. 【第15讲补充】Lightweight Architecture Evaluation (LAE) 适用场景？ <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">答题踩分骨架：</span><span class="exp">标准 ATAM 需 20–30 人天，LAE 压缩至半天到一天，适合小型项目或敏捷团队。</span></p>
+</div>
     </section>
   </main>
+
   <script>
-    (function(){
+    (function () {
       const tabs = document.querySelectorAll('[data-tab]');
       const panels = document.querySelectorAll('.tab-panel');
+      const sb = document.getElementById('search-box');
+      const lf = document.getElementById('lec-filter');
+      let activeTab = 't1';
+
+      function applyFilter() {
+        const kw = sb.value.trim().toLowerCase();
+        const lec = lf.value;
+        const counts = { t1: 0, t2: 0, t3: 0 };
+        document.querySelectorAll('.essay-card').forEach(c => {
+          const matchKw = !kw || c.textContent.toLowerCase().includes(kw);
+          const matchLec = lec === 'ALL' || c.dataset.lec === lec;
+          const show = matchKw && matchLec;
+          c.style.display = show ? '' : 'none';
+          if (show) counts[c.dataset.tab]++;
+        });
+        document.getElementById('btn-t1').textContent = '① 名词解释全集 (' + counts.t1 + ')';
+        document.getElementById('btn-t2').textContent = '② 简答/场景/画图全集 (' + counts.t2 + ')';
+        document.getElementById('btn-t3').textContent = '③ 思考题与课堂讨论 (' + counts.t3 + ')';
+      }
+
       tabs.forEach(b => b.addEventListener('click', () => {
+        activeTab = b.dataset.tab;
         tabs.forEach(x => x.className = 'btn');
         b.className = 'btn btn-primary';
-        panels.forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+        panels.forEach(p => p.classList.toggle('active', activeTab === 'ALL' || p.id === activeTab));
       }));
-      const sb = document.getElementById('search-box');
-      sb.addEventListener('input', () => {
-        const kw = sb.value.trim().toLowerCase();
-        document.querySelectorAll('.essay-card').forEach(c => {
-          c.style.display = !kw || c.textContent.toLowerCase().includes(kw) ? '' : 'none';
-        });
-      });
+
+      sb.addEventListener('input', applyFilter);
+      lf.addEventListener('change', applyFilter);
     })();
   </script>
 </body>

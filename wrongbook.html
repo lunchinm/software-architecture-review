@@ -3,121 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>动态错题本 · 软件设计与体系结构</title>
+  <title>交互式错题重做室 · 软件设计与体系结构</title>
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .wb-card{background:var(--card-bg);border:1px solid var(--divider);border-radius:8px;padding:12px 14px;margin-bottom:12px;}
+    .wb-ok{border-color:#15803d;background:#f0fdf4;}
+    .wb-err{border-color:#b91c1c;background:#fef2f2;}
+  </style>
 </head>
 <body>
   <header class="sa-topbar no-print">
-    <div class="sa-breadcrumb">
-      <a href="index.html">← 返回目录</a>
-      <span>/</span>
-      <strong>📌 动态错题本</strong>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-      <select id="filter-type" class="btn">
-        <option value="">全部题型</option>
-        <option value="single">单选</option>
-        <option value="multi">多选</option>
-        <option value="tf">判断</option>
-        <option value="short">主观自评</option>
-      </select>
-      <select id="filter-lec" class="btn">
-        <option value="">全部讲次</option>
-      </select>
-      <button id="btn-clear" class="btn btn-bad" type="button">🗑️ 清空错题本</button>
-    </div>
+    <div class="sa-breadcrumb"><a href="index.html">← 返回目录</a><span>/</span><strong>交互式错题重做室</strong></div>
+    <button id="btn-import-14" class="btn btn-primary" type="button">📥 一键导入 14 道历史真错题</button>
   </header>
-
   <main>
-    <div class="tldr" id="wb-summary">加载中...</div>
-    <div id="wb-list"></div>
+    <h1>交互式错题重做室</h1>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button id="mode-redo" class="btn btn-primary" type="button">✍️ 重做模式（隐藏答案）</button>
+      <button id="mode-study" class="btn" type="button">📖 背题模式（显示答案）</button>
+      <select id="f-lec" style="padding:6px 10px;border:1px solid var(--divider);border-radius:6px;background:#fffdf7;">
+        <option value="ALL">全部讲次</option>
+      </select>
+      <button id="btn-clear" class="btn" type="button">🗑️ 清空错题本</button>
+    </div>
+    <div id="wb-root"></div>
   </main>
-
   <script src="assets/quiz-hub.js"></script>
   <script>
+    const HIST_14 = [{"id":"h1","type":"single","lecture":"L05","badge":"历史错题","q":"Which following percentage is the fault tolerant degree availability?","zh":"以下哪个百分比是容错级（Fault Tolerant）可用性？","options":["99.9%","99.99%","99.999%","99.9999%"],"answer":"B","explanation":"99.99% 对应 Fault Tolerant（99.999% 对应 High Availability）。","refUrl":"L05.html","refLabel":"回看 L05"},{"id":"h2","type":"multi","lecture":"L04","badge":"历史错题","q":"Which quality attributes belong to running quality subdomain in McCall software quality model?","zh":"McCall 质量模型中属于运行质量子域（Product Operation）的是？","options":["Testability","Stability","Portability","Performance","Integrity"],"answer":["B","D","E"],"explanation":"Stability、Performance、Integrity 属于运行质量子域。","refUrl":"L04.html","refLabel":"回看 L04"},{"id":"h3","type":"single","lecture":"L06","badge":"历史错题","q":"Which of the following is most relevant to deployment delivery?","zh":"以下哪项与部署交付（Deployment Pipeline）最相关？","options":["Requirement","Code","Design","Test"],"answer":"D","explanation":"部署流水线的主工作是 Test（自动化测试与验证）。","refUrl":"L06.html","refLabel":"回看 L06"},{"id":"h4","type":"single","lecture":"L09","badge":"历史错题","q":"Which quality attributes is the cheapest way to improve a system quality?","zh":"提升系统质量最便宜的质量属性是？","options":["Availability","Usability","Performance","Modifiability"],"answer":"B","explanation":"最便宜 = Usability；最贵 = Availability。","refUrl":"L09.html","refLabel":"回看 L09"},{"id":"h5","type":"multi","lecture":"L02","badge":"历史错题","q":"Which structures of the following are dynamic structures?","zh":"以下哪些属于动态结构（C&C / Deployment）？","options":["Deployment structure","Uses structure","Concurrency structure","Service structure","Implementation structure"],"answer":["A","C","D"],"explanation":"Deployment、Concurrency、Service 属于动态/运行时相关结构；Uses 与 Implementation 属静态。","refUrl":"L02.html","refLabel":"回看 L02"},{"id":"h6","type":"single","lecture":"L08","badge":"历史错题","q":"Which quality attribute is the most expensive method that increases user satisfaction?","zh":"提升用户满意度最贵的质量属性是？","options":["Modifiability","Availability","Performance","Usability"],"answer":"B","explanation":"最贵 = Availability。","refUrl":"L08.html","refLabel":"回看 L08"},{"id":"h7","type":"multi","lecture":"L08","badge":"历史错题","q":"Which tactics belong to Control Resource Demand in Performance?","zh":"以下哪些属于性能中的“控制资源需求”？","options":["Manage sampling rate","Increase resources","Reduce overhead","Increase resources efficiency","Introduce concurrency"],"answer":["A","C","D"],"explanation":"采样率、减开销、提效率属控需求；加资源与并发属管资源。","refUrl":"L08.html","refLabel":"回看 L08"},{"id":"h8","type":"single","lecture":"L12","badge":"历史错题","q":"What pattern category is the map-reduce architecture pattern?","zh":"Map-Reduce 架构模式属于哪一类？","options":["Module pattern","Component and connector pattern","Allocation pattern","Create pattern"],"answer":"C","explanation":"Map-Reduce 属于 Allocation pattern（分配模式）。","refUrl":"L12.html","refLabel":"回看 L12"},{"id":"h9","type":"multi","lecture":"L12","badge":"历史错题","q":"Which parts does architectural pattern include?","zh":"架构模式包含哪些部分？","options":["Context","Problem","Name","Application","Merits"],"answer":["A","B","C"],"explanation":"4 要素为 Name、Context、Problem、Solution（不含 Application/Merits）。","refUrl":"L12.html","refLabel":"回看 L12"},{"id":"h10","type":"multi","lecture":"L12","badge":"历史错题","q":"What weaknesses does the broker pattern have?","zh":"Broker 模式有哪些弱点？","options":["Adds up-front complexity","A broker may be a target for security attacks","A broker may be difficult to test","Not be worth it for simple user interfaces","The broker can be a single point of failure"],"answer":["A","B","C","E"],"explanation":"Broker 4 弱点：前期复杂度、安全攻击目标、难测试、单点故障。","refUrl":"L12.html","refLabel":"回看 L12"},{"id":"h11","type":"multi","lecture":"L12","badge":"历史错题","q":"Which following architectural pattern have request/reply relation?","zh":"以下哪些架构模式具有 Request/Reply 关系？","options":["C/S architectural pattern","Pipe and filter architectural pattern","P2P architectural pattern","Broker architectural pattern","Map-Reduce architectural pattern"],"answer":["A","C"],"explanation":"C/S 和 P2P 具有 Request/Reply 关系。","refUrl":"L12.html","refLabel":"回看 L12"},{"id":"h12","type":"multi","lecture":"L13","badge":"历史错题","q":"Which following design patterns satisfy the open and close principle?","zh":"以下哪些设计模式满足开闭原则？","options":["Factory","Command","Adaptor","Iterator","Singleton"],"answer":["A","B","C","D"],"explanation":"Factory、Command、Adaptor、Iterator 均满足；排除 Singleton。","refUrl":"L13.html","refLabel":"回看 L13"},{"id":"h13","type":"multi","lecture":"L14","badge":"历史错题","q":"Which steps does ADD method include?","zh":"ADD 方法包含哪些步骤？","options":["Choose an element of the system to design","Identify the ASRs for the chosen element","Generate a design solution for the chosen element","Test the design solution","Iterator"],"answer":["A","B","C","D","E"],"explanation":"命题采用宽口径，5 项全选（含 Test 与 Iterator）。","refUrl":"L14.html","refLabel":"回看 L14"},{"id":"h14","type":"single","lecture":"L08","badge":"历史错题","q":"Which modifiability tactics category does \"abstract common services\" tactic belong to?","zh":"“抽象通用服务”战术属于可修改性的哪一类？","options":["Reduce size of a module","Increase cohesion","Reduce coupling","Defer binding"],"answer":"C","explanation":"Abstract common services 属于 Reduce coupling（降低耦合）。","refUrl":"L08.html","refLabel":"回看 L08"}];
     (function () {
-      const fType = document.getElementById('filter-type');
-      const fLec = document.getElementById('filter-lec');
-      const listEl = document.getElementById('wb-list');
-      const sumEl = document.getElementById('wb-summary');
+      const root = document.getElementById('wb-root');
+      const fLec = document.getElementById('f-lec');
+      let mode = 'redo';
 
-      function initLectures(items) {
-        const cur = fLec.value;
-        const lecs = [...new Set(items.map((x) => x.lecture).filter(Boolean))].sort();
-        fLec.innerHTML = '<option value="">全部讲次</option>';
-        lecs.forEach((l) => {
-          const o = document.createElement('option');
-          o.value = l; o.textContent = l;
-          fLec.appendChild(o);
-        });
-        if (lecs.includes(cur)) fLec.value = cur;
+      for (let i = 1; i <= 15; i++) {
+        const k = 'L' + String(i).padStart(2, '0');
+        const o = document.createElement('option');
+        o.value = k; o.textContent = k;
+        fLec.appendChild(o);
       }
 
       function render() {
-        const book = QuizHub.getWrongBook();
-        const all = Object.values(book).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        initLectures(all);
-
-        const filtered = all.filter((q) => {
-          if (fType.value && q.type !== fType.value) return false;
-          if (fLec.value && q.lecture !== fLec.value) return false;
-          return true;
-        });
-
-        sumEl.textContent = `错题本共 ${all.length} 题，当前筛选显示 ${filtered.length} 题。重做答对或自评掌握后可一键移出。`;
-        listEl.innerHTML = '';
-
-        if (!filtered.length) {
-          listEl.innerHTML = '<div class="q-card">🎉 当前没有待处理的错题！</div>';
+        const list = QuizHub.getWrongBook().filter(q => fLec.value === 'ALL' || q.lecture === fLec.value);
+        if (!list.length) {
+          root.innerHTML = '<div class="tldr">当前错题本为空！可点击右上角【📥 一键导入 14 道历史真错题】开始刷题。</div>';
           return;
         }
+        root.innerHTML = list.map((q, idx) => {
+          const isObj = q.type !== 'short';
+          const optsHtml = isObj && q.options ? q.options.map((opt, oi) => {
+            const letter = q.type === 'tf' ? opt : String.fromCharCode(65 + oi);
+            const inpType = q.type === 'multi' ? 'checkbox' : 'radio';
+            return '<label style="display:block;margin:4px 0;"><input type="' + inpType + '" name="wb_' + q.id + '" value="' + letter + '"> ' + (q.type === 'tf' ? opt : letter + '. ' + opt) + '</label>';
+          }).join('') : '';
 
-        filtered.forEach((q, idx) => {
-          const card = document.createElement('div');
-          card.className = 'q-card';
-          const head = document.createElement('div');
-          head.className = 'q-head';
-          head.innerHTML = `<div class="q-meta"><span>${idx + 1}. [${q.type}]</span>${q.lecture ? `<span class="tag-info">${q.lecture}</span>` : ''}</div>`;
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-ok no-print';
-          delBtn.textContent = '✅ 已掌握（移出）';
-          delBtn.addEventListener('click', () => {
-            QuizHub.removeWrongById(q.id);
-            render();
-          });
-          head.appendChild(delBtn);
-          card.appendChild(head);
+          const ansBlock = '<div class="wb-ans" style="' + (mode === 'study' ? '' : 'display:none;') + 'margin-top:8px;padding-top:8px;border-top:1px dashed var(--divider);">' +
+            '<div><strong>参考答案：</strong>' + (Array.isArray(q.answer) ? q.answer.join(', ') : q.answer) + '</div>' +
+            (q.explanation ? '<div class="exp">' + q.explanation + '</div>' : '') +
+            (q.refUrl ? '<a href="#top" onclick="location.href=this.dataset.ref;return false;" data-ref="' + q.refUrl + '" style="font-size:13px;">' + (q.refLabel || '回看讲义') + ' →</a>' : '') +
+            '</div>';
 
-          const qt = document.createElement('div');
-          qt.innerHTML = q.q;
-          card.appendChild(qt);
+          return '<div class="wb-card" data-id="' + q.id + '">' +
+            '<div><strong>' + (idx + 1) + '. [' + (q.lecture || '') + ']</strong> ' + (q.badge ? '<span class="tag-must">' + q.badge + '</span> ' : '') + q.q + '</div>' +
+            (q.zh ? '<div style="margin:4px 0;"><button class="btn btn-zh" type="button" style="font-size:12px;padding:2px 6px;">译</button> <span class="zh-txt" style="display:none;color:#6b5b45;">' + q.zh + '</span></div>' : '') +
+            optsHtml +
+            '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">' +
+              (isObj && mode === 'redo' ? '<button class="btn btn-primary btn-check" type="button">提交判题</button>' : '') +
+              (!isObj && mode === 'redo' ? '<button class="btn btn-reveal" type="button">展开标准答案</button>' : '') +
+              '<button class="btn btn-remove" type="button">✅ 已掌握移出</button>' +
+            '</div>' +
+            '<div class="wb-msg" style="margin-top:6px;font-weight:bold;"></div>' +
+            ansBlock +
+          '</div>';
+        }).join('');
 
-          if (q.type === 'short') {
-            const ans = document.createElement('div');
-            ans.className = 'rubric-box';
-            ans.innerHTML = `<strong>参考答案：</strong>${q.answer || ''}`;
-            card.appendChild(ans);
-          } else {
-            const ansEl = document.createElement('div');
-            ansEl.className = 'result-box';
-            const ansStr = Array.isArray(q.answer) ? q.answer.join('') : q.answer;
-            ansEl.innerHTML = `<strong>正确答案：${ansStr}</strong> ｜ ${q.explanation || ''}`;
-            card.appendChild(ansEl);
-          }
-          listEl.appendChild(card);
-        });
+        root.querySelectorAll('.btn-zh').forEach(b => b.addEventListener('click', () => {
+          const z = b.nextElementSibling;
+          z.style.display = z.style.display === 'none' ? 'inline' : 'none';
+        }));
+        root.querySelectorAll('.btn-reveal').forEach(b => b.addEventListener('click', () => {
+          const card = b.closest('.wb-card');
+          card.querySelector('.wb-ans').style.display = 'block';
+        }));
+        root.querySelectorAll('.btn-remove').forEach(b => b.addEventListener('click', () => {
+          QuizHub.removeWrong(b.closest('.wb-card').dataset.id);
+          render();
+        }));
+        root.querySelectorAll('.btn-check').forEach(b => b.addEventListener('click', () => {
+          const card = b.closest('.wb-card');
+          const id = card.dataset.id;
+          const q = list.find(x => x.id === id);
+          const checked = [...card.querySelectorAll('input:checked')].map(i => i.value);
+          const ok = Array.isArray(q.answer)
+            ? checked.length === q.answer.length && q.answer.every(a => checked.includes(a))
+            : checked[0] === q.answer;
+          card.classList.toggle('wb-ok', ok);
+          card.classList.toggle('wb-err', !ok);
+          card.querySelector('.wb-msg').textContent = ok ? '✅ 答对了！可点击“已掌握移出”。' : '❌ 再想想或查看解析。';
+          card.querySelector('.wb-ans').style.display = 'block';
+        }));
       }
 
-      fType.addEventListener('change', render);
-      fLec.addEventListener('change', render);
-      document.getElementById('btn-clear').addEventListener('click', () => {
-        if (confirm('确定清空全部错题本记录吗？')) {
-          QuizHub.clearWrongBook();
-          render();
-        }
+      document.getElementById('mode-redo').addEventListener('click', () => {
+        mode = 'redo';
+        document.getElementById('mode-redo').className = 'btn btn-primary';
+        document.getElementById('mode-study').className = 'btn';
+        render();
       });
-
+      document.getElementById('mode-study').addEventListener('click', () => {
+        mode = 'study';
+        document.getElementById('mode-study').className = 'btn btn-primary';
+        document.getElementById('mode-redo').className = 'btn';
+        render();
+      });
+      document.getElementById('btn-import-14').addEventListener('click', () => {
+        HIST_14.forEach(q => QuizHub.addWrong(q));
+        render();
+      });
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        QuizHub.clearWrongBook();
+        render();
+      });
+      fLec.addEventListener('change', render);
       render();
     })();
   </script>
