@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 16 讲：软件产品线 Software Product Lines（66 页 PPT 全解） · 软件设计与体系结构</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sa-topbar no-print">
+    <div class="sa-breadcrumb">
+      <a href="index.html">← 返回目录</a><span>/</span><span>阶段三：第 11–16 讲</span><span>/</span><strong>第 16 讲：软件产品线</strong>
+    </div>
+    <button id="btn-read" class="btn" type="button">📖 标记本讲义已读</button>
+  </header>
+  <main>
+    <h1>第 16 讲：软件产品线 Software Product Lines（66 页 PPT 全解）</h1>
+    
+<div class="tldr">
+  <strong>一句话结论：</strong>第 16 讲（66 页）<strong>Software Product Lines（软件产品线）</strong>：围绕 <strong>Core Asset Base（10 类复用资产）</strong> 与 <strong>Scope（white/grey/speckled，&ge;3 产品）</strong>；<strong>Variability 是 Modifiability 的特殊形式</strong>；架构级 3 大变化机制为<strong>增删元素 / 增减副本数 / 同接口选不同版本</strong>；P44–P46 详列 <strong>8 种变化机制（含构建资产 vs 构建产品四列对比）</strong>。
+</div>
+
+<h2>一、软件产品线（SPL）基础、案例数据与 10 类复用资产 <span class="tag-must">[P1-P22]</span></h2>
+<h3 id="l16-1">1.1 Software Product Line 定义与大厂实测收益 [P4-P12]</h3>
+<p><span class="kp">权威定义</span>：<span class="exp"><em>"A <strong>software product line</strong> is a set of software-intensive systems sharing a common, managed set of features that satisfy the specific needs of a particular market segment or mission and that are developed from a <strong>common set of core assets</strong> in a prescribed way."</em></span></p>
+<p><span class="kp">工业界真实收益数据 [P12]</span>：<span class="exp"><strong>Cummins（康明斯）</strong>将产品开发周期缩短至原来的 <strong>1/50</strong>；<strong>HP（惠普）</strong>仅用 <strong>1/4 的人员（staff）</strong>、<strong>1/3 的时间（time）</strong>，同时将缺陷率降至原来的 <strong>1/25（defects）</strong>。</span></p>
+
+<h3 id="l16-2">1.2 Scope（范围）：White / Grey / Speckled 与 &ge;3 产品 [P13-P14]</h3>
+<p><span class="kp">范围界定</span>：<span class="exp">通常预期产品数 <strong>&ge; 3 个</strong>才值得构建产品线。<strong>White</strong>（明确包含）、<strong>Grey</strong>（边界待定需论证）、<strong>Speckled</strong>（明确排除）。</span></p>
+
+<h3 id="l16-3">1.3 P15–P19 十类可复用核心资产（PPT 原文清单） [P15-P19]</h3>
+<ol>
+  <li><strong>Requirements</strong>（需求规格与领域需求）</li>
+  <li><strong>Architectural design</strong>（产品线软件架构设计）</li>
+  <li><strong>Software Elements</strong>（可复用软件组件与模块）</li>
+  <li><strong>Modeling and analysis</strong>（领域模型与性能/质量分析模型）</li>
+  <li><strong>Testing</strong>（测试计划、测试用例与测试数据）</li>
+  <li><strong>Project planning</strong>（项目计划、进度与预算模板）</li>
+  <li><strong>Processes, methods, and tools</strong>（开发过程、方法与工具链）</li>
+  <li><strong>People</strong>（具备领域与产品线经验的人员）</li>
+  <li><strong>Exemplar systems</strong>（示范/样板系统）</li>
+  <li><strong>Defect elimination</strong>（缺陷消除机制与经验库）</li>
+</ol>
+
+<div class="checkpoint"><details><summary>Checkpoint 1：P12 中 HP 采用产品线后人员、时间、缺陷分别降为原来的多少？</summary><div class="cp-answer">1/4 staff、1/3 time、1/25 defects。</div></details></div>
+
+<h2>二、Variability（Modifiability 的特殊形式）与 6 要素场景 <span class="tag-freq">[P25-P29]</span></h2>
+<h3 id="l16-4">2.1 Variability 是 Modifiability 的特殊形式 [P25-P29]</h3>
+<p><span class="kp">核心定位</span>：<span class="exp">在质量属性体系中，<strong>Variability（可变性）是 Modifiability（可修改性）的一种特殊形式</strong>——它特指系统在不破坏共性的前提下，快速、低成本地生成或切换不同产品变体的能力。</span></p>
+<table>
+  <thead><tr><th>场景 6 要素</th><th>Variability 一般场景（PPT P25-P29）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Source</strong></td><td>产品线架构师、产品经理或特定客户</td></tr>
+    <tr><td><strong>2. Stimulus</strong></td><td>要求在产品线中新增/裁剪/配置一个变体特性</td></tr>
+    <tr><td><strong>3. Artifact</strong></td><td>Core Asset Base（核心资产库）或产品线架构</td></tr>
+    <tr><td><strong>4. Environment</strong></td><td>开发期、构建期、部署期或运行时</td></tr>
+    <tr><td><strong>5. Response</strong></td><td>通过预定义的变化机制完成变体生成或切换</td></tr>
+    <tr><td><strong>6. Measure</strong></td><td>新增/切换变体的时间、成本与缺陷数低于阈值</td></tr>
+  </tbody>
+</table>
+
+<h2>三、为什么架构是关键：Tactical vs Strategic &amp; Clone-and-Own <span class="tag-must">[P30-P40]</span></h2>
+<h3 id="l16-5">3.1 Tactical（战术理由）vs Strategic（战略理由） [P30-P35]</h3>
+<ul>
+  <li><strong>Tactical Reasons（战术）</strong>：架构决定单产品如何快速从核心资产组装并达成质量属性，降低单品研发与测试成本。</li>
+  <li><strong>Strategic Reasons（战略）</strong>：产品线架构显式定义变化点与公共约束，使组织以极低边际成本快速占领多个细分市场。</li>
+</ul>
+
+<h3 id="l16-6">3.2 Clone-and-Own 缺陷与银行贷款真实案例 [P36-P38]</h3>
+<p><span class="kp">银行贷款系统案例 [P36-P38]</span>：<span class="exp">某银行贷款系统需要支撑 <strong>21 个产品</strong>（仅 Delaware 州就有 <strong>3 个产品</strong>）；每次复制（Clone-and-Own）一个新产品，仅 <strong>8000 行代码里就有 250 行</strong>需要修改，面对 <strong>2100 个模块</strong>时，克隆-拥有导致维护与 Bug 修复成本呈指数级失控。</span></p>
+
+<h2>四、3 大架构级变化机制 &amp; P44–P46 八种变化机制详表 <span class="tag-must">[P41-P49]</span></h2>
+<h3 id="l16-7">4.1 P41 三大架构级变化机制（PPT 原文，必背！） [P41]</h3>
+<ol>
+  <li><strong>Inclusion or omission of elements</strong>（包含或省略某些架构元素）</li>
+  <li><strong>Inclusion of a different number of replicated elements</strong>（包含不同数量的重复/副本元素）</li>
+  <li><strong>Selection of different version of elements that have the same interface but different behavioral or quality attribute characteristics</strong>（选择具有相同接口但不同行为或质量属性特征的不同版本元素）</li>
+</ol>
+
+<h3 id="l16-8">4.2 P44–P46 八种常见变化机制四列完整对照表 [P44-P46]</h3>
+<table>
+  <thead><tr><th>变化机制（PPT P44-P46）</th><th>构建核心资产：Skills</th><th>构建核心资产：Cost</th><th>构建产品：Stakeholder / Tools / Cost</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Inheritance</strong>（继承）</td><td>OO 设计与继承体系能力</td><td>中高（需抽象公共基类）</td><td>开发者 / 编译器 / 低</td></tr>
+    <tr><td><strong>2. Component substitution</strong>（组件替换）</td><td>接口隔离与模块化设计</td><td>中（需定义稳定接口）</td><td>集成者 / 构建工具 / 低</td></tr>
+    <tr><td><strong>3. Add-ons, plug-ins</strong>（插件/扩展）</td><td>插件架构与钩子设计</td><td>高（需设计扩展点契约）</td><td>第三方或产品团队 / 插件管理器 / 低</td></tr>
+    <tr><td><strong>4. Templates</strong>（模板）</td><td>泛型/模板元编程能力</td><td>中</td><td>开发者 / 编译器或模板引擎 / 低</td></tr>
+    <tr><td><strong>5. Parameters (including text preprocessors)</strong></td><td>参数化与预处理器宏</td><td>低–中</td><td>配置人员 / 预处理器或配置工具 / 极低</td></tr>
+    <tr><td><strong>6. Generator</strong>（生成器）</td><td>DSL 与代码生成器开发</td><td><strong>极高</strong></td><td>产品工程师 / Generator 工具 / <strong>极低</strong></td></tr>
+    <tr><td><strong>7. Runtime conditionals</strong>（运行时条件）</td><td>特性开关与分支管理</td><td>低</td><td>运维或用户 / 运行时配置 / 低（有轻微性能开销）</td></tr>
+    <tr><td><strong>8. Configurator</strong>（配置器）</td><td>特征模型与依赖约束建模</td><td><strong>高</strong></td><td>产品经理或客户 / Configurator UI / <strong>极低</strong></td></tr>
+  </tbody>
+</table>
+
+<h3 id="l16-9">4.3 P49 数据采集变化点案例 [P49]</h3>
+<p><span class="kp">数据采集案例</span>：<span class="exp">针对不同型号传感器（采样率、协议、精度不同），在架构中预留统一采集接口，通过组件替换与参数化实现即插即用。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 2：P41 三大架构级变化机制分别是什么？</summary><div class="cp-answer">1) Inclusion or omission of elements；2) Inclusion of a different number of replicated elements；3) Selection of different version of elements with same interface but different behavioral/QA characteristics。</div></details></div>
+
+<h2>五、评估变化点 3 标准、失败 6 因素与演进组织 <span class="tag-must">[P50-P66]</span></h2>
+<h3 id="l16-10">5.1 P51 评估变化点（Variation Points）的 3 个标准 [P51]</h3>
+<ol>
+  <li><strong>Offer sufficient flexibility to cover scope</strong>（提供足够灵活性以覆盖 Scope 范围）</li>
+  <li><strong>Allow products to be built quickly</strong>（允许快速构建具体产品）</li>
+  <li><strong>Do not impose unacceptable runtime performance costs</strong>（不引入不可接受的运行时性能开销）</li>
+</ol>
+
+<h3 id="l16-11">5.2 P53–P55 产品线失败 6 大因素与 Pilot Project [P53-P55]</h3>
+<ol>
+  <li><strong>Lack of champion</strong>（缺乏强有力的推动者）</li>
+  <li><strong>Failure of management sustained support</strong>（缺乏管理层的持续支持）</li>
+  <li><strong>Reluctance of middle managers</strong>（中层管理者的抵触）</li>
+  <li><strong>Failure to clearly identify business goals</strong>（未能清晰界定商业目标）</li>
+  <li><strong>Abandoning at first sign of difficulty</strong>（一遇到困难就放弃）</li>
+  <li><strong>Failure to train &amp; justify</strong>（缺乏培训与投入产出论证）</li>
+</ol>
+<p><span class="kp">Pilot Project（试点项目）[P55]</span>：<span class="exp">建议先通过小规模 <strong>Pilot Project</strong> 验证产品线架构与流程，再全面推广。</span></p>
+
+<h3 id="l16-12">5.3 Top-down vs Bottom-up / Proactive vs Reactive / 组织模式 [P57-P66]</h3>
+<p><span class="kp">演进与组织</span>：<span class="exp"><strong>Top-down</strong>（先领域分析再建产品）vs <strong>Bottom-up</strong>（从现有产品提取共性）；<strong>Proactive</strong>（主动预建）vs <strong>Reactive</strong>（被动按需扩展）；<strong>External</strong>（外部市场/法规驱动）vs <strong>Internal</strong>（内部技术债务驱动）；<strong>Single unit</strong>（单一团队）vs <strong>Separate core asset unit</strong>（独立核心资产团队）。</span></p>
+
+<div class="checkpoint"><details><summary>Checkpoint 3：P51 评估变化点的 3 个标准是什么？</summary><div class="cp-answer">1) Offer sufficient flexibility to cover scope；2) Allow products to be built quickly；3) Do not impose unacceptable runtime performance costs。</div></details></div>
+
+    <section class="next-cta no-print">
+      <div><strong>🎯 学完第 16 讲？立刻闯关检验！</strong><div class="exp">完成 L16 测验后即可进入阶段三模考与终极全真模拟。</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="L15.html">← 第 15 讲：架构评估</a>
+        <a class="btn btn-primary" href="quiz-L16.html">📝 第 16 讲测验（15 题）</a>
+        <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
+        <a class="btn" href="final-mock.html">🏆 终极模考</a>
+      </div>
+    </section>
+  </main>
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-read');
+      function sync() {
+        const read = Boolean(QuizHub.getReadChapters()['L16']?.read);
+        btn.textContent = read ? '✅ 本讲义已读（点击取消）' : '📖 标记本讲义已读';
+        btn.className = read ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', () => {
+        const cur = Boolean(QuizHub.getReadChapters()['L16']?.read);
+        QuizHub.markChapterRead('L16', !cur);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

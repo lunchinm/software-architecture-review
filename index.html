@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>软件设计与体系结构 · 15 讲全量复习站</title>
+  <title>软件设计与体系结构 · 16 讲全量复习站</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="sa-topbar no-print">
-    <div class="sa-breadcrumb"><strong>📚 软件设计与体系结构 · 15 讲全量复习站</strong></div>
+    <div class="sa-breadcrumb"><strong>📚 软件设计与体系结构 · 16 讲全量复习站</strong></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="wrongbook.html">📕 错题本</a>
-      <a class="btn" href="cheatsheet.html">⚡ 365词速查</a>
+      <a class="btn" href="cheatsheet.html">⚡ 380词速查</a>
       <a class="btn" href="essays.html">📜 主观大题库</a>
     </div>
   </header>
 
   <main>
     <h1>软件设计与体系结构 · 复习路线图</h1>
-    <div class="tldr" id="countdown-box">距离 2026-12-21 考试还有 <strong id="days-left">--</strong> 天 · 已完成讲义 <strong id="read-count">0</strong>/15 讲 · 错题本待消 <strong id="wrong-count">0</strong> 题</div>
+    <div class="tldr" id="countdown-box">距离 2026-12-21 考试还有 <strong id="days-left">--</strong> 天 · 已完成讲义 <strong id="read-count">0</strong>/16 讲 · 错题本待消 <strong id="wrong-count">0</strong> 题</div>
 
     <h2>阶段一：架构基础与核心质量属性（L01–L06）</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -54,6 +54,8 @@
       <a class="btn" href="L14.html">L14 ADD 设计</a>
       <a class="btn" href="L15.html">L15 ATAM/CBAM</a>
       <a class="btn btn-primary" href="quiz-ch7.html">📝 L14–15 测验</a>
+      <a class="btn" href="L16.html">L16 软件产品线</a>
+      <a class="btn btn-primary" href="quiz-L16.html">📝 L16 测验</a>
       <a class="btn" href="stage3-exam.html">⏱️ 阶段三模考</a>
     </div>
 
@@ -62,9 +64,9 @@
       <a class="btn btn-primary" href="final-mock.html">🏆 考前全真模拟（45 题）</a>
       <a class="btn" href="past-exams.html">📝 6 套历次真题原卷（70 题）</a>
       <a class="btn" href="wrongbook.html">📕 交互式错题重做室</a>
-      <a class="btn" href="essays.html">📜 13 次作业与思考题大题库（93 题）</a>
-      <a class="btn" href="cheatsheet.html">⚡ 365 词 A–Z 速查表</a>
-      <a class="btn" href="graph.html">🕸️ 全 15 讲知识图谱</a>
+      <a class="btn" href="essays.html">📜 13 次作业与思考题大题库（101 题）</a>
+      <a class="btn" href="cheatsheet.html">⚡ 380 词 A–Z 速查表</a>
+      <a class="btn" href="graph.html">🕸️ 全 16 讲知识图谱</a>
     </div>
   </main>
 
@@ -76,7 +78,7 @@
       document.getElementById('days-left').textContent = diff;
       const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
       let cnt = 0;
-      for (let i = 1; i <= 15; i++) {
+      for (let i = 1; i <= 16; i++) {
         const k = 'L' + String(i).padStart(2, '0');
         if (reads[k]?.read) {
           cnt++;
@@ -93,7 +95,7 @@
         const map = {
           'quiz-ch1.html': 'quiz_ch1', 'quiz-ch2.html': 'quiz_ch2', 'quiz-ch3.html': 'quiz_ch3',
           'quiz-ch4.html': 'quiz_ch4', 'quiz-ch5.html': 'quiz_ch5', 'quiz-ch6.html': 'quiz_ch6',
-          'quiz-ch7.html': 'quiz_ch7', 'stage1-exam.html': 'stage1_exam', 'stage2-exam.html': 'stage2_exam',
+          'quiz-ch7.html': 'quiz_ch7', 'quiz-L16.html': 'quiz_L16', 'stage1-exam.html': 'stage1_exam', 'stage2-exam.html': 'stage2_exam',
           'stage3-exam.html': 'stage3_exam', 'final-mock.html': 'final_mock'
         };
         for (const [href, qid] of Object.entries(map)) {

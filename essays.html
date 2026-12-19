@@ -18,31 +18,33 @@
 <body>
   <header class="sa-topbar no-print">
     <div class="sa-breadcrumb">
-      <a href="index.html">← 返回目录</a><span>/</span><span>考场工具</span><span>/</span><strong>全量主观大题宝库（93 题）</strong>
+      <a href="index.html">← 返回目录</a><span>/</span><span>考场工具</span><span>/</span><strong>全量主观大题宝库（101 题）</strong>
     </div>
     <button class="btn no-print" onclick="window.print()">🖨️ 打印本页</button>
   </header>
   <main>
     <h1>全量主观大题与 13 次作业标准答案总库</h1>
-    <div class="tldr"><strong>全量覆盖：</strong>Tab ① 30 道英文名词解释 + Tab ② 38 道简答/场景/画图题 + Tab ③ 25 道思考题与课堂讨论 = 共 <strong>93</strong> 道主观题。</div>
+    <div class="tldr"><strong>全量覆盖：</strong>Tab ① 34 道英文名词解释 + Tab ② 42 道简答/场景/画图题 + Tab ③ 25 道思考题与课堂讨论 = 共 <strong>93</strong> 道主观题。</div>
 
     <div class="filter-bar no-print">
       <input id="search-box" type="search" placeholder="跨 Tab 实时搜索（如：Broker / CRE / 制品 / ATAM / 组合模式）..." style="flex:1;min-width:220px;padding:8px 12px;border:1px solid var(--divider);border-radius:6px;background:#fffdf7;">
       <select id="lec-filter" style="padding:8px 10px;border:1px solid var(--divider);border-radius:6px;background:#fffdf7;">
-        <option value="ALL">全部讲次（L01–L15）</option>
+        <option value="ALL">全部讲次（L01–L16）</option>
         <option value="L01">L01</option><option value="L02">L02</option><option value="L03">L03</option><option value="L04">L04</option><option value="L05">L05</option><option value="L06">L06</option><option value="L07">L07</option><option value="L08">L08</option><option value="L09">L09</option><option value="L10">L10</option><option value="L11">L11</option><option value="L12">L12</option><option value="L13">L13</option><option value="L14">L14</option><option value="L15">L15</option>
+        <option value="L16">L16</option>
+        <option value="L16">L16</option>
       </select>
     </div>
 
     <div class="tab-bar no-print">
-      <button class="btn btn-primary" data-tab="t1" id="btn-t1">① 名词解释全集 (30)</button>
-      <button class="btn" data-tab="t2" id="btn-t2">② 简答/场景/画图全集 (38)</button>
+      <button class="btn btn-primary" data-tab="t1" id="btn-t1">① 名词解释全集 (34)</button>
+      <button class="btn" data-tab="t2" id="btn-t2">② 简答/场景/画图全集 (42)</button>
       <button class="btn" data-tab="t3" id="btn-t3">③ 思考题与课堂讨论 (25)</button>
       <button class="btn" data-tab="ALL" id="btn-all">🔍 显示全部匹配</button>
     </div>
 
     <section id="t1" class="tab-panel active">
-      <h2>① 13 次作业英文名词解释全集（30 条）</h2>
+      <h2>① 13 次作业英文名词解释全集（34 条）</h2>
       
 <div class="essay-card" data-tab="t1" data-lec="L02">
   <h4>1. software architecture（软件架构） <span class="tag-must">作业2</span> <a href="L02.html" class="tag-info" style="text-decoration:none;">L02 讲义 →</a></h4>
@@ -283,10 +285,27 @@
   <p><span class="kp">中文标准答案：</span><span class="exp">CBAM 经济模型中衡量架构策略性价比的指标，计算公式为 VFC = benefit / cost。</span></p>
   <blockquote>教师批语避坑：不要写成 cost / benefit！</blockquote>
 </div>
-    </section>
+    
+<div class="essay-card" data-tab="t1" data-lec="L15">
+  <h4>31. ATAM（Architecture Tradeoff Analysis Method） <span class="tag-must">作业15</span> <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">基于技术的架构评估方法，包含 4 阶段（准备/小众评估/大众评估/总结）与 9 步骤，识别风险点、非风险点、敏感点与权衡点。</span></p>
+</div>
+<div class="essay-card" data-tab="t1" data-lec="L15">
+  <h4>32. CBAM（Cost Benefit Analysis Method） <span class="tag-must">作业15</span> <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">基于经济的架构评估方法，构建不同质量属性水平的架构策略，计算 VFC = benefit / cost 进行投资回报率排序选型。</span></p>
+</div>
+<div class="essay-card" data-tab="t1" data-lec="L15">
+  <h4>33. URC（Utility-Response Curve，效用-响应曲线） <span class="tag-must">作业15</span> <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">描述效用度量与响应度量关系的曲线，4 个特殊点：best-case=100、worst-case=0、current=x%、desired=y%。</span></p>
+</div>
+<div class="essay-card" data-tab="t1" data-lec="L16">
+  <h4>34. Software Product Line（软件产品线） <span class="tag-must">作业16</span> <a href="L16.html" class="tag-info" style="text-decoration:none;">L16 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">一组共享公共受管特性集的软件密集型系统，满足特定细分市场需求，并按规定方式由公共核心资产库开发而成。</span></p>
+</div>
+</section>
 
     <section id="t2" class="tab-panel">
-      <h2>② 13 次作业简答 / 战术 / 6 要素场景 / 画图标准答案全集（38 条）</h2>
+      <h2>② 13 次作业简答 / 战术 / 6 要素场景 / 画图标准答案全集（42 条）</h2>
       
 <div class="essay-card" data-tab="t2" data-lec="L01">
   <h4>1. 【作业1】软件设计与体系结构小论文核心要点 <a href="L01.html" class="tag-info" style="text-decoration:none;">L01 讲义 →</a></h4>
@@ -553,7 +572,24 @@
   <p><span class="kp">标准答案要点：</span><span class="exp">将对象组合成树形结构，统一整体与部分接口。4 角色：Component、Leaf、Composite、Client。安全式只在 Composite 中定义 add/remove；透明式在 Component 中定义，接口一致但 Leaf 有风险。</span></p>
   <blockquote>教师批语避坑：4 角色与两种实现方式缺一不可。</blockquote>
 </div>
-    </section>
+    
+<div class="essay-card" data-tab="t2" data-lec="L15">
+  <h4>39. 【作业15】有哪些构架评估的形式？ <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">1) 设计者自评（generate-and-test 的 test）；2) 同行评审（Peer Review）；3) 外部评估（Analysis by Outsiders）。</span></p>
+</div>
+<div class="essay-card" data-tab="t2" data-lec="L15">
+  <h4>40. 【作业15】ATAM 构架评估分为哪些阶段与角色？ <a href="L15.html" class="tag-info" style="text-decoration:none;">L15 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">4 阶段：Partnership &amp; preparation、Evaluation 1、Evaluation 2、Follow-up。3 组参与方：评估团队（3-5人/5角色）、项目决策者、架构涉众。</span></p>
+</div>
+<div class="essay-card" data-tab="t2" data-lec="L16">
+  <h4>41. 【作业16】为什么架构是产品线成功的关键（Tactical &amp; Strategic）？ <a href="L16.html" class="tag-info" style="text-decoration:none;">L16 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">战术上决定单产品快速组装与质量属性达成；战略上显式定义变化点，以极低边际成本占领细分市场。</span></p>
+</div>
+<div class="essay-card" data-tab="t2" data-lec="L16">
+  <h4>42. 【作业16】简述 P44–P46 八种常见 Variation Mechanisms 与 Proactive/Reactive 演进 <a href="L16.html" class="tag-info" style="text-decoration:none;">L16 讲义 →</a></h4>
+  <p><span class="kp">标准答案：</span><span class="exp">8 种机制：Inheritance、Component substitution、Add-ons/plug-ins、Templates、Parameters、Generator、Runtime conditionals、Configurator。Proactive 预先构建完整核心资产；Reactive 按需渐进扩展。</span></p>
+</div>
+</section>
 
     <section id="t3" class="tab-panel">
       <h2>③ 15 次课程思考题 + 10 次课堂讨论全集（25 条）</h2>
